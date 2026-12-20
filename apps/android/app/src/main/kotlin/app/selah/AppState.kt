@@ -1,0 +1,119 @@
+package app.selah
+
+import android.content.Context
+import android.graphics.BitmapFactory
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import app.selah.core.BackgroundManifest
+import app.selah.core.DesignTokens
+import app.selah.core.FavoritesStore
+import app.selah.core.HistoryStore
+import app.selah.core.ReadingMode
+import app.selah.core.ThemeId
+import app.selah.core.Verse
+import app.selah.core.VersePicker
+import app.selah.core.VerseLibrary
+import java.io.File
+import java.time.LocalDate
+
+/**
+ * Single switch for all monetization.
+ * false: every feature is unlocked and no billing code runs. true: Supporter gating applies (Play Billing to follow).
+ */
+object Monetization {
+    const val PAYMENTS_ENABLED = false
+    const val SUPPORTER_PRODUCT_ID = "app.selah.supporter"
+}
+
+class AppState(private val context: Context) {
+    private val prefs = context.getSharedPreferences("selah", Context.MODE_PRIVATE)
+    private val assets = context.assets
+
+    val tokens: DesignTokens = DesignTokens.parse(readAsset("tokens/tokens.json"))
+    val backgrounds: BackgroundManifest = BackgroundManifest.parse(readAsset("backgrounds/manifest.json"))
+    val library: VerseLibrary = loadLibrary()
+
+    private val dir = File(context.filesDir, "selah")
+    private val favorites = FavoritesStore(File(dir, "favorites.json"))
+    val history = HistoryStore(File(dir, "history.json"))
+    val favoriteIds = mutableStateListOf<String>().also { it.addAll(favorites.all()) }
+
+    var theme by mutableStateOf(ThemeId.fromKey(prefs.getString("theme", null)))
+        private set
+    var translation by mutableStateOf(prefs.getString("translation", "web") ?: "web")
+        private set
+    var mode: ReadingMode by mutableStateOf(loadMode())
+        private set
+    var today: LocalDate by mutableStateOf(LocalDate.now())
+        private set
+
+    /** With payments off, everything is unlocked. */
+    val isSupporter: Boolean get() = !Monetization.PAYMENTS_ENABLED
+    var showPaywall by mutableStateOf(false)
+
+    init { history.record(today, verse.id) }
+
+    val verse: Verse get() = mode.verse(today, library)
+    val verseText: String get() = verse.text(translation)
+    val isFavorite: Boolean get() = verse.id in favoriteIds
+    val translationName: String get() = if (translation == "kjv") "King James Version" else "World English Bible"
+
+    fun verseOn(date: LocalDate): Verse = mode.verse(date, library)
+
+    fun artwork(): ImageBitmap? {
+        val bg = backgrounds.pick(verse, VersePicker.ordinal(today)) ?: return null
+        return runCatching {
+            assets.open("backgrounds/${bg.file}").use { BitmapFactory.decodeStream(it)?.asImageBitmap() }
+        }.getOrNull()
+    }
+
+    fun toggleFavorite(id: String = verse.id) {
+        favorites.toggle(id)
+        favoriteIds.clear(); favoriteIds.addAll(favorites.all())
+    }
+
+    fun select(id: ThemeId): Boolean {
+        if (!tokens.colors(id).free && !isSupporter) { showPaywall = true; return false }
+        theme = id
+        prefs.edit().putString("theme", id.key).apply()
+        return true
+    }
+
+    fun chooseTranslation(code: String) {
+        translation = code
+        prefs.edit().putString("translation", code).apply()
+    }
+
+    fun setInOrder(inOrder: Boolean) {
+        mode = if (inOrder) ReadingMode.InOrder(today) else ReadingMode.Curated
+        prefs.edit().putString("mode", if (inOrder) "inOrder:$today" else "curated").apply()
+    }
+
+    fun refreshDay() {
+        val now = LocalDate.now()
+        if (now == today) return
+        today = now
+        history.record(today, verse.id)
+    }
+
+    private fun loadMode(): ReadingMode {
+        val raw = prefs.getString("mode", "curated") ?: "curated"
+        return if (raw.startsWith("inOrder:")) {
+            runCatching { ReadingMode.InOrder(LocalDate.parse(raw.removePrefix("inOrder:"))) }.getOrDefault(ReadingMode.Curated)
+        } else ReadingMode.Curated
+    }
+
+    private fun readAsset(path: String): String = assets.open(path).bufferedReader().use { it.readText() }
+
+    private fun loadLibrary(): VerseLibrary {
+        val books = assets.list("verses/text").orEmpty().sorted().flatMap { translation ->
+            assets.list("verses/text/$translation").orEmpty().filter { it.endsWith(".json") }.sorted()
+                .map { readAsset("verses/text/$translation/$it") }
+        }
+        return VerseLibrary(books, readAsset("verses/plans/daily-curated.json"))
+    }
+}

@@ -1,6 +1,5 @@
 name: android
 
-# No Gradle project yet: add the build/test step once apps/android/ has one.
 on:
   push:
     branches: [main]
@@ -14,11 +13,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build and test
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Test core and build debug APK
         working-directory: apps/android
-        run: |
-          if [ -x ./gradlew ]; then
-            echo "TODO: ./gradlew test"; exit 1
-          else
-            echo "No Gradle project yet; skipping."
-          fi
+        run: ./gradlew :core:test :app:assembleDebug

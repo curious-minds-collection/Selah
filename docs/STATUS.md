@@ -47,10 +47,11 @@ Last updated: 2026-12-20. Working document; update as work lands.
 - [ ] Fastlane / signing / TestFlight wiring in `ios.yml`.
 
 ### Android
-- [ ] Entire app: Gradle project, Kotlin picker and stores passing the same golden fixture.
-- [ ] Compose UI, Glance widget, WorkManager/AlarmManager notifications, Play Billing.
-- [ ] Real `android.yml` build and test steps (currently skipped).
-- Toolchain installed on this machine (2026-12-20): OpenJDK 17, Gradle 9.9.4, Android SDK at `/opt/homebrew/share/android-commandlinetools` (platform 35, build-tools 35.0.0, emulator, arm64 image), AVD `selah_pixel`. Env vars are in `~/.zshrc`. Boot check: `emulator -avd selah_pixel -no-window -no-audio` then `adb devices`. No Android code exists yet.
+- [x] Gradle project, Kotlin core (picker, reading modes, tokens, backgrounds, stores) with 16 passing tests incl. the shared golden fixture. Compose app: Today, Saved, Archive, themes, share, settings pills; verified on the emulator. Payments switch `Monetization.PAYMENTS_ENABLED` (false).
+- [x] `android.yml` runs `:core:test` and `:app:assembleDebug`.
+- [ ] Glance widget, AlarmManager morning notifications (POST_NOTIFICATIONS), Play Billing, release signing, app icon.
+- [ ] Android UI tests; visual check of Saved/Archive and Sepia/Charcoal themes.
+- Toolchain installed on this machine (2026-12-20): OpenJDK 17, Gradle 9.9.4, Android SDK at `/opt/homebrew/share/android-commandlinetools` (platform 35, build-tools 35.0.0, emulator, arm64 image), AVD `selah_pixel`. Env vars are in `~/.zshrc`. Boot check: `emulator -avd selah_pixel -no-window -no-audio` then `adb devices`. Run tests: `cd apps/android && ./gradlew :core:test`; build: `./gradlew :app:assembleDebug`; install: `adb install -r app/build/outputs/apk/debug/app-debug.apk`.
 
 ### Content
 - [ ] Expand seed to ~30+ verses, then a full ordered library; add matching KJV for each.

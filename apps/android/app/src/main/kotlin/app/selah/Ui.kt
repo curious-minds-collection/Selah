@@ -1,0 +1,261 @@
+package app.selah
+
+import android.content.Intent
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CalendarMonth
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.WbSunny
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import app.selah.core.ThemeId
+import app.selah.core.Verse
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.time.format.TextStyle
+import java.util.Locale
+
+class Palette(val background: Color, val text: Color, val secondary: Color, val accent: Color, val card: Color)
+
+fun hex(s: String): Color = Color(android.graphics.Color.parseColor(s))
+
+fun AppState.palette(): Palette {
+    val c = tokens.colors(theme)
+    return Palette(hex(c.background), hex(c.text), hex(c.secondaryText), hex(c.accent),
+        if (theme == ThemeId.CharcoalDark) hex("#2A2A2D") else Color.White.copy(alpha = 0.55f))
+}
+
+private fun chip(day: LocalDate) = "${day.month.getDisplayName(TextStyle.SHORT, Locale.ENGLISH).uppercase()} ${day.dayOfMonth}"
+
+@Composable
+fun SelahRoot(state: AppState, modifier: Modifier = Modifier) {
+    val p = state.palette()
+    var tab by remember { mutableIntStateOf(0) }
+    Column(modifier.fillMaxSize().background(p.background)) {
+        Box(Modifier.weight(1f)) {
+            when (tab) {
+                0 -> TodayScreen(state, p) { tab = 2 }
+                1 -> SavedScreen(state, p)
+                else -> ArchiveScreen(state, p)
+            }
+        }
+        NavigationBar(containerColor = p.background) {
+            val colors = NavigationBarItemDefaults.colors(
+                selectedIconColor = p.text, selectedTextColor = p.text,
+                unselectedIconColor = p.secondary, unselectedTextColor = p.secondary,
+                indicatorColor = p.secondary.copy(alpha = 0.15f))
+            NavigationBarItem(tab == 0, { tab = 0 }, { Icon(Icons.Filled.WbSunny, null) }, label = { Text("Today") }, colors = colors)
+            NavigationBarItem(tab == 1, { tab = 1 }, { Icon(Icons.Filled.Favorite, null) }, label = { Text("Saved") }, colors = colors)
+            NavigationBarItem(tab == 2, { tab = 2 }, { Icon(Icons.Filled.CalendarMonth, null) }, label = { Text("Archive") }, colors = colors)
+        }
+    }
+}
+
+@Composable
+fun TodayScreen(state: AppState, p: Palette, openArchive: () -> Unit) {
+    val verse = state.verse
+    val context = LocalContext.current
+    var themeMenu by remember { mutableStateOf(false) }
+    Column(Modifier.fillMaxSize()) {
+        Column(
+            Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 28.dp, vertical = 16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(20.dp),
+        ) {
+            Text("SELAH", fontFamily = FontFamily.Serif, fontSize = 26.sp, letterSpacing = 5.sp, color = p.text)
+            Text("TODAY • " + state.today.format(DateTimeFormatter.ofPattern("EEEE, MMMM d", Locale.ENGLISH)).uppercase(),
+                fontSize = 13.sp, letterSpacing = 1.5.sp, color = p.secondary)
+            state.artwork()?.let {
+                Image(it, null, Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)), contentScale = ContentScale.FillWidth)
+            }
+            Text(state.verseText, fontFamily = FontFamily.Serif, fontSize = 28.sp, lineHeight = 40.sp,
+                textAlign = TextAlign.Center, color = p.text)
+            Text(verse.reference.uppercase(), fontSize = 15.sp, letterSpacing = 1.8.sp, color = p.secondary)
+            Box(Modifier.size(width = 64.dp, height = 1.dp).background(p.accent.copy(alpha = 0.4f)))
+        }
+        HorizontalDivider(color = p.secondary.copy(alpha = 0.2f))
+        Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 6.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+            IconButton({ state.toggleFavorite() }) {
+                Icon(if (state.isFavorite) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+                    if (state.isFavorite) "Remove from saved" else "Save verse", tint = if (state.isFavorite) p.accent else p.secondary)
+            }
+            IconButton(openArchive) { Icon(Icons.Filled.CalendarMonth, "History", tint = p.secondary) }
+            IconButton({
+                val send = Intent(Intent.ACTION_SEND).setType("text/plain")
+                    .putExtra(Intent.EXTRA_TEXT, "“${state.verseText}” — ${verse.reference}")
+                context.startActivity(Intent.createChooser(send, null))
+            }) { Icon(Icons.Filled.Share, "Share verse", tint = p.secondary) }
+            Box {
+                IconButton({ themeMenu = true }) { Icon(Icons.Filled.Palette, "Theme", tint = p.secondary) }
+                DropdownMenu(themeMenu, { themeMenu = false }) {
+                    ThemeId.entries.forEach { id ->
+                        val locked = !state.tokens.colors(id).free && !state.isSupporter
+                        DropdownMenuItem(
+                            text = { Text(id.title + if (state.theme == id) "  ✓" else "") },
+                            trailingIcon = { if (locked) Icon(Icons.Filled.Lock, null, Modifier.size(16.dp)) },
+                            onClick = { themeMenu = false; state.select(id) })
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun VerseCard(chip: String?, verse: Verse, state: AppState, p: Palette, favorite: Boolean?) {
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(p.card).padding(18.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            if (chip != null) Text(chip, fontSize = 13.sp, color = p.accent,
+                modifier = Modifier.clip(RoundedCornerShape(6.dp)).background(p.accent.copy(alpha = 0.15f)).padding(horizontal = 10.dp, vertical = 4.dp))
+            Spacer(Modifier.weight(1f))
+            if (favorite == true) IconButton({ state.toggleFavorite(verse.id) }) {
+                Icon(Icons.Filled.Favorite, "Remove from saved", tint = p.accent)
+            }
+        }
+        Text("“${verse.text(state.translation)}”", fontFamily = FontFamily.Serif, fontSize = 21.sp, color = p.text)
+        HorizontalDivider(color = p.secondary.copy(alpha = 0.2f))
+        Text("${verse.reference}  •  ${state.translationName}", fontSize = 14.sp, color = p.secondary)
+    }
+}
+
+@Composable
+fun SavedScreen(state: AppState, p: Palette) {
+    Column(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxWidth().padding(top = 24.dp, bottom = 12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text("Saved Verses", fontFamily = FontFamily.Serif, fontSize = 30.sp, color = p.text)
+            Text("Your peaceful collection", fontSize = 17.sp, color = p.secondary)
+        }
+        HorizontalDivider(color = p.secondary.copy(alpha = 0.2f))
+        LazyColumn(Modifier.weight(1f), contentPadding = androidx.compose.foundation.layout.PaddingValues(18.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            if (state.favoriteIds.isEmpty()) item {
+                Text("Tap the heart on any verse to keep it here.", color = p.secondary, modifier = Modifier.padding(top = 48.dp))
+            }
+            items(state.favoriteIds.toList()) { id ->
+                state.library.verse(id)?.let { v ->
+                    val day = state.history.days().firstOrNull { state.history.verseId(LocalDate.parse(it)) == v.id }
+                    VerseCard(day?.let { chip(LocalDate.parse(it)) }, v, state, p, true)
+                }
+            }
+        }
+        ThemesRow(state, p)
+        SettingsRow(state, p)
+    }
+}
+
+@Composable
+private fun ThemesRow(state: AppState, p: Palette) {
+    HorizontalDivider(color = p.secondary.copy(alpha = 0.2f))
+    Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Text("THEMES", fontSize = 13.sp, letterSpacing = 1.5.sp, color = p.secondary)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+            ThemeId.entries.forEach { id ->
+                val c = state.tokens.colors(id)
+                val locked = !c.free && !state.isSupporter
+                Column(Modifier.clickable { state.select(id) }, horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Box(Modifier.size(52.dp).clip(CircleShape).background(hex(c.background))
+                        .then(Modifier.padding(0.dp)), contentAlignment = Alignment.Center) {
+                        if (state.theme == id) Text("✓", color = hex(c.secondaryText), fontSize = 18.sp)
+                        else if (locked) Icon(Icons.Filled.Lock, "Supporter only", Modifier.size(16.dp), tint = hex(c.secondaryText))
+                    }
+                    Text(id.title, fontSize = 14.sp, color = p.text)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SettingsRow(state: AppState, p: Palette) {
+    val inOrder = state.mode is app.selah.core.ReadingMode.InOrder
+    Column(Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Pill("Curated daily", !inOrder, p) { state.setInOrder(false) }
+            Pill("In order", inOrder, p) { state.setInOrder(true) }
+            Spacer(Modifier.weight(1f))
+            Pill("WEB", state.translation == "web", p) { state.chooseTranslation("web") }
+            Pill("KJV", state.translation == "kjv", p) { state.chooseTranslation("kjv") }
+        }
+        Text("Supporter features • Offline & private", fontSize = 14.sp, color = p.secondary,
+            modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+    }
+}
+
+@Composable
+private fun Pill(label: String, selected: Boolean, p: Palette, onClick: () -> Unit) {
+    Text(label, fontSize = 13.sp, color = if (selected) p.background else p.text,
+        modifier = Modifier.clip(CircleShape).background(if (selected) p.text else p.secondary.copy(alpha = 0.15f))
+            .clickable(onClick = onClick).padding(horizontal = 12.dp, vertical = 6.dp))
+}
+
+@Composable
+fun ArchiveScreen(state: AppState, p: Palette) {
+    Column(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxWidth().padding(top = 24.dp, bottom = 12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text("Archive", fontFamily = FontFamily.Serif, fontSize = 30.sp, color = p.text)
+            Text("Verses from days gone by", fontSize = 17.sp, color = p.secondary)
+        }
+        HorizontalDivider(color = p.secondary.copy(alpha = 0.2f))
+        if (state.isSupporter) {
+            LazyColumn(contentPadding = androidx.compose.foundation.layout.PaddingValues(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                items((1..30).toList()) { n ->
+                    val day = state.today.minusDays(n.toLong())
+                    VerseCard(chip(day), state.verseOn(day), state, p, null)
+                }
+            }
+        } else {
+            Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                Icon(Icons.Filled.Lock, null, tint = p.secondary)
+                Spacer(Modifier.height(8.dp))
+                Text("The archive is a Supporter feature", fontFamily = FontFamily.Serif, color = p.secondary)
+                Text("Today’s verse is always free, offline, and ad-free.", fontSize = 14.sp, color = p.secondary)
+            }
+        }
+    }
+}

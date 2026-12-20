@@ -1,0 +1,14 @@
+{
+  "planVersion": 1,
+  "id": "daily-curated",
+  "note": "Order matters: the daily verse is days-since-0001-01-01 modulo this list. Append new entries at the END to avoid changing today's verse for existing users.",
+  "verses": [
+    { "id": "psa-46-10", "tags": ["stillness", "peace"] },
+    { "id": "psa-23-1", "tags": ["trust", "comfort"] },
+    { "id": "jhn-14-27", "tags": ["peace", "comfort"] },
+    { "id": "mat-6-34", "tags": ["anxiety", "trust"] },
+    { "id": "mat-11-28", "tags": ["rest"] },
+    { "id": "php-4-6", "tags": ["peace", "prayer"] },
+    { "id": "isa-41-10", "tags": ["courage", "comfort"] }
+  ]
+}

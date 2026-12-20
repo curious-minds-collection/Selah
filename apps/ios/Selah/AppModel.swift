@@ -1,0 +1,131 @@
+import SwiftUI
+import UIKit
+import SelahCore
+
+struct Palette {
+    let background: Color
+    let text: Color
+    let secondary: Color
+    let accent: Color
+    let card: Color
+}
+
+extension Color {
+    init(hex: String) {
+        let s = hex.trimmingCharacters(in: CharacterSet(charactersIn: "#"))
+        let v = UInt64(s, radix: 16) ?? 0
+        self.init(red: Double((v >> 16) & 0xFF) / 255, green: Double((v >> 8) & 0xFF) / 255, blue: Double(v & 0xFF) / 255)
+    }
+}
+
+enum ExtrasConfig {
+    /// Set to the CDN root once infra/ publishes extras; nil keeps the app fully offline.
+    static let baseURL: URL? = nil
+}
+
+@Observable @MainActor
+final class AppModel {
+    let library: VerseLibrary
+    let tokens: DesignTokens
+    let backgrounds: BackgroundManifest
+    let favorites: FavoritesStore
+    let history: HistoryStore
+    let extrasService: ExtrasService
+    private let defaults = UserDefaults.standard
+
+    var theme: ThemeID { didSet { defaults.set(theme.rawValue, forKey: "theme") } }
+    var translation: String { didSet { defaults.set(translation, forKey: "translation") } }
+    var mode: ReadingMode { didSet { defaults.set(try? JSONEncoder().encode(mode), forKey: "mode") } }
+    var today: DateComponents
+    var extras: DailyExtras?
+    var favoriteIDs: [String]
+    /// Real entitlement arrives with StoreKit 2 / Play Billing; debug builds unlock everything.
+    var isSupporter: Bool = {
+        #if DEBUG
+        true
+        #else
+        false
+        #endif
+    }()
+
+    init() {
+        guard let verses = Bundle.main.url(forResource: "verses", withExtension: nil),
+              let library = try? VerseLibrary(directory: verses),
+              let bgRoot = Bundle.main.url(forResource: "backgrounds", withExtension: nil),
+              let manifest = try? BackgroundManifest(data: Data(contentsOf: bgRoot.appending(path: "manifest.json"))),
+              let tokenURL = Bundle.main.url(forResource: "tokens", withExtension: nil),
+              let tokens = try? DesignTokens(data: Data(contentsOf: tokenURL.appending(path: "tokens.json")))
+        else { fatalError("Bundled verse data is missing or invalid; this is a build-time bug.") }
+        self.library = library
+        self.backgrounds = manifest
+        self.tokens = tokens
+
+        let fm = FileManager.default
+        let support = (try? fm.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true))
+            ?? fm.temporaryDirectory
+        let dir = support.appending(path: "Selah")
+        try? fm.createDirectory(at: dir, withIntermediateDirectories: true)
+        favorites = FavoritesStore(fileURL: dir.appending(path: "favorites.json"))
+        history = HistoryStore(fileURL: dir.appending(path: "history.json"))
+        let caches = fm.urls(for: .cachesDirectory, in: .userDomainMask).first ?? fm.temporaryDirectory
+        extrasService = ExtrasService(baseURL: ExtrasConfig.baseURL, cacheDirectory: caches.appending(path: "extras"))
+
+        theme = ThemeID(rawValue: defaults.string(forKey: "theme") ?? "") ?? .lightPaper
+        translation = defaults.string(forKey: "translation") ?? "web"
+        mode = (defaults.data(forKey: "mode").flatMap { try? JSONDecoder().decode(ReadingMode.self, from: $0) }) ?? .curated
+        today = VersePicker.localDate(Date(), in: .current)
+        favoriteIDs = favorites.all
+        history.record(day: dayKey, verseID: verse.id)
+    }
+
+    var dayKey: String { HistoryStore.key(today) }
+    var verse: Verse { mode.verse(on: today, library: library) }
+    var verseText: String { verse.text(for: translation) }
+    var translationName: String { translation == "kjv" ? "King James Version" : "World English Bible" }
+
+    var palette: Palette {
+        let c = tokens.colors(theme)
+        let bg = Color(hex: c.background)
+        return Palette(background: bg, text: Color(hex: c.text), secondary: Color(hex: c.secondaryText),
+                       accent: Color(hex: c.accent), card: theme == .charcoalDark ? Color(hex: "#2A2A2D") : Color.white.opacity(0.55))
+    }
+
+    var artwork: UIImage? {
+        if let url = extrasService.cachedImageURL(dayKey), let img = UIImage(contentsOfFile: url.path) { return img }
+        guard let bg = backgrounds.pick(for: verse, ordinal: VersePicker.ordinal(today)),
+              let root = Bundle.main.url(forResource: "backgrounds", withExtension: nil) else { return nil }
+        return UIImage(contentsOfFile: root.appending(path: bg.file).path)
+    }
+
+    var isFavorite: Bool { favoriteIDs.contains(verse.id) }
+
+    func toggleFavorite(_ id: String? = nil) {
+        favorites.toggle(id ?? verse.id)
+        favoriteIDs = favorites.all
+    }
+
+    @discardableResult
+    func select(_ id: ThemeID) -> Bool {
+        guard tokens.colors(id).free || isSupporter else { return false }
+        theme = id
+        return true
+    }
+
+    func refreshDay() {
+        let now = VersePicker.localDate(Date(), in: .current)
+        guard now != today else { return }
+        today = now
+        extras = nil
+        history.record(day: dayKey, verseID: verse.id)
+    }
+
+    func loadExtras() async { extras = await extrasService.load(day: dayKey) }
+
+    func verse(onDaysAgo n: Int) -> (key: String, verse: Verse)? {
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = .current
+        guard let base = cal.date(from: today), let d = cal.date(byAdding: .day, value: -n, to: base) else { return nil }
+        let c = cal.dateComponents([.year, .month, .day], from: d)
+        return (HistoryStore.key(c), mode.verse(on: c, library: library))
+    }
+}

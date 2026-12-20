@@ -1,0 +1,18 @@
+name: ios
+
+on:
+  push:
+    branches: [main]
+    tags: ["ios-v*"]
+    paths: ["apps/ios/**", "packages/verses/**", "packages/backgrounds/**", "packages/tokens/**", ".github/workflows/ios.yml"]
+  pull_request:
+    paths: ["apps/ios/**", "packages/verses/**", "packages/backgrounds/**", "packages/tokens/**", ".github/workflows/ios.yml"]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test SelahCore
+        working-directory: apps/ios/SelahCore
+        run: swift test

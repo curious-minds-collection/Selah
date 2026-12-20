@@ -1,0 +1,74 @@
+# Selah: Implementation Status
+
+Last updated: 2026-12-20. Working document; update as work lands.
+
+## Implemented
+
+### Repo and guardrails
+- Monorepo skeleton: `apps/ios`, `apps/android`, `packages/{verses,tokens,backgrounds}`, `infra`, `docs`, `.github`.
+- `AGENTS.md` with offline-first, no-login, no-ads invariants and the daily-pick contract.
+- `.gitignore` (build output, generated `Selah.xcodeproj`).
+- Path-filtered CI: `.github/workflows/ios.yml` (tags `ios-v*`, runs `swift test` on macOS) and `android.yml` (tags `android-v*`, placeholder only).
+- `docs/AppReviewNotes.md` (store review notes and privacy summary draft).
+- `docs/screenshots/` design mockups.
+
+### Data (`packages/`)
+- `verses/text/{web,kjv}/NN-book.json`: 5 books, 7 curated verses (Psalms, Isaiah, Matthew, John, Philippians).
+- `verses/plans/daily-curated.json`: curated daily order with tags (append-only).
+- `verses/book.schema.json` and golden fixture `verses/tests/fixtures/picker_cases.json`.
+- `backgrounds/manifest.json` + 2 placeholder images (cropped from mockups).
+- `tokens/tokens.json`: Light Paper, Warm Sepia, Charcoal Dark, serif type scale, `free` flag.
+
+### Swift core (`apps/ios/SelahCore`, 22 passing tests)
+- `VerseLibrary` loader and validation (WEB required, KJV optional).
+- `VersePicker`: date ordinal mod plan length; DST and timezone safe.
+- `ReadingMode`: `.curated` and `.inOrder(startDay:)`.
+- `FavoritesStore`, `HistoryStore` (local JSON, corrupt files fall back to empty).
+- `ExtrasService` (per-day cache, silent offline; no base URL set yet).
+- Background picker by tags; design tokens loader.
+
+### iOS app (`apps/ios/Selah`, XcodeGen `project.yml`)
+- Builds and runs on iPhone 18 Pro simulator.
+- Today view (matches mockup), Saved view, Archive view (last 30 days), tab bar.
+- Theme switcher, reading-mode and translation settings, share, save.
+- Debug builds treat the user as Supporter.
+
+## Not implemented / pending
+
+### iOS
+- [ ] Local morning notifications (`UNUserNotificationCenter`, schedule ~14 days ahead, title "Morning Verse").
+- [ ] WidgetKit Home and Lock Screen widgets (needs app group for shared data).
+- [ ] StoreKit 2 Supporter entitlement, Restore Purchases, real gating (archive, extra themes, past explainers). Release builds currently lock them with no way to unlock.
+- [ ] Visual check of Saved, Archive, Warm Sepia and Charcoal Dark screens.
+- [ ] App icon, launch screen polish, accessibility and Dynamic Type pass.
+- [ ] UI tests and app-level unit tests.
+- [ ] Fastlane / signing / TestFlight wiring in `ios.yml`.
+
+### Android
+- [ ] Entire app: Gradle project, Kotlin picker and stores passing the same golden fixture.
+- [ ] Compose UI, Glance widget, WorkManager/AlarmManager notifications, Play Billing.
+- [ ] Real `android.yml` build and test steps (currently skipped).
+- Note: no Android SDK or Gradle installed on this machine; nothing Android is compiled or verified.
+
+### Content
+- [ ] Expand seed to ~30+ verses, then a full ordered library; add matching KJV for each.
+- [ ] Verify all WEB/KJV text against an official public-domain source (current text was written from memory).
+- [ ] Replace placeholder background art with licensed/original images; extend the manifest tags.
+- [ ] Confirm the "ordered reader vs random swipe" interpretation (`ReadingMode.inOrder`).
+
+### Infra
+- [ ] CDN manifest and asset-prep scripts in `infra/` (daily images and 1–3 sentence explainers).
+- [ ] Set `ExtrasConfig.baseURL` once the CDN exists.
+
+### Manual (owner) tasks
+- [ ] App Store Connect and Play Console: bundle IDs (currently `app.selah.ios`), Supporter IAP product IDs.
+- [ ] Hosted privacy policy URL and contact email; fill into `AppReviewNotes.md`.
+- [ ] Audit dependencies before filling App Privacy / Data Safety.
+- [ ] Decide whether to remove `.idea/`.
+
+## Suggested next order
+1. iOS notifications, then widgets.
+2. StoreKit 2 gating.
+3. Content expansion and text verification.
+4. Android core, then UI, widget, billing.
+5. Infra extras pipeline, CI release wiring.

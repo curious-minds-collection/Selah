@@ -1,0 +1,9 @@
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+.DS_Store
+apps/ios/Selah.xcodeproj/
+.idea/
+*.iml
+.build/

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Selah Bible text file (one book, one translation)",
+  "description": "File name: <bookNumber>-<book>.json under text/<translation>/. Entries must be in canonical order (chapter, then verse).",
+  "type": "object",
+  "required": ["translation", "code", "book", "bookNumber", "verses"],
+  "additionalProperties": false,
+  "properties": {
+    "translation": { "enum": ["web", "kjv"] },
+    "code": { "type": "string", "pattern": "^[a-z0-9]{3}$" },
+    "book": { "type": "string", "minLength": 1 },
+    "bookNumber": { "type": "integer", "minimum": 1, "maximum": 66 },
+    "verses": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["chapter", "verse", "text"],
+        "additionalProperties": false,
+        "properties": {
+          "chapter": { "type": "integer", "minimum": 1 },
+          "verse": { "type": "integer", "minimum": 1 },
+          "text": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

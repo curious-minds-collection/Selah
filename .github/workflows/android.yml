@@ -1,0 +1,24 @@
+name: android
+
+# No Gradle project yet: add the build/test step once apps/android/ has one.
+on:
+  push:
+    branches: [main]
+    tags: ["android-v*"]
+    paths: ["apps/android/**", "packages/verses/**", "packages/backgrounds/**", "packages/tokens/**", ".github/workflows/android.yml"]
+  pull_request:
+    paths: ["apps/android/**", "packages/verses/**", "packages/backgrounds/**", "packages/tokens/**", ".github/workflows/android.yml"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test
+        working-directory: apps/android
+        run: |
+          if [ -x ./gradlew ]; then
+            echo "TODO: ./gradlew test"; exit 1
+          else
+            echo "No Gradle project yet; skipping."
+          fi

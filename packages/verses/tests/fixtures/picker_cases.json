@@ -1,0 +1,16 @@
+{
+  "planVersion": 1,
+  "verseCount": 7,
+  "cases": [
+    { "date": "2026-01-01", "index": 4, "id": "mat-11-28" },
+    { "date": "2026-03-07", "index": 6, "id": "isa-41-10" },
+    { "date": "2026-03-08", "index": 0, "id": "psa-46-10" },
+    { "date": "2026-03-09", "index": 1, "id": "psa-23-1" },
+    { "date": "2026-10-31", "index": 6, "id": "isa-41-10" },
+    { "date": "2026-11-01", "index": 0, "id": "psa-46-10" },
+    { "date": "2026-11-02", "index": 1, "id": "psa-23-1" },
+    { "date": "2026-12-31", "index": 4, "id": "mat-11-28" },
+    { "date": "2028-02-29", "index": 2, "id": "jhn-14-27" }
+  ],
+  "canonicalOrder": ["psa-23-1", "psa-46-10", "isa-41-10", "mat-6-34", "mat-11-28", "jhn-14-27", "php-4-6"]
+}

@@ -1,0 +1,10 @@
+{
+  "translation": "web",
+  "code": "psa",
+  "book": "Psalm",
+  "bookNumber": 19,
+  "verses": [
+    { "chapter": 23, "verse": 1, "text": "Yahweh is my shepherd: I shall lack nothing." },
+    { "chapter": 46, "verse": 10, "text": "Be still, and know that I am God. I will be exalted among the nations. I will be exalted in the earth." }
+  ]
+}

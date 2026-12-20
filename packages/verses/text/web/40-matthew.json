@@ -1,0 +1,10 @@
+{
+  "translation": "web",
+  "code": "mat",
+  "book": "Matthew",
+  "bookNumber": 40,
+  "verses": [
+    { "chapter": 6, "verse": 34, "text": "Therefore don’t be anxious for tomorrow, for tomorrow will be anxious for itself. Each day’s own evil is sufficient." },
+    { "chapter": 11, "verse": 28, "text": "Come to me, all you who labor and are heavily burdened, and I will give you rest." }
+  ]
+}

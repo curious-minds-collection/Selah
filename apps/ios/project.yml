@@ -1,0 +1,36 @@
+name: Selah
+options:
+  bundleIdPrefix: app.selah
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+packages:
+  SelahCore:
+    path: SelahCore
+targets:
+  Selah:
+    type: application
+    platform: iOS
+    sources:
+      - path: Selah
+      - path: ../../packages/verses
+        type: folder
+      - path: ../../packages/backgrounds
+        type: folder
+      - path: ../../packages/tokens
+        type: folder
+    dependencies:
+      - package: SelahCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.selah.ios
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: "Selah"
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_LSApplicationCategoryType: "public.app-category.lifestyle"

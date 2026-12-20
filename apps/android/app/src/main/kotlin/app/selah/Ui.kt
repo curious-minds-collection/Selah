@@ -83,6 +83,11 @@ private fun chip(day: LocalDate) = "${day.month.getDisplayName(TextStyle.SHORT, 
 @Composable
 fun SelahRoot(state: AppState, modifier: Modifier = Modifier, activity: android.app.Activity? = null) {
     val p = state.palette()
+    if (ExtrasConfig.BASE_URL != null) {
+        androidx.compose.runtime.LaunchedEffect(state.today) {
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { state.loadExtras(state.today) }
+        }
+    }
     if (state.showPaywall) state.billing?.let { PaywallDialog(state, it, p, activity) }
     var tab by remember { mutableIntStateOf(0) }
     Column(modifier.fillMaxSize().background(p.background)) {
@@ -125,6 +130,9 @@ fun TodayScreen(state: AppState, p: Palette, openArchive: () -> Unit) {
                 textAlign = TextAlign.Center, color = p.text)
             Text(verse.reference.uppercase(), fontSize = 15.sp, letterSpacing = 1.8.sp, color = p.secondary)
             Box(Modifier.size(width = 64.dp, height = 1.dp).background(p.accent.copy(alpha = 0.4f)))
+            state.extras?.explainer?.let {
+                Text(it, fontSize = 17.sp, lineHeight = 24.sp, textAlign = TextAlign.Center, color = p.secondary)
+            }
         }
         HorizontalDivider(color = p.secondary.copy(alpha = 0.2f))
         Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 6.dp), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -225,12 +233,14 @@ private fun SettingsRow(state: AppState, p: Palette) {
     val inOrder = state.mode is app.selah.core.ReadingMode.InOrder
     Column(Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Pill("Curated daily", !inOrder, p) { state.setInOrder(false) }
-            Pill("In order", inOrder, p) { state.setInOrder(true) }
+            Pill("Curated", !inOrder, p) { state.setInOrder(false) }
+            Pill("Sequential", inOrder, p) { state.setInOrder(true) }
             Spacer(Modifier.weight(1f))
             Pill("WEB", state.translation == "web", p) { state.chooseTranslation("web") }
             Pill("KJV", state.translation == "kjv", p) { state.chooseTranslation("kjv") }
         }
+        Text(if (inOrder) "Sequential: one verse forward each day, in Bible order." else "Curated: a varied verse each day.",
+            fontSize = 12.sp, color = p.secondary)
         ReminderRow(state, p)
         Text("Supporter features • Offline & private", fontSize = 14.sp, color = p.secondary,
             modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)

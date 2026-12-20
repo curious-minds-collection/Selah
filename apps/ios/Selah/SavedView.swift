@@ -103,14 +103,18 @@ struct SettingsSheet: View {
         @Bindable var model = model
         NavigationStack {
             Form {
-                Section("Daily verse") {
+                Section {
                     Picker("Style", selection: Binding(
                         get: { if case .curated = model.mode { return 0 } else { return 1 } },
                         set: { model.mode = $0 == 0 ? .curated : .inOrder(startDay: model.dayKey) }
                     )) {
-                        Text("Curated daily verse").tag(0)
-                        Text("Read in order from today").tag(1)
+                        Text("Curated (varied daily verse)").tag(0)
+                        Text("Sequential (read in Bible order, starting today)").tag(1)
                     }.pickerStyle(.inline).labelsHidden()
+                } header: {
+                    Text("Daily verse")
+                } footer: {
+                    Text("Sequential reading moves one verse forward each day through the Bible, in order. Curated picks a varied verse each day.")
                 }
                 Section("Translation") {
                     Picker("Translation", selection: $model.translation) {

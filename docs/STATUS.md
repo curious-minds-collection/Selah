@@ -81,3 +81,8 @@ Last updated: 2026-12-20. Working document; update as work lands.
 - Done: morning reminder (AlarmManager, Settings toggle + time picker, POST_NOTIFICATIONS prompt, reboot/timezone reschedule) and Glance home widget. Builds and launches on emulator; alarm delivery and widget rendering not yet visually verified.
 
 - Done: Play Billing (`Billing.kt`, product `app.selah.supporter`, one-time INAPP) behind `Monetization.PAYMENTS_ENABLED` (currently false). Paywall dialog + Archive unlock button verified with the switch on; entitlement cached for offline. Real purchase/restore NOT tested: needs the product in Play Console and an internal-testing build.
+
+- Done: content gate `DataIntegrityTests` (schema, WEB/KJV parity, plan coverage, tags vs backgrounds). It runs in Android CI on any `packages/**` change.
+- Done: Android online extras (`ExtrasService`, cached per day, offline-safe) with `ExtrasConfig.BASE_URL = null` until infra publishes. Unit-tested only.
+- Done: reading mode is labelled "Sequential" (Bible order from the start day) vs "Curated" on both platforms.
+- Manual verification steps: see `docs/MANUAL_CHECKS.md`.

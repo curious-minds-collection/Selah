@@ -10,6 +10,8 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import app.selah.core.BackgroundManifest
 import app.selah.core.DesignTokens
+import app.selah.core.DailyExtras
+import app.selah.core.ExtrasService
 import app.selah.core.FavoritesStore
 import app.selah.core.HistoryStore
 import app.selah.core.ReadingMode
@@ -31,6 +33,11 @@ import java.time.LocalDate
 object Monetization {
     const val PAYMENTS_ENABLED = false
     const val SUPPORTER_PRODUCT_ID = "app.selah.supporter"
+}
+
+object ExtrasConfig {
+    /** Set to the CDN root once infra/ publishes extras; null keeps the app fully offline. */
+    val BASE_URL: String? = null
 }
 
 class AppState(private val context: Context) {
@@ -55,6 +62,11 @@ class AppState(private val context: Context) {
     var today: LocalDate by mutableStateOf(LocalDate.now())
         private set
 
+    private val extrasService = ExtrasService(ExtrasConfig.BASE_URL, File(context.cacheDir, "extras"))
+    var extras by mutableStateOf<DailyExtras?>(null)
+        private set
+    private var extrasArt by mutableStateOf<ImageBitmap?>(null)
+
     var notificationsOn by mutableStateOf(prefs.getBoolean("notifOn", false))
         private set
     var notifyMinutes by mutableStateOf(prefs.getInt("notifMinutes", 8 * 60))
@@ -74,7 +86,18 @@ class AppState(private val context: Context) {
 
     fun verseOn(date: LocalDate): Verse = mode.verse(date, library)
 
+    /** Fetches (or reads the cache of) today's extras. Call from a background dispatcher; offline just leaves them empty. */
+    fun loadExtras(day: LocalDate) {
+        val key = day.toString()
+        val loaded = extrasService.load(key)
+        val art = extrasService.cachedImage(key)?.let {
+            runCatching { BitmapFactory.decodeFile(it.path)?.asImageBitmap() }.getOrNull()
+        }
+        if (day == today) { extras = loaded; extrasArt = art }
+    }
+
     fun artwork(): ImageBitmap? {
+        extrasArt?.let { return it }
         val bg = backgrounds.pick(verse, VersePicker.ordinal(today)) ?: return null
         return runCatching {
             assets.open("backgrounds/${bg.file}").use { BitmapFactory.decodeStream(it)?.asImageBitmap() }
@@ -126,6 +149,7 @@ class AppState(private val context: Context) {
         val now = LocalDate.now()
         if (now == today) return
         today = now
+        extras = null; extrasArt = null
         history.record(today, verse.id)
     }
 

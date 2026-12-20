@@ -42,14 +42,10 @@ final class AppModel {
     var today: DateComponents
     var extras: DailyExtras?
     var favoriteIDs: [String]
-    /// Real entitlement arrives with StoreKit 2 / Play Billing; debug builds unlock everything.
-    var isSupporter: Bool = {
-        #if DEBUG
-        true
-        #else
-        false
-        #endif
-    }()
+    let entitlements = EntitlementStore()
+    var showPaywall = false
+    /// With payments off, everything is unlocked.
+    var isSupporter: Bool { !Monetization.paymentsEnabled || entitlements.isSupporter }
 
     init() {
         guard let verses = Bundle.main.url(forResource: "verses", withExtension: nil),
@@ -111,7 +107,7 @@ final class AppModel {
 
     @discardableResult
     func select(_ id: ThemeID) -> Bool {
-        guard tokens.colors(id).free || isSupporter else { return false }
+        guard tokens.colors(id).free || isSupporter else { showPaywall = true; return false }
         theme = id
         return true
     }

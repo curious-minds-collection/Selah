@@ -32,7 +32,7 @@ Last updated: 2026-12-20. Working document; update as work lands.
 - Today view (matches mockup), Saved view, Archive view (last 30 days), tab bar.
 - Theme switcher, reading-mode and translation settings, share, save.
 - WidgetKit extension `SelahWidget`: small/medium Home widgets and Lock Screen rectangular/inline; bundles verse data, computes the day's verse offline, 7-day midnight timeline, shares reading mode and translation via App Group.
-- Debug builds treat the user as Supporter.
+- Payments switch: `Monetization.paymentsEnabled` in `apps/ios/Selah/Monetization.swift`, currently `false` (everything unlocked, no StoreKit calls, no paywall or locks). Set `true` to enable Supporter gating, `PaywallView` (purchase and Restore Purchases), and the `Selah.storekit` local test config. Android needs the same switch when Play Billing is added.
 - Local morning notifications (`Notifications.swift`): opt-in toggle and time in Reading settings, schedules the next 14 days ("Morning Verse"), rebuilt on launch, day change, and mode/translation change. Builds and launches; delivery not yet verified.
 
 ## Not implemented / pending
@@ -40,7 +40,7 @@ Last updated: 2026-12-20. Working document; update as work lands.
 ### iOS
 - [x] Local morning notifications done (see Implemented). Still to check on a device: permission prompt and delivery at the set time.
 - [x] Widgets built (see Implemented). Still to check by adding them on a simulator/device Home and Lock Screen; App Group `group.app.selah.shared` must be registered in the Apple Developer portal for device builds.
-- [ ] StoreKit 2 Supporter entitlement, Restore Purchases, real gating (archive, extra themes, past explainers). Release builds currently lock them with no way to unlock.
+- [x] StoreKit 2 gating built behind a switch (see Implemented). Pending: create the IAP in App Store Connect with product ID `app.selah.supporter`, test in sandbox, and gate past explainers.
 - [ ] Visual check of Saved, Archive, Warm Sepia and Charcoal Dark screens.
 - [ ] App icon, launch screen polish, accessibility and Dynamic Type pass.
 - [ ] UI tests and app-level unit tests.

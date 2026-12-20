@@ -1,0 +1,20 @@
+{
+  "identifier": "SELAH0001",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "4.99",
+      "familyShareable": true,
+      "internalID": "6740000001",
+      "localizations": [
+        { "description": "Archive, extra themes, and past reflections.", "displayName": "Selah Supporter", "locale": "en_US" }
+      ],
+      "productID": "app.selah.supporter",
+      "referenceName": "Selah Supporter",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {},
+  "subscriptionGroups": [],
+  "version": { "major": 4, "minor": 0 }
+}

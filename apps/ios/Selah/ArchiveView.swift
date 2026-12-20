@@ -29,6 +29,7 @@ struct ArchiveView: View {
                 Image(systemName: "lock").font(.system(size: 28))
                 Text("The archive is a Supporter feature").font(.system(size: 17, design: .serif))
                 Text("Today’s verse is always free, offline, and ad-free.").font(.system(size: 14))
+                Button("Become a Supporter") { model.showPaywall = true }.padding(.top, 8).foregroundStyle(p.accent)
             }
             .foregroundStyle(p.secondary).frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(p.background)

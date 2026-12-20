@@ -21,6 +21,7 @@ struct RootView: View {
 
     var body: some View {
         let p = model.palette
+        @Bindable var model = model
         TabView(selection: $tab) {
             TodayView(openArchive: { tab = 2 })
                 .tabItem { Label("Today", systemImage: "sun.max") }.tag(0)
@@ -33,6 +34,8 @@ struct RootView: View {
         .toolbarBackground(p.background, for: .tabBar)
         .toolbarBackground(.visible, for: .tabBar)
         .preferredColorScheme(model.theme == .charcoalDark ? .dark : .light)
-        .task { model.syncNotifications(); await model.loadExtras() }
+        .sheet(isPresented: $model.showPaywall) { PaywallView() }
+        .task { model.syncNotifications(); await model.entitlements.start() }
+        .task { await model.loadExtras() }
     }
 }

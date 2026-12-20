@@ -7,3 +7,8 @@ apps/ios/Selah.xcodeproj/
 .idea/
 *.iml
 .build/
+.gradle/
+**/build/
+local.properties
+*.apk
+*.aab

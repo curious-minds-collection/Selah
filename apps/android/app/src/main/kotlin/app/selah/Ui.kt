@@ -1,6 +1,14 @@
 package app.selah
 
+import android.Manifest
+import android.app.TimePickerDialog
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
+import java.time.LocalTime
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -222,8 +230,31 @@ private fun SettingsRow(state: AppState, p: Palette) {
             Pill("WEB", state.translation == "web", p) { state.chooseTranslation("web") }
             Pill("KJV", state.translation == "kjv", p) { state.chooseTranslation("kjv") }
         }
+        ReminderRow(state, p)
         Text("Supporter features • Offline & private", fontSize = 14.sp, color = p.secondary,
             modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+    }
+}
+
+@Composable
+private fun ReminderRow(state: AppState, p: Palette) {
+    val context = LocalContext.current
+    // Asks for notification permission only when the user turns reminders on; a denial simply leaves them off.
+    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        state.setNotifications(granted)
+    }
+    val time = LocalTime.of(state.notifyMinutes / 60, state.notifyMinutes % 60)
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Pill(if (state.notificationsOn) "Morning reminder: on" else "Morning reminder: off", state.notificationsOn, p) {
+            if (state.notificationsOn) state.setNotifications(false)
+            else if (Build.VERSION.SDK_INT >= 33 &&
+                ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
+                permission.launch(Manifest.permission.POST_NOTIFICATIONS)
+            else state.setNotifications(true)
+        }
+        if (state.notificationsOn) Pill(time.format(DateTimeFormatter.ofPattern("h:mm a", Locale.ENGLISH)), false, p) {
+            TimePickerDialog(context, { _, h, m -> state.chooseNotifyMinutes(h * 60 + m) }, time.hour, time.minute, false).show()
+        }
     }
 }
 

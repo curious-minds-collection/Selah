@@ -14,6 +14,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         state = AppState(applicationContext)
+        Reminders.sync(applicationContext)
         setContent { SelahRoot(state, Modifier.safeDrawingPadding()) }
     }
 

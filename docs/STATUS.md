@@ -75,3 +75,7 @@ Last updated: 2026-12-20. Working document; update as work lands.
 3. Content expansion and text verification.
 4. Android core, then UI, widget, billing.
 5. Infra extras pipeline, CI release wiring.
+
+
+## Android update
+- Done: morning reminder (AlarmManager, Settings toggle + time picker, POST_NOTIFICATIONS prompt, reboot/timezone reschedule) and Glance home widget. Builds and launches on emulator; alarm delivery and widget rendering not yet visually verified.

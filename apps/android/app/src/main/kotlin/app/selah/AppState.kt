@@ -17,6 +17,10 @@ import app.selah.core.ThemeId
 import app.selah.core.Verse
 import app.selah.core.VersePicker
 import app.selah.core.VerseLibrary
+import androidx.glance.appwidget.updateAll
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import java.io.File
 import java.time.LocalDate
 
@@ -49,6 +53,11 @@ class AppState(private val context: Context) {
     var mode: ReadingMode by mutableStateOf(loadMode())
         private set
     var today: LocalDate by mutableStateOf(LocalDate.now())
+        private set
+
+    var notificationsOn by mutableStateOf(prefs.getBoolean("notifOn", false))
+        private set
+    var notifyMinutes by mutableStateOf(prefs.getInt("notifMinutes", 8 * 60))
         private set
 
     /** With payments off, everything is unlocked. */
@@ -86,11 +95,30 @@ class AppState(private val context: Context) {
     fun chooseTranslation(code: String) {
         translation = code
         prefs.edit().putString("translation", code).apply()
+        refreshSurfaces()
     }
 
     fun setInOrder(inOrder: Boolean) {
         mode = if (inOrder) ReadingMode.InOrder(today) else ReadingMode.Curated
         prefs.edit().putString("mode", if (inOrder) "inOrder:$today" else "curated").apply()
+        refreshSurfaces()
+    }
+
+    fun setNotifications(on: Boolean) {
+        notificationsOn = on
+        prefs.edit().putBoolean("notifOn", on).apply()
+        Reminders.sync(context)
+    }
+
+    fun chooseNotifyMinutes(minutes: Int) {
+        notifyMinutes = minutes
+        prefs.edit().putInt("notifMinutes", minutes).apply()
+        Reminders.sync(context)
+    }
+
+    private fun refreshSurfaces() {
+        val app = context.applicationContext
+        CoroutineScope(Dispatchers.Default).launch { runCatching { SelahWidget().updateAll(app) } }
     }
 
     fun refreshDay() {

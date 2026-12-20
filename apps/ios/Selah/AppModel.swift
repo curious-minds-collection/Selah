@@ -34,8 +34,10 @@ final class AppModel {
     private let defaults = UserDefaults.standard
 
     var theme: ThemeID { didSet { defaults.set(theme.rawValue, forKey: "theme") } }
-    var translation: String { didSet { defaults.set(translation, forKey: "translation") } }
-    var mode: ReadingMode { didSet { defaults.set(try? JSONEncoder().encode(mode), forKey: "mode") } }
+    var translation: String { didSet { defaults.set(translation, forKey: "translation"); syncNotifications() } }
+    var mode: ReadingMode { didSet { defaults.set(try? JSONEncoder().encode(mode), forKey: "mode"); syncNotifications() } }
+    var notificationsEnabled: Bool { didSet { defaults.set(notificationsEnabled, forKey: "notifOn"); syncNotifications() } }
+    var notifyMinutes: Int { didSet { defaults.set(notifyMinutes, forKey: "notifMinutes"); syncNotifications() } }
     var today: DateComponents
     var extras: DailyExtras?
     var favoriteIDs: [String]
@@ -73,6 +75,8 @@ final class AppModel {
         theme = ThemeID(rawValue: defaults.string(forKey: "theme") ?? "") ?? .lightPaper
         translation = defaults.string(forKey: "translation") ?? "web"
         mode = (defaults.data(forKey: "mode").flatMap { try? JSONDecoder().decode(ReadingMode.self, from: $0) }) ?? .curated
+        notificationsEnabled = defaults.bool(forKey: "notifOn")
+        notifyMinutes = defaults.object(forKey: "notifMinutes") as? Int ?? 8 * 60
         today = VersePicker.localDate(Date(), in: .current)
         favoriteIDs = favorites.all
         history.record(day: dayKey, verseID: verse.id)
@@ -116,16 +120,31 @@ final class AppModel {
         guard now != today else { return }
         today = now
         extras = nil
+        syncNotifications()
         history.record(day: dayKey, verseID: verse.id)
     }
 
     func loadExtras() async { extras = await extrasService.load(day: dayKey) }
 
-    func verse(onDaysAgo n: Int) -> (key: String, verse: Verse)? {
+    func verse(onDaysAgo n: Int) -> (key: String, verse: Verse)? { verse(onDayOffset: -n) }
+
+    func verse(onDayOffset n: Int) -> (key: String, verse: Verse)? {
         var cal = Calendar(identifier: .gregorian)
         cal.timeZone = .current
-        guard let base = cal.date(from: today), let d = cal.date(byAdding: .day, value: -n, to: base) else { return nil }
+        guard let base = cal.date(from: today), let d = cal.date(byAdding: .day, value: n, to: base) else { return nil }
         let c = cal.dateComponents([.year, .month, .day], from: d)
         return (HistoryStore.key(c), mode.verse(on: c, library: library))
+    }
+
+    func syncNotifications() {
+        guard notificationsEnabled else { NotificationScheduler.cancelAll(); return }
+        NotificationScheduler.reschedule(hour: notifyMinutes / 60, minute: notifyMinutes % 60,
+                                         verseFor: { self.verse(onDayOffset: $0) }, translation: translation)
+    }
+
+    /// Asks for permission when the user turns reminders on; reverts quietly if denied.
+    func setNotifications(_ on: Bool) async {
+        if on, !(await NotificationScheduler.requestAccess()) { notificationsEnabled = false; return }
+        notificationsEnabled = on
     }
 }

@@ -33,6 +33,6 @@ struct RootView: View {
         .toolbarBackground(p.background, for: .tabBar)
         .toolbarBackground(.visible, for: .tabBar)
         .preferredColorScheme(model.theme == .charcoalDark ? .dark : .light)
-        .task { await model.loadExtras() }
+        .task { model.syncNotifications(); await model.loadExtras() }
     }
 }

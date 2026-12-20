@@ -118,10 +118,21 @@ struct SettingsSheet: View {
                         Text("King James Version").tag("kjv")
                     }.pickerStyle(.inline).labelsHidden()
                 }
+                Section("Morning reminder") {
+                    Toggle("Daily verse notification", isOn: Binding(
+                        get: { model.notificationsEnabled },
+                        set: { on in Task { await model.setNotifications(on) } }))
+                    if model.notificationsEnabled {
+                        DatePicker("Time", selection: Binding(
+                            get: { Calendar.current.date(bySettingHour: model.notifyMinutes / 60, minute: model.notifyMinutes % 60, second: 0, of: Date()) ?? Date() },
+                            set: { let c = Calendar.current.dateComponents([.hour, .minute], from: $0); model.notifyMinutes = (c.hour ?? 8) * 60 + (c.minute ?? 0) }),
+                            displayedComponents: .hourAndMinute)
+                    }
+                }
             }
             .navigationTitle("Reading")
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
         }
-        .presentationDetents([.medium])
+        .presentationDetents([.medium, .large])
     }
 }

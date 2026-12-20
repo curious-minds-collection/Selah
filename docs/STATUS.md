@@ -32,11 +32,12 @@ Last updated: 2026-12-20. Working document; update as work lands.
 - Today view (matches mockup), Saved view, Archive view (last 30 days), tab bar.
 - Theme switcher, reading-mode and translation settings, share, save.
 - Debug builds treat the user as Supporter.
+- Local morning notifications (`Notifications.swift`): opt-in toggle and time in Reading settings, schedules the next 14 days ("Morning Verse"), rebuilt on launch, day change, and mode/translation change. Builds and launches; delivery not yet verified.
 
 ## Not implemented / pending
 
 ### iOS
-- [ ] Local morning notifications (`UNUserNotificationCenter`, schedule ~14 days ahead, title "Morning Verse").
+- [x] Local morning notifications done (see Implemented). Still to check on a device: permission prompt and delivery at the set time.
 - [ ] WidgetKit Home and Lock Screen widgets (needs app group for shared data).
 - [ ] StoreKit 2 Supporter entitlement, Restore Purchases, real gating (archive, extra themes, past explainers). Release builds currently lock them with no way to unlock.
 - [ ] Visual check of Saved, Archive, Warm Sepia and Charcoal Dark screens.

@@ -26,7 +26,7 @@ import java.time.LocalDate
 
 /**
  * Single switch for all monetization.
- * false: every feature is unlocked and no billing code runs. true: Supporter gating applies (Play Billing to follow).
+ * false: every feature is unlocked and no billing code runs. true: Supporter gating applies via Play Billing.
  */
 object Monetization {
     const val PAYMENTS_ENABLED = false
@@ -61,7 +61,8 @@ class AppState(private val context: Context) {
         private set
 
     /** With payments off, everything is unlocked. */
-    val isSupporter: Boolean get() = !Monetization.PAYMENTS_ENABLED
+    val billing: SupporterBilling? = if (Monetization.PAYMENTS_ENABLED) SupporterBilling(context) else null
+    val isSupporter: Boolean get() = billing?.owned ?: true
     var showPaywall by mutableStateOf(false)
 
     init { history.record(today, verse.id) }

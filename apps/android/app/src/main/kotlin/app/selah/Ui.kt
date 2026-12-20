@@ -81,8 +81,9 @@ fun AppState.palette(): Palette {
 private fun chip(day: LocalDate) = "${day.month.getDisplayName(TextStyle.SHORT, Locale.ENGLISH).uppercase()} ${day.dayOfMonth}"
 
 @Composable
-fun SelahRoot(state: AppState, modifier: Modifier = Modifier) {
+fun SelahRoot(state: AppState, modifier: Modifier = Modifier, activity: android.app.Activity? = null) {
     val p = state.palette()
+    if (state.showPaywall) state.billing?.let { PaywallDialog(state, it, p, activity) }
     var tab by remember { mutableIntStateOf(0) }
     Column(modifier.fillMaxSize().background(p.background)) {
         Box(Modifier.weight(1f)) {
@@ -286,7 +287,34 @@ fun ArchiveScreen(state: AppState, p: Palette) {
                 Spacer(Modifier.height(8.dp))
                 Text("The archive is a Supporter feature", fontFamily = FontFamily.Serif, color = p.secondary)
                 Text("Today’s verse is always free, offline, and ad-free.", fontSize = 14.sp, color = p.secondary)
+                Spacer(Modifier.height(12.dp))
+                Pill("Unlock Supporter", true, p) { state.showPaywall = true }
             }
         }
     }
+}
+
+@Composable
+private fun PaywallDialog(state: AppState, billing: SupporterBilling, p: Palette, activity: android.app.Activity?) {
+    if (billing.owned) { state.showPaywall = false; return }
+    androidx.compose.material3.AlertDialog(
+        onDismissRequest = { state.showPaywall = false },
+        containerColor = p.background,
+        title = { Text("Selah Supporter", fontFamily = FontFamily.Serif, color = p.text) },
+        text = {
+            Text("One-time purchase. Unlocks the archive, Warm Sepia and Charcoal Dark themes, and past explainers. " +
+                "Today’s verse stays free, offline, and ad-free.", color = p.secondary)
+        },
+        confirmButton = {
+            androidx.compose.material3.TextButton(onClick = { activity?.let(billing::purchase) }) {
+                Text(billing.price?.let { "Unlock for $it" } ?: "Unlock", color = p.text)
+            }
+        },
+        dismissButton = {
+            Row {
+                androidx.compose.material3.TextButton(onClick = billing::restore) { Text("Restore", color = p.secondary) }
+                androidx.compose.material3.TextButton(onClick = { state.showPaywall = false }) { Text("Not now", color = p.secondary) }
+            }
+        },
+    )
 }

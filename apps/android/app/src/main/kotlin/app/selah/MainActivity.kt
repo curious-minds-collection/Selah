@@ -15,11 +15,12 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         state = AppState(applicationContext)
         Reminders.sync(applicationContext)
-        setContent { SelahRoot(state, Modifier.safeDrawingPadding()) }
+        setContent { SelahRoot(state, Modifier.safeDrawingPadding(), this) }
     }
 
     override fun onResume() {
         super.onResume()
         state.refreshDay()
+        state.billing?.refresh()
     }
 }

@@ -17,7 +17,7 @@ Build/run: `cd apps/ios && xcodegen generate`, open `Selah.xcodeproj`, run schem
 1. **Themes:** Today > palette button. Light Paper, Warm Sepia, Charcoal Dark. Look for unreadable text, the nav bar, and the Saved/Archive tabs in each theme.
 2. **Saved:** tap the heart on Today, open Saved: the verse is listed, and survives an app relaunch.
 3. **Archive:** 30 past days show verses; today's verse matches Today.
-4. **Sequential mode:** Settings > Daily verse > Sequential. Today shows the next verse in Bible order from today. Back to Curated restores the plan verse.
+4. **Sequential mode:** Settings > Daily verse > Sequential. Today shows the first verse in Bible order (Exodus 14:14) on the start day, then advances one verse per day. Back to Curated restores the plan verse.
 5. **Notifications:** Settings > Morning reminder on > Allow. Set the time 2 minutes ahead, background the app (Cmd+Shift+H), wait. Banner reads "Morning Verse". Deny case: turn it on, choose Don't Allow: no error modal and the toggle just stays off. Rescheduling: change translation, check the next banner uses the new text.
 6. **Widgets (simulator):** long-press Home > + > Selah: small, medium. Lock Screen widgets need a device or the Lock Screen editor. The verse matches the app, and updates after changing mode/translation.
 7. **Offline:** enable Airplane mode (device) and relaunch: Today, Saved, Archive, widget and reminder all work with no spinner or alert.

@@ -91,9 +91,17 @@ Last updated: 2026-12-20 (HEAD `2f6cda8`, local; push pending). Working document
 - [ ] Run the manual device/emulator checks in `docs/MANUAL_CHECKS.md`; register App Group `group.app.selah.shared`.
 - [ ] Do not flip the payments flags until store products exist and sandbox/internal-test purchases pass.
 
+## iOS widgets and notifications audit
+- Code audit: App Group reads/writes (`group.app.selah.shared`, keys `mode`, `translation`, `theme`, `notifOn`, `notifMinutes`) are consistent between app and widget; widget reloads timelines on every change; widget timeline has one entry per local midnight for 7 days.
+- Fixed: `NotificationScheduler.reschedule` called an async cancel and then added requests immediately, so the cancel could delete the new schedule. Adds now run after removal completes (`Notifications.swift`).
+- Verified: `swift test` 24 pass, `xcodebuild` succeeds, app installs and launches, Saved settings sheet shows Curated/Sequential and WEB/KJV. `paymentsEnabled` still false.
+- Not verified on simulator: widget add, Lock Screen widget, permission prompt, 14-day rebuild (`simctl privacy grant` is blocked here; automation cannot long-press or scroll).
+- Known gaps: widget ignores the selected theme (always Light Paper); Sequential label says "starting today" but day 0 is Exodus 14:14.
+- Signed-device checks left: register App Group and IDs `app.selah.ios` / `app.selah.ios.widget`, set `DEVELOPMENT_TEAM`, real delivery, reboot, DST/timezone change, Lock Screen widget.
+
 ## Suggested next order
 1. `git push` the local commits after `72ebebe`.
-2. iOS widget and notification delivery (Android is verified on the emulator; screens are done on both).
+2. iOS widget and notification simulator walk-through (Home/Lock widget add and reminder toggle need a hold/scroll gesture the automation lacks; do by hand per MANUAL_CHECKS) and signed-device delivery (Android is verified on the emulator; screens are done on both).
 3. Real art, proofread, explainer review.
 4. Domain + bucket + CDN, set base URLs, end-to-end extras test.
 5. Store products, signing/Fastlane/TestFlight/Play release steps, then the payments switch.

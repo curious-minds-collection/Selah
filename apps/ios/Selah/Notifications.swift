@@ -11,21 +11,28 @@ enum NotificationScheduler {
         (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false
     }
 
-    static func cancelAll() {
+    static func cancelAll() { cancelPending {} }
+
+    /// Removal is asynchronous, so anything that adds requests afterwards must run in `then`.
+    private static func cancelPending(then: @escaping () -> Void) {
         let center = UNUserNotificationCenter.current()
         center.getPendingNotificationRequests { reqs in
             center.removePendingNotificationRequests(
                 withIdentifiers: reqs.map(\.identifier).filter { $0.hasPrefix(prefix) })
+            then()
         }
     }
 
     /// Rebuilds the whole window so a changed reading mode, translation or time takes effect.
     static func reschedule(hour: Int, minute: Int, verseFor: (Int) -> (key: String, verse: Verse)?, translation: String) {
-        cancelAll()
+        let entries = (0..<horizonDays).compactMap(verseFor)
+        cancelPending { schedule(entries: entries, hour: hour, minute: minute) }
+    }
+
+    private static func schedule(entries: [(key: String, verse: Verse)], hour: Int, minute: Int) {
         let center = UNUserNotificationCenter.current()
         let cal = Calendar(identifier: .gregorian)
-        for offset in 0..<horizonDays {
-            guard let entry = verseFor(offset) else { continue }
+        for entry in entries {
             let parts = entry.key.split(separator: "-").compactMap { Int($0) }
             guard parts.count == 3 else { continue }
             var when = DateComponents(year: parts[0], month: parts[1], day: parts[2], hour: hour, minute: minute)

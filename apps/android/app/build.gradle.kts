@@ -16,8 +16,16 @@ android {
         versionName = "0.1.0"
     }
 
+    // Blank (the default) keeps online extras off. Set in gradle.properties or ~/.gradle/gradle.properties; see infra/README.md.
+    val stagingExtras = providers.gradleProperty("selahExtrasStagingUrl").orElse("").get()
+    val productionExtras = providers.gradleProperty("selahExtrasProductionUrl").orElse("").get()
+
     buildTypes {
-        release { isMinifyEnabled = false }
+        debug { buildConfigField("String", "EXTRAS_BASE_URL", "\"$stagingExtras\"") }
+        release {
+            isMinifyEnabled = false
+            buildConfigField("String", "EXTRAS_BASE_URL", "\"$productionExtras\"")
+        }
     }
 
     compileOptions {
@@ -25,7 +33,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    buildFeatures { compose = true }
+    buildFeatures { compose = true; buildConfig = true }
 
     // packages/{verses,backgrounds,tokens} become assets/{verses,backgrounds,tokens}: one source of truth shared with iOS.
     sourceSets["main"].assets.srcDir(rootDir.resolve("../../packages"))

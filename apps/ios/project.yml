@@ -27,7 +27,17 @@ targets:
       path: Selah/Selah.entitlements
       properties:
         com.apple.security.application-groups: [group.app.selah.shared]
+    info:
+      path: Selah/Info.plist
+      properties:
+        SelahExtrasBaseURL: $(SELAH_EXTRAS_BASE_URL)
     settings:
+      configs:
+        # CDN roots for online extras (https, no trailing slash). Blank = extras off. See infra/README.md.
+        Debug:
+          SELAH_EXTRAS_BASE_URL: ""
+        Release:
+          SELAH_EXTRAS_BASE_URL: ""
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.selah.ios
         MARKETING_VERSION: "0.1.0"

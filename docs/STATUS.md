@@ -60,8 +60,13 @@ Last updated: 2026-12-20. Working document; update as work lands.
 - [ ] Confirm the "ordered reader vs random swipe" interpretation (`ReadingMode.inOrder`).
 
 ### Infra
-- [ ] CDN manifest and asset-prep scripts in `infra/` (daily images and 1–3 sentence explainers).
-- [ ] Set `ExtrasConfig.baseURL` once the CDN exists.
+- [x] Extras generator + validator in `infra/` (`extras/<date>.json`, hashed images, manifest), 13 `node --test` tests, path-filtered `infra.yml` CI. See `infra/README.md`.
+- [x] 46 draft explainers (`infra/content/explainers.json`); placeholder art reused from `packages/backgrounds`.
+- [x] `publish.sh` (S3-compatible, cache headers). Untested against a real bucket.
+- [x] Staging/production base URL wiring: iOS `SELAH_EXTRAS_BASE_URL` per configuration, Android `selahExtrasStagingUrl`/`selahExtrasProductionUrl`. Both blank, so extras stay off.
+- [ ] Pick the domain, create buckets/CDN, fill `infra/config.json` and the two app settings.
+- [ ] Licensed/original art and editorial review of explainers.
+- [ ] Scheduled publish + signing/Fastlane/Play release steps in CI.
 
 ### Manual (owner) tasks
 - [ ] App Store Connect and Play Console: bundle IDs (currently `app.selah.ios`), Supporter IAP product IDs.
@@ -91,3 +96,7 @@ Last updated: 2026-12-20. Working document; update as work lands.
 - Done: background manifest covers all 16 tags used by the plan. **Art is still two placeholder images** shared across tags; replace with licensed/original art.
 - Note: growing the plan changed which verse each date maps to (expected pre-release; after launch only append).
 - Pending: human proofread of the verses and a check of the WEB naming/trademark guidance; privacy docs updated for the Android INTERNET permission (see AppReviewNotes).
+
+### Infra extras pipeline
+- Done: generator/validator, config wiring, CI. Clients now send/accept `verseId` (extras for a different verse, e.g. Sequential mode, are ignored) and iOS only accepts HTTP 200. 404/offline/garbage stay silent on both platforms. New unit tests on both. Monetization flags untouched (both still off).
+- Manual: nothing end-to-end tested against a live CDN; see `infra/README.md` "Not done yet".

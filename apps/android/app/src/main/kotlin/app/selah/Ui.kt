@@ -84,7 +84,7 @@ private fun chip(day: LocalDate) = "${day.month.getDisplayName(TextStyle.SHORT, 
 fun SelahRoot(state: AppState, modifier: Modifier = Modifier, activity: android.app.Activity? = null) {
     val p = state.palette()
     if (ExtrasConfig.BASE_URL != null) {
-        androidx.compose.runtime.LaunchedEffect(state.today) {
+        androidx.compose.runtime.LaunchedEffect(state.today, state.verse.id) {
             kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { state.loadExtras(state.today) }
         }
     }

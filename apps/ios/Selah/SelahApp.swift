@@ -36,6 +36,6 @@ struct RootView: View {
         .preferredColorScheme(model.theme == .charcoalDark ? .dark : .light)
         .sheet(isPresented: $model.showPaywall) { PaywallView() }
         .task { model.syncNotifications(); await model.entitlements.start() }
-        .task { await model.loadExtras() }
+        .task(id: "\(model.dayKey)/\(model.verse.id)") { await model.loadExtras() }
     }
 }

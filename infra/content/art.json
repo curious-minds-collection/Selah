@@ -1,0 +1,7 @@
+{
+  "note": "Online daily art. Paths are relative to the repo root. These two entries are PLACEHOLDERS reusing the bundled app art; replace with licensed or original images (drop files in infra/art/ and list them here). Every plan tag must appear on at least one image.",
+  "images": [
+    { "id": "lake", "file": "packages/backgrounds/images/lake.jpg", "tags": ["stillness", "peace", "rest", "prayer", "gratitude", "joy", "love", "forgiveness"] },
+    { "id": "mountains", "file": "packages/backgrounds/images/mountains.jpg", "tags": ["trust", "comfort", "courage", "anxiety", "strength", "wisdom", "faith", "hope"] }
+  ]
+}

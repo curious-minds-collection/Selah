@@ -17,7 +17,7 @@ A calm, 30-second, anti-doomscrolling daily verse ritual. Read this before chang
 | `apps/android/` | Kotlin, Glance widget, Play Billing |
 | `packages/verses/` | Seed data, JSON schema, golden picker fixtures |
 | `packages/tokens/` | Theme + typography tokens |
-| `infra/` | CDN manifest / asset prep scripts |
+| `infra/` | CDN manifest / asset prep scripts (`node infra/scripts/build-extras.mjs`; see `infra/README.md`) |
 | `docs/` | Store review notes and screenshots |
 | `.github/workflows/` | Path-scoped CI; releases via `ios-v*` / `android-v*` tags |
 

@@ -228,6 +228,26 @@ func instant(_ iso: String) -> Date { ISO8601DateFormatter().date(from: iso)! }
         #expect(await offline.load(day: "2026-12-20") == first)
     }
 
+    @Test func extrasForAnotherVerseAreIgnoredAndNotCached() async {
+        let dir = tmpDir(); defer { try? FileManager.default.removeItem(at: dir) }
+        let payload = #"{"verseId":"psa-23-1","explainer":"Shepherd.","imageURL":"https://cdn.example/a.jpg"}"#
+        let s = ExtrasService(baseURL: URL(string: "https://cdn.example")!, cacheDirectory: dir) { _ in Data(payload.utf8) }
+        #expect(await s.load(day: "2026-12-20", verseID: "jhn-3-16") == nil)
+        #expect(s.cached("2026-12-20") == nil)
+        #expect(s.cachedImageURL("2026-12-20") == nil)
+        #expect(await s.load(day: "2026-12-20", verseID: "psa-23-1")?.explainer == "Shepherd.")
+        #expect(s.cached("2026-12-20", verseID: "jhn-3-16") == nil)
+    }
+
+    @Test func serverErrorsAndGarbageAreSilent() async {
+        let dir = tmpDir(); defer { try? FileManager.default.removeItem(at: dir) }
+        let notFound = ExtrasService(baseURL: URL(string: "https://cdn.example")!, cacheDirectory: dir) { _ in throw URLError(.badServerResponse) }
+        #expect(await notFound.load(day: "2026-12-20") == nil)
+        let html = ExtrasService(baseURL: URL(string: "https://cdn.example")!, cacheDirectory: dir) { _ in Data("<html>404</html>".utf8) }
+        #expect(await html.load(day: "2026-12-20") == nil)
+        #expect(html.cached("2026-12-20") == nil)
+    }
+
     @Test func noBaseURLMeansNoExtras() async {
         let s = ExtrasService(baseURL: nil, cacheDirectory: tmpDir())
         #expect(await s.load(day: "2026-12-20") == nil)

@@ -1,0 +1,7 @@
+{
+  "note": "Replace the .invalid hosts with the real CDN hosts. Must be https, no trailing slash. These must match the app's staging/production extras URL settings (see infra/README.md).",
+  "environments": {
+    "staging": { "baseUrl": "https://extras-staging.selah.invalid" },
+    "production": { "baseUrl": "https://extras.selah.invalid" }
+  }
+}

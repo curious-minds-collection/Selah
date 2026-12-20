@@ -8,7 +8,10 @@ import java.net.URL
 
 /** Optional online extras for one day. Everything is optional so offline simply means "nothing extra". */
 @Serializable
-data class DailyExtras(val explainer: String? = null, val imageURL: String? = null)
+data class DailyExtras(val explainer: String? = null, val imageURL: String? = null, val verseId: String? = null) {
+    /** Older payloads carry no verseId and are accepted for any verse. */
+    fun matches(id: String?) = verseId == null || id == null || verseId == id
+}
 
 /**
  * Fetches `<baseUrl>/extras/<YYYY-MM-DD>.json` once per day and caches it (plus the image) on disk.
@@ -27,15 +30,17 @@ class ExtrasService(
 
     fun cachedImage(day: String): File? = File(cacheDir, "$day.img").takeIf { it.exists() }
 
-    fun cached(day: String): DailyExtras? =
-        runCatching { json.decodeFromString<DailyExtras>(jsonFile(day).readText()) }.getOrNull()
+    /** `verseId` is the verse on screen; extras written for a different verse (sequential readers) are ignored. */
+    fun cached(day: String, verseId: String? = null): DailyExtras? =
+        runCatching { json.decodeFromString<DailyExtras>(jsonFile(day).readText()) }.getOrNull()?.takeIf { it.matches(verseId) }
 
-    fun load(day: String): DailyExtras? {
-        cached(day)?.let { return it }
+    fun load(day: String, verseId: String? = null): DailyExtras? {
+        cached(day, verseId)?.let { return it }
         val base = baseUrl?.trimEnd('/') ?: return null
         return runCatching {
             val data = fetch("$base/extras/$day.json")
             val extras = json.decodeFromString<DailyExtras>(data.decodeToString())
+            if (!extras.matches(verseId)) return null
             extras.imageURL?.let { url -> runCatching { writeAtomic(File(cacheDir, "$day.img"), fetch(url)) } }
             writeAtomic(jsonFile(day), data)
             extras

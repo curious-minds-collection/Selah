@@ -36,8 +36,8 @@ object Monetization {
 }
 
 object ExtrasConfig {
-    /** Set to the CDN root once infra/ publishes extras; null keeps the app fully offline. */
-    val BASE_URL: String? = null
+    /** CDN root from BuildConfig (debug = staging, release = production; see app/build.gradle.kts). Blank keeps the app fully offline. */
+    val BASE_URL: String? = BuildConfig.EXTRAS_BASE_URL.trim().takeIf { it.startsWith("https://") }
 }
 
 class AppState(private val context: Context) {
@@ -89,8 +89,8 @@ class AppState(private val context: Context) {
     /** Fetches (or reads the cache of) today's extras. Call from a background dispatcher; offline just leaves them empty. */
     fun loadExtras(day: LocalDate) {
         val key = day.toString()
-        val loaded = extrasService.load(key)
-        val art = extrasService.cachedImage(key)?.let {
+        val loaded = extrasService.load(key, verse.id)
+        val art = loaded?.let { extrasService.cachedImage(key) }?.let {
             runCatching { BitmapFactory.decodeFile(it.path)?.asImageBitmap() }.getOrNull()
         }
         if (day == today) { extras = loaded; extrasArt = art }

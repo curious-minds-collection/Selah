@@ -20,8 +20,13 @@ extension Color {
 }
 
 enum ExtrasConfig {
-    /// Set to the CDN root once infra/ publishes extras; nil keeps the app fully offline.
-    static let baseURL: URL? = nil
+    /// CDN root from the SelahExtrasBaseURL Info.plist key (Debug = staging, Release = production, see project.yml).
+    /// Blank or invalid keeps the app fully offline.
+    static let baseURL: URL? = {
+        guard let raw = Bundle.main.object(forInfoDictionaryKey: "SelahExtrasBaseURL") as? String,
+              let url = URL(string: raw.trimmingCharacters(in: .whitespaces)), url.scheme == "https" else { return nil }
+        return url
+    }()
 }
 
 @Observable @MainActor
@@ -92,7 +97,7 @@ final class AppModel {
     }
 
     var artwork: UIImage? {
-        if let url = extrasService.cachedImageURL(dayKey), let img = UIImage(contentsOfFile: url.path) { return img }
+        if extras != nil, let url = extrasService.cachedImageURL(dayKey), let img = UIImage(contentsOfFile: url.path) { return img }
         guard let bg = backgrounds.pick(for: verse, ordinal: VersePicker.ordinal(today)),
               let root = Bundle.main.url(forResource: "backgrounds", withExtension: nil) else { return nil }
         return UIImage(contentsOfFile: root.appending(path: bg.file).path)
@@ -121,7 +126,7 @@ final class AppModel {
         history.record(day: dayKey, verseID: verse.id)
     }
 
-    func loadExtras() async { extras = await extrasService.load(day: dayKey) }
+    func loadExtras() async { extras = await extrasService.load(day: dayKey, verseID: verse.id) }
 
     func verse(onDaysAgo n: Int) -> (key: String, verse: Verse)? { verse(onDayOffset: -n) }
 

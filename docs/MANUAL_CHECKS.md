@@ -55,7 +55,7 @@ adb exec-out screencap -p > /tmp/shot.png
 7. **Offline:** `adb shell cmd connectivity airplane-mode enable`, relaunch: everything works. Disable afterward.
 
 ### Android extras (after `ExtrasConfig.BASE_URL` is set)
-1. Publish `extras/<YYYY-MM-DD>.json` (`{"explainer": "...", "imageURL": "https://..."}`) to the CDN. Set `ExtrasConfig.BASE_URL` (Android) and `ExtrasConfig.baseURL` (iOS) to the root over HTTPS.
+1. Build and publish extras per `infra/README.md` (`extras/<YYYY-MM-DD>.json` with `verseId`, `explainer`, `imageURL`). Set `ExtrasConfig.BASE_URL` (Android) and `ExtrasConfig.baseURL` (iOS) to the root over HTTPS.
 2. Launch online: explainer and art appear. Then airplane mode and relaunch the same day: they still show (cached). Next day offline: verse only, no spinner or error.
 
 ### Android purchase (Play internal testing)

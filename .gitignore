@@ -12,3 +12,4 @@ apps/ios/Selah.xcodeproj/
 local.properties
 *.apk
 *.aab
+infra/dist/

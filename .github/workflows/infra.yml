@@ -1,0 +1,21 @@
+name: infra
+
+on:
+  push:
+    branches: [main]
+    paths: ["infra/**", "packages/verses/**", "packages/backgrounds/**", ".github/workflows/infra.yml"]
+  pull_request:
+    paths: ["infra/**", "packages/verses/**", "packages/backgrounds/**", ".github/workflows/infra.yml"]
+
+jobs:
+  extras:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node --test infra/scripts/build-extras.test.mjs
+      - run: node infra/scripts/build-extras.mjs --check
+      - name: Build staging bundle (no upload)
+        run: node infra/scripts/build-extras.mjs --env staging --days 30

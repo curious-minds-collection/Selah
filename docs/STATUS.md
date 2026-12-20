@@ -50,7 +50,7 @@ Last updated: 2026-12-20. Working document; update as work lands.
 - [ ] Entire app: Gradle project, Kotlin picker and stores passing the same golden fixture.
 - [ ] Compose UI, Glance widget, WorkManager/AlarmManager notifications, Play Billing.
 - [ ] Real `android.yml` build and test steps (currently skipped).
-- Note: no Android SDK or Gradle installed on this machine; nothing Android is compiled or verified.
+- Toolchain installed on this machine (2026-12-20): OpenJDK 17, Gradle 9.9.4, Android SDK at `/opt/homebrew/share/android-commandlinetools` (platform 35, build-tools 35.0.0, emulator, arm64 image), AVD `selah_pixel`. Env vars are in `~/.zshrc`. Boot check: `emulator -avd selah_pixel -no-window -no-audio` then `adb devices`. No Android code exists yet.
 
 ### Content
 - [ ] Expand seed to ~30+ verses, then a full ordered library; add matching KJV for each.

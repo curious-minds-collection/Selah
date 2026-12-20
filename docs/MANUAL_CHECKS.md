@@ -50,6 +50,7 @@ adb exec-out screencap -p > /tmp/shot.png
    - `adb shell dumpsys alarm | grep -B1 -A4 app.selah.android` shows a pending alarm.
    - Wait: a "Morning Verse" notification appears (the alarm is inexact, so allow a few extra minutes; Doze can delay it).
    - Deny the permission prompt: no crash, toggle stays off.
+   - Emulator tips: the settings pills and reminder are on the Saved tab. `adb shell pm grant app.selah.android android.permission.POST_NOTIFICATIONS` skips the prompt. Add the widget with `adb shell input draganddrop <x> <y> <x2> <y2> 1500` from the picker preview. `adb shell service call alarm 3 s16 Asia/Kolkata` changes the timezone.
 5. **Reboot:** `adb reboot`, wait for boot, then rerun the `dumpsys alarm` line: the alarm is back without opening the app.
 6. **Timezone:** Settings > System > Date & time: turn off automatic time zone, pick a different zone, run the `dumpsys alarm` line: the trigger moved to the new local time.
 7. **Offline:** `adb shell cmd connectivity airplane-mode enable`, relaunch: everything works. Disable afterward.

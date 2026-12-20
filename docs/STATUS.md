@@ -53,7 +53,15 @@ Last updated: 2026-12-20 (HEAD `2f6cda8`, local; push pending). Working document
 ### Android
 - [x] Gradle project, Kotlin core (picker, reading modes, tokens, backgrounds, stores) with 26 passing tests incl. the shared golden fixture and content-integrity tests. Compose app: Today, Saved, Archive, themes, share, settings pills. Today screen verified on the emulator (2026-12-20; package `app.selah.android`). Payments switch `Monetization.PAYMENTS_ENABLED` (false).
 - [x] `android.yml` runs `:core:test` and `:app:assembleDebug`.
-- [x] Glance widget, AlarmManager reminders (POST_NOTIFICATIONS, reboot/timezone reschedule) and Play Billing are built (see Android update). Still to verify on the emulator/device: widget rendering, alarm delivery, a real purchase.
+- [x] Glance widget, AlarmManager reminders (POST_NOTIFICATIONS, reboot/timezone reschedule) and Play Billing are built (see Android update). Still to verify: a real purchase.
+- [x] Emulator verification (2026-12-20, `selah_pixel`, API 35; screenshots in `docs/screenshots/android-*`):
+  - Widget: added from the picker, matches the app (Psalm 121:2 WEB), updates within seconds on WEB/KJV and Curated/Sequential changes, survives reboot.
+  - Permission: deny leaves the toggle off with no crash or modal; grant enables it.
+  - Delivery: reminder set for 3:37 PM, "Morning Verse" posted at about 3:39 (inexact alarm, within its window); next day's alarm re-armed after firing.
+  - Timezone: America/Denver to Asia/Kolkata moved the alarm to 15:37 local in the new zone.
+  - Reboot: alarm re-armed and widget intact without opening the app.
+  - Force-stop cancels the alarm (OS behaviour); it is re-armed on next launch.
+- [ ] Android polish found: launcher icon is the default Android robot; widget picker preview is a placeholder (no `previewLayout`); status bar stays light on Charcoal Dark.
 - [ ] Release signing, app icon.
 - [x] Visual check on emulator (2026-12-20): Today, Saved (empty state, themes, mode and translation pills), Archive, Warm Sepia and Charcoal Dark all render correctly. Minor polish: the system status bar stays light on Charcoal Dark.
 - [ ] Android UI tests.
@@ -85,14 +93,14 @@ Last updated: 2026-12-20 (HEAD `2f6cda8`, local; push pending). Working document
 
 ## Suggested next order
 1. `git push` the local commits after `72ebebe`.
-2. Widgets and notification delivery on both platforms (visual pass of screens is done on both).
+2. iOS widget and notification delivery (Android is verified on the emulator; screens are done on both).
 3. Real art, proofread, explainer review.
 4. Domain + bucket + CDN, set base URLs, end-to-end extras test.
 5. Store products, signing/Fastlane/TestFlight/Play release steps, then the payments switch.
 
 
 ## Android update
-- Done: morning reminder (AlarmManager, Settings toggle + time picker, POST_NOTIFICATIONS prompt, reboot/timezone reschedule) and Glance home widget. Builds and launches on emulator; alarm delivery and widget rendering not yet visually verified.
+- Done: morning reminder (AlarmManager, Settings toggle + time picker, POST_NOTIFICATIONS prompt, reboot/timezone reschedule) and Glance home widget. Builds and launches on emulator; widget, alarm delivery, timezone and reboot re-arm verified on the emulator (see Android section). Real-device Doze behaviour not yet checked.
 
 - Done: Play Billing (`Billing.kt`, product `app.selah.supporter`, one-time INAPP) behind `Monetization.PAYMENTS_ENABLED` (currently false). Paywall dialog + Archive unlock button verified with the switch on; entitlement cached for offline. Real purchase/restore NOT tested: needs the product in Play Console and an internal-testing build.
 

@@ -44,7 +44,7 @@ Last updated: 2026-12-20 (HEAD `2f6cda8`, local; push pending). Working document
 - [x] Widgets built (see Implemented). Still to check by adding them on a simulator/device Home and Lock Screen; App Group `group.app.selah.shared` must be registered in the Apple Developer portal for device builds.
 - [x] StoreKit 2 gating built behind a switch (see Implemented). Pending: create the IAP in App Store Connect with product ID `app.selah.supporter`, test in sandbox, and gate past explainers.
 - [x] Today screen visually verified on the simulator (2026-12-20).
-- [ ] Visual check of Saved, Archive, Warm Sepia and Charcoal Dark screens.
+- [ ] Visual check of Saved, Archive, Warm Sepia and Charcoal Dark screens (needs manual taps: the simulator UI in Xcode 27 is `DeviceHub.app`, and command-line taps are blocked without Accessibility permission for Terminal).
 - [ ] Xcode GUI showed "Missing package product 'SelahCore'" after xcodegen regenerated the project while open; command-line build is fine. Fix: quit/reopen Xcode, Reset Package Caches. This Xcode (27.3) has no standalone Simulator.app.
 - [ ] App icon, launch screen polish, accessibility and Dynamic Type pass.
 - [ ] UI tests and app-level unit tests.
@@ -55,7 +55,8 @@ Last updated: 2026-12-20 (HEAD `2f6cda8`, local; push pending). Working document
 - [x] `android.yml` runs `:core:test` and `:app:assembleDebug`.
 - [x] Glance widget, AlarmManager reminders (POST_NOTIFICATIONS, reboot/timezone reschedule) and Play Billing are built (see Android update). Still to verify on the emulator/device: widget rendering, alarm delivery, a real purchase.
 - [ ] Release signing, app icon.
-- [ ] Android UI tests; visual check of Saved/Archive and Sepia/Charcoal themes.
+- [x] Visual check on emulator (2026-12-20): Today, Saved (empty state, themes, mode and translation pills), Archive, Warm Sepia and Charcoal Dark all render correctly. Minor polish: the system status bar stays light on Charcoal Dark.
+- [ ] Android UI tests.
 - Toolchain installed on this machine (2026-12-20): OpenJDK 17, Gradle 9.9.4, Android SDK at `/opt/homebrew/share/android-commandlinetools` (platform 35, build-tools 35.0.0, emulator, arm64 image), AVD `selah_pixel`. Env vars are in `~/.zshrc`. Boot check: `emulator -avd selah_pixel -no-window -no-audio` then `adb devices`. Run tests: `cd apps/android && ./gradlew :core:test`; build: `./gradlew :app:assembleDebug`; install: `adb install -r app/build/outputs/apk/debug/app-debug.apk`.
 
 ### Content

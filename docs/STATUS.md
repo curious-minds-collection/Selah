@@ -31,6 +31,7 @@ Last updated: 2026-12-20. Working document; update as work lands.
 - Builds and runs on iPhone 18 Pro simulator.
 - Today view (matches mockup), Saved view, Archive view (last 30 days), tab bar.
 - Theme switcher, reading-mode and translation settings, share, save.
+- WidgetKit extension `SelahWidget`: small/medium Home widgets and Lock Screen rectangular/inline; bundles verse data, computes the day's verse offline, 7-day midnight timeline, shares reading mode and translation via App Group.
 - Debug builds treat the user as Supporter.
 - Local morning notifications (`Notifications.swift`): opt-in toggle and time in Reading settings, schedules the next 14 days ("Morning Verse"), rebuilt on launch, day change, and mode/translation change. Builds and launches; delivery not yet verified.
 
@@ -38,7 +39,7 @@ Last updated: 2026-12-20. Working document; update as work lands.
 
 ### iOS
 - [x] Local morning notifications done (see Implemented). Still to check on a device: permission prompt and delivery at the set time.
-- [ ] WidgetKit Home and Lock Screen widgets (needs app group for shared data).
+- [x] Widgets built (see Implemented). Still to check by adding them on a simulator/device Home and Lock Screen; App Group `group.app.selah.shared` must be registered in the Apple Developer portal for device builds.
 - [ ] StoreKit 2 Supporter entitlement, Restore Purchases, real gating (archive, extra themes, past explainers). Release builds currently lock them with no way to unlock.
 - [ ] Visual check of Saved, Archive, Warm Sepia and Charcoal Dark screens.
 - [ ] App icon, launch screen polish, accessibility and Dynamic Type pass.

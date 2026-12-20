@@ -21,6 +21,11 @@ targets:
         type: folder
     dependencies:
       - package: SelahCore
+      - target: SelahWidget
+    entitlements:
+      path: Selah/Selah.entitlements
+      properties:
+        com.apple.security.application-groups: [group.app.selah.shared]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.selah.ios
@@ -34,3 +39,32 @@ targets:
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
         INFOPLIST_KEY_LSApplicationCategoryType: "public.app-category.lifestyle"
+  SelahWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: SelahWidget
+      - path: ../../packages/verses
+        type: folder
+    dependencies:
+      - package: SelahCore
+    entitlements:
+      path: SelahWidget/SelahWidget.entitlements
+      properties:
+        com.apple.security.application-groups: [group.app.selah.shared]
+    info:
+      path: SelahWidget/Info.plist
+      properties:
+        CFBundleDisplayName: Selah
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.selah.ios.widget
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        SKIP_INSTALL: YES

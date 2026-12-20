@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import WidgetKit
 import SelahCore
 
 struct Palette {
@@ -31,7 +32,7 @@ final class AppModel {
     let favorites: FavoritesStore
     let history: HistoryStore
     let extrasService: ExtrasService
-    private let defaults = UserDefaults.standard
+    private let defaults = UserDefaults(suiteName: "group.app.selah.shared") ?? .standard
 
     var theme: ThemeID { didSet { defaults.set(theme.rawValue, forKey: "theme") } }
     var translation: String { didSet { defaults.set(translation, forKey: "translation"); syncNotifications() } }
@@ -137,6 +138,7 @@ final class AppModel {
     }
 
     func syncNotifications() {
+        WidgetCenter.shared.reloadAllTimelines()
         guard notificationsEnabled else { NotificationScheduler.cancelAll(); return }
         NotificationScheduler.reschedule(hour: notifyMinutes / 60, minute: notifyMinutes % 60,
                                          verseFor: { self.verse(onDayOffset: $0) }, translation: translation)

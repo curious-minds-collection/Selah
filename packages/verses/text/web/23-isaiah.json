@@ -4,6 +4,7 @@
   "book": "Isaiah",
   "bookNumber": 23,
   "verses": [
-    { "chapter": 41, "verse": 10, "text": "Don’t you be afraid, for I am with you. Don’t be dismayed, for I am your God. I will strengthen you. Yes, I will help you. Yes, I will uphold you with the right hand of my righteousness." }
+    {"chapter":26,"verse":3,"text":"You will keep whoever’s mind is steadfast in perfect peace, because he trusts in you."},
+    {"chapter":41,"verse":10,"text":"Don’t you be afraid, for I am with you. Don’t be dismayed, for I am your God. I will strengthen you. Yes, I will help you. Yes, I will uphold you with the right hand of my righteousness."}
   ]
 }

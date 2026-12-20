@@ -1,7 +1,33 @@
 {
   "note": "Placeholder watercolor art cropped from design mockups. Replace with licensed/original art before release. Add new images to images/ and list them here.",
   "backgrounds": [
-    { "id": "lake", "file": "images/lake.jpg", "tags": ["stillness", "peace", "rest", "prayer"] },
-    { "id": "mountains", "file": "images/mountains.jpg", "tags": ["trust", "comfort", "courage", "anxiety"] }
+    {
+      "id": "lake",
+      "file": "images/lake.jpg",
+      "tags": [
+        "stillness",
+        "peace",
+        "rest",
+        "prayer",
+        "gratitude",
+        "joy",
+        "love",
+        "forgiveness"
+      ]
+    },
+    {
+      "id": "mountains",
+      "file": "images/mountains.jpg",
+      "tags": [
+        "trust",
+        "comfort",
+        "courage",
+        "anxiety",
+        "strength",
+        "wisdom",
+        "faith",
+        "hope"
+      ]
+    }
   ]
 }

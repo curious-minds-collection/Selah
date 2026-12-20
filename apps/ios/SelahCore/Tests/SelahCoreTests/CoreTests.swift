@@ -15,8 +15,8 @@ func instant(_ iso: String) -> Date { ISO8601DateFormatter().date(from: iso)! }
 @Suite struct LibraryTests {
     @Test func loadsAllTranslationsAndPlan() throws {
         let lib = try loadLibrary()
-        #expect(lib.canonical.count == 7)
-        #expect(lib.curated.count == 7)
+        #expect(lib.curated.count >= 30)
+        #expect(lib.canonical.count >= lib.curated.count)
         let ps = try #require(lib.verse(id: "psa-23-1"))
         #expect(ps.reference == "Psalm 23:1")
         #expect(ps.text(for: "kjv") == "The LORD is my shepherd; I shall not want.")
@@ -130,12 +130,18 @@ func instant(_ iso: String) -> Date { ISO8601DateFormatter().date(from: iso)! }
 
     @Test func inOrderModeWalksCanonicalFromStartDay() throws {
         let lib = try loadLibrary()
-        let mode = ReadingMode.inOrder(startDay: "2026-12-20")
-        func day(_ d: Int, _ m: Int = 12) -> DateComponents { DateComponents(year: 2026, month: m, day: d) }
-        #expect(mode.verse(on: day(20), library: lib).id == lib.canonical[0].id)
-        #expect(mode.verse(on: day(21), library: lib).id == lib.canonical[1].id)
-        #expect(mode.verse(on: day(27), library: lib).id == lib.canonical[0].id)  // wraps after 7
-        #expect(mode.verse(on: day(19), library: lib).id == lib.canonical[6].id)  // before start wraps back
+        let n = lib.canonical.count
+        let mode = ReadingMode.inOrder(startDay: "2026-01-01")
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = TimeZone(identifier: "UTC")!
+        let start = cal.date(from: DateComponents(year: 2026, month: 1, day: 1))!
+        func day(_ offset: Int) -> DateComponents {
+            cal.dateComponents([.year, .month, .day], from: cal.date(byAdding: .day, value: offset, to: start)!)
+        }
+        #expect(mode.verse(on: day(0), library: lib).id == lib.canonical[0].id)
+        #expect(mode.verse(on: day(1), library: lib).id == lib.canonical[1].id)
+        #expect(mode.verse(on: day(n), library: lib).id == lib.canonical[0].id)  // wraps after n days
+        #expect(mode.verse(on: day(-1), library: lib).id == lib.canonical[n - 1].id)  // before start wraps back
     }
 
     @Test func curatedModeEqualsPicker() throws {

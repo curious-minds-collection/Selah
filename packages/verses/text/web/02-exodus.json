@@ -1,0 +1,9 @@
+{
+  "translation": "web",
+  "code": "exo",
+  "book": "Exodus",
+  "bookNumber": 2,
+  "verses": [
+    {"chapter":14,"verse":14,"text":"Yahweh will fight for you, and you shall be still."}
+  ]
+}

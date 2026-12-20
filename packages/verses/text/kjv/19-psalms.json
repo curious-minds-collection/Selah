@@ -4,7 +4,19 @@
   "book": "Psalm",
   "bookNumber": 19,
   "verses": [
-    { "chapter": 23, "verse": 1, "text": "The LORD is my shepherd; I shall not want." },
-    { "chapter": 46, "verse": 10, "text": "Be still, and know that I am God: I will be exalted among the heathen, I will be exalted in the earth." }
+    {"chapter":23,"verse":1,"text":"The LORD is my shepherd; I shall not want."},
+    {"chapter":27,"verse":1,"text":"The LORD is my light and my salvation; whom shall I fear? the LORD is the strength of my life; of whom shall I be afraid?"},
+    {"chapter":28,"verse":7,"text":"The LORD is my strength and my shield; my heart trusted in him, and I am helped: therefore my heart greatly rejoiceth; and with my song will I praise him."},
+    {"chapter":37,"verse":7,"text":"Rest in the LORD, and wait patiently for him: fret not thyself because of him who prospereth in his way, because of the man who bringeth wicked devices to pass."},
+    {"chapter":46,"verse":1,"text":"God is our refuge and strength, a very present help in trouble."},
+    {"chapter":46,"verse":10,"text":"Be still, and know that I am God: I will be exalted among the heathen, I will be exalted in the earth."},
+    {"chapter":55,"verse":22,"text":"Cast thy burden upon the LORD, and he shall sustain thee: he shall never suffer the righteous to be moved."},
+    {"chapter":62,"verse":1,"text":"Truly my soul waiteth upon God: from him cometh my salvation."},
+    {"chapter":90,"verse":12,"text":"So teach us to number our days, that we may apply our hearts unto wisdom."},
+    {"chapter":94,"verse":19,"text":"In the multitude of my thoughts within me thy comforts delight my soul."},
+    {"chapter":118,"verse":24,"text":"This is the day which the LORD hath made; we will rejoice and be glad in it."},
+    {"chapter":119,"verse":105,"text":"Thy word is a lamp unto my feet, and a light unto my path."},
+    {"chapter":121,"verse":2,"text":"My help cometh from the LORD, which made heaven and earth."},
+    {"chapter":147,"verse":3,"text":"He healeth the broken in heart, and bindeth up their wounds."}
   ]
 }

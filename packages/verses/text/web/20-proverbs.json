@@ -1,0 +1,10 @@
+{
+  "translation": "web",
+  "code": "pro",
+  "book": "Proverbs",
+  "bookNumber": 20,
+  "verses": [
+    {"chapter":3,"verse":5,"text":"Trust in Yahweh with all your heart, and don’t lean on your own understanding."},
+    {"chapter":15,"verse":1,"text":"A gentle answer turns away wrath, but a harsh word stirs up anger."}
+  ]
+}

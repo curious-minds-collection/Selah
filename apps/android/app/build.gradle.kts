@@ -29,7 +29,7 @@ android {
 
     // packages/{verses,backgrounds,tokens} become assets/{verses,backgrounds,tokens}: one source of truth shared with iOS.
     sourceSets["main"].assets.srcDir(rootDir.resolve("../../packages"))
-    androidResources { ignoreAssetsPattern = "!tests" }
+    androidResources { ignoreAssetsPattern = "!tests:!scripts" }
 }
 
 kotlin { jvmToolchain(17) }

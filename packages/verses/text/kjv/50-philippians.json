@@ -4,6 +4,6 @@
   "book": "Philippians",
   "bookNumber": 50,
   "verses": [
-    { "chapter": 4, "verse": 6, "text": "Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God." }
+    {"chapter":4,"verse":6,"text":"Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God."}
   ]
 }

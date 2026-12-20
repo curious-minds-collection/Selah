@@ -15,6 +15,7 @@ targets:
       - path: Selah
       - path: ../../packages/verses
         type: folder
+        excludes: [scripts/**]
       - path: ../../packages/backgrounds
         type: folder
       - path: ../../packages/tokens
@@ -46,6 +47,7 @@ targets:
       - path: SelahWidget
       - path: ../../packages/verses
         type: folder
+        excludes: [scripts/**]
     dependencies:
       - package: SelahCore
     entitlements:

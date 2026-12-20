@@ -1,0 +1,10 @@
+{
+  "translation": "web",
+  "code": "1jn",
+  "book": "1 John",
+  "bookNumber": 62,
+  "verses": [
+    {"chapter":1,"verse":9,"text":"If we confess our sins, he is faithful and righteous to forgive us the sins and to cleanse us from all unrighteousness."},
+    {"chapter":4,"verse":19,"text":"We love him, because he first loved us."}
+  ]
+}

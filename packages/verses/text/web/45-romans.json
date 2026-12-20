@@ -1,0 +1,10 @@
+{
+  "translation": "web",
+  "code": "rom",
+  "book": "Romans",
+  "bookNumber": 45,
+  "verses": [
+    {"chapter":8,"verse":28,"text":"We know that all things work together for good for those who love God, for those who are called according to his purpose."},
+    {"chapter":15,"verse":13,"text":"Now may the God of hope fill you with all joy and peace in believing, that you may abound in hope in the power of the Holy Spirit."}
+  ]
+}

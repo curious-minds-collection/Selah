@@ -25,7 +25,7 @@ A calm, 30-second, anti-doomscrolling daily verse ritual. Read this before chang
 - Input is the user's **local calendar date** (year, month, day), never a timestamp.
 - `index = (proleptic Gregorian ordinal of date) mod (verse count)`; verses ordered by `id`. Ordinal 1 = 0001-01-01 (Python's `date.toordinal()`).
 - Immune to DST and timezone offsets by construction. Native ports (Swift/Kotlin) must pass `packages/verses/tests/fixtures/picker_cases.json`.
-- Index = date ordinal mod length of `packages/verses/plans/daily-curated.json`; only append to that plan, never reorder. Verse text lives in `packages/verses/text/<translation>/NN-book.json`; art in `packages/backgrounds/`. Changing plan order changes every user's verse: update `tests/fixtures/picker_cases.json` deliberately.
+- Index = date ordinal mod length of `packages/verses/plans/daily-curated.json`; only append to that plan, never reorder. Verse text lives in `packages/verses/text/<translation>/NN-book.json`; art in `packages/backgrounds/`. Changing plan order changes every user's verse: update `tests/fixtures/picker_cases.json` deliberately. Never hand-type verse text: append the verse to the plan, then run `packages/verses/scripts/build-text.mjs` (copies from the official eBible.org USFM) and `build-fixture.mjs`; see `packages/verses/SOURCES.md`. New plan tags need a background carrying that tag (`DataIntegrityTests` enforces it).
 
 ## Working rules
 - Small, typed, documented diffs; comment only non-obvious code.

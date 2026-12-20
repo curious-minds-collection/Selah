@@ -4,7 +4,19 @@
   "book": "Psalm",
   "bookNumber": 19,
   "verses": [
-    { "chapter": 23, "verse": 1, "text": "Yahweh is my shepherd: I shall lack nothing." },
-    { "chapter": 46, "verse": 10, "text": "Be still, and know that I am God. I will be exalted among the nations. I will be exalted in the earth." }
+    {"chapter":23,"verse":1,"text":"Yahweh is my shepherd; I shall lack nothing."},
+    {"chapter":27,"verse":1,"text":"Yahweh is my light and my salvation. Whom shall I fear? Yahweh is the strength of my life. Of whom shall I be afraid?"},
+    {"chapter":28,"verse":7,"text":"Yahweh is my strength and my shield. My heart has trusted in him, and I am helped. Therefore my heart greatly rejoices. With my song I will thank him."},
+    {"chapter":37,"verse":7,"text":"Rest in Yahweh, and wait patiently for him. Don’t fret because of him who prospers in his way, because of the man who makes wicked plots happen."},
+    {"chapter":46,"verse":1,"text":"God is our refuge and strength, a very present help in trouble."},
+    {"chapter":46,"verse":10,"text":"“Be still, and know that I am God. I will be exalted among the nations. I will be exalted on the earth.”"},
+    {"chapter":55,"verse":22,"text":"Cast your burden on Yahweh and he will sustain you. He will never allow the righteous to be moved."},
+    {"chapter":62,"verse":1,"text":"My soul rests in God alone. My salvation is from him."},
+    {"chapter":90,"verse":12,"text":"So teach us to count our days, that we may gain a heart of wisdom."},
+    {"chapter":94,"verse":19,"text":"In the multitude of my thoughts within me, your comforts delight my soul."},
+    {"chapter":118,"verse":24,"text":"This is the day that Yahweh has made. We will rejoice and be glad in it!"},
+    {"chapter":119,"verse":105,"text":"Your word is a lamp to my feet, and a light for my path."},
+    {"chapter":121,"verse":2,"text":"My help comes from Yahweh, who made heaven and earth."},
+    {"chapter":147,"verse":3,"text":"He heals the broken in heart, and binds up their wounds."}
   ]
 }

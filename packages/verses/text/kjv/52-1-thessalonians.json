@@ -1,0 +1,10 @@
+{
+  "translation": "kjv",
+  "code": "1th",
+  "book": "1 Thessalonians",
+  "bookNumber": 52,
+  "verses": [
+    {"chapter":5,"verse":17,"text":"Pray without ceasing."},
+    {"chapter":5,"verse":18,"text":"In every thing give thanks: for this is the will of God in Christ Jesus concerning you."}
+  ]
+}

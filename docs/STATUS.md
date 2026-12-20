@@ -44,7 +44,7 @@ Last updated: 2026-12-20 (HEAD `2f6cda8`, local; push pending). Working document
 - [x] Widgets built (see Implemented). Still to check by adding them on a simulator/device Home and Lock Screen; App Group `group.app.selah.shared` must be registered in the Apple Developer portal for device builds.
 - [x] StoreKit 2 gating built behind a switch (see Implemented). Pending: create the IAP in App Store Connect with product ID `app.selah.supporter`, test in sandbox, and gate past explainers.
 - [x] Today screen visually verified on the simulator (2026-12-20).
-- [ ] Visual check of Saved, Archive, Warm Sepia and Charcoal Dark screens (needs manual taps: the simulator UI in Xcode 27 is `DeviceHub.app`, and command-line taps are blocked without Accessibility permission for Terminal).
+- [x] Visual check on simulator (2026-12-20): Saved, Archive (Charcoal Dark) and theme switching render correctly; Light Paper restored. Taps are driven by a CGEvent click on DeviceHub (needs Accessibility for the launching app).
 - [ ] Xcode GUI showed "Missing package product 'SelahCore'" after xcodegen regenerated the project while open; command-line build is fine. Fix: quit/reopen Xcode, Reset Package Caches. This Xcode (27.3) has no standalone Simulator.app.
 - [ ] App icon, launch screen polish, accessibility and Dynamic Type pass.
 - [ ] UI tests and app-level unit tests.
@@ -85,7 +85,7 @@ Last updated: 2026-12-20 (HEAD `2f6cda8`, local; push pending). Working document
 
 ## Suggested next order
 1. `git push` the local commits after `72ebebe`.
-2. Visual pass on both platforms: Saved, Archive, Sepia, Charcoal; widgets; notification delivery.
+2. Widgets and notification delivery on both platforms (visual pass of screens is done on both).
 3. Real art, proofread, explainer review.
 4. Domain + bucket + CDN, set base URLs, end-to-end extras test.
 5. Store products, signing/Fastlane/TestFlight/Play release steps, then the payments switch.

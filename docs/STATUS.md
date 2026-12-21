@@ -41,7 +41,7 @@ Legend: ✅ built and verified, 🟡 built, partly verified, ⬜ not started, �
 - Timezone change moved the alarm to 15:37 local; reboot re-armed it without opening the app.
 - Force-stop cancels the alarm (OS behaviour); re-armed on next launch.
 - Screenshots: `docs/screenshots/android-*.png`.
-- Gaps: real-device Doze behaviour; default launcher icon; widget picker preview placeholder; status bar stays light on Charcoal.
+- Gaps: real-device Doze behaviour; widget picker preview placeholder; status bar stays light on Charcoal.
 
 ### iOS simulator (iPhone 18 Pro, iOS 27.3)
 - Today, Saved, Archive and theme switching render correctly. `swift test` and `xcodebuild` pass.

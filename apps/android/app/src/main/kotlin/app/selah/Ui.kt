@@ -204,17 +204,14 @@ private fun FreeProgress(state: AppState, p: Palette) {
                 .clip(CircleShape).background(p.secondary.copy(alpha = 0.75f)))
         }
         Spacer(Modifier.height(8.dp))
-        Text("${state.position} of $FREE_MONTHLY_VERSES free verses this month", fontSize = 13.sp, letterSpacing = 1.sp, color = p.secondary)
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Column(Modifier.clickable(enabled = state.canGoBack) { state.step(-1) }.alpha(if (state.canGoBack) 1f else 0.3f),
-                horizontalAlignment = Alignment.CenterHorizontally) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+            IconButton({ state.step(-1) }, enabled = state.canGoBack, modifier = Modifier.size(32.dp).alpha(if (state.canGoBack) 0.8f else 0.25f)) {
                 Icon(Icons.Filled.KeyboardArrowUp, "Previous verse", tint = p.secondary)
-                Text("Yesterday", fontSize = 12.sp, color = p.secondary)
             }
-            Column(Modifier.clickable(enabled = state.canGoForward) { state.step(1) }.alpha(if (state.canGoForward) 1f else 0.3f),
-                horizontalAlignment = Alignment.CenterHorizontally) {
+            Text("${state.position} of $FREE_MONTHLY_VERSES free verses this month", fontSize = 13.sp, letterSpacing = 1.sp,
+                color = p.secondary, modifier = Modifier.padding(horizontal = 8.dp))
+            IconButton({ state.step(1) }, enabled = state.canGoForward, modifier = Modifier.size(32.dp).alpha(if (state.canGoForward) 0.8f else 0.25f)) {
                 Icon(Icons.Filled.KeyboardArrowDown, "Next verse", tint = p.secondary)
-                Text("Tomorrow", fontSize = 12.sp, color = p.secondary)
             }
         }
     }

@@ -84,6 +84,6 @@ Manual verification steps: `docs/MANUAL_CHECKS.md`. Extras details: `infra/READM
 - CI branch filters now include `master`.
 
 ## Update: monthly free-verse progress bar
-- Today shows a progress bar and "N of 30 free verses this month" (N = today's day of the month, 31st counts as 30). Swipe up/down or tap Tomorrow/Yesterday moves the bar and the verse within 1..30; the header date never changes. Resets to today on a new day. The explainer and online art show only on today's verse.
+- Today shows a progress bar and "N of 30 free verses this month" (N = today's day of the month, 31st counts as 30). Swipe up/down (or tap the small chevrons beside the counter) moves the bar and the verse within 1..30; the header date never changes. Resets to today on a new day. The explainer and online art show only on today's verse.
 - iOS: 6 XCUITests pass. Android: verified on emulator (21 -> 22). Screenshots in `docs/screenshots/*-progress-bar.png`.
 - Open product question: swiping back to day 1 of the month shows past verses free, which overlaps the Supporter "archive" promise. Decide before enabling payments.

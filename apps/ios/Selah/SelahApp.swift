@@ -35,7 +35,9 @@ struct RootView: View {
         .toolbarBackground(.visible, for: .tabBar)
         .preferredColorScheme(model.theme == .charcoalDark ? .dark : .light)
         .sheet(isPresented: $model.showPaywall) { PaywallView() }
+        .sheet(isPresented: $model.showAccount) { AccountView() }
         .task { model.syncNotifications(); await model.entitlements.start() }
+        .task { await model.account.validate() }
         .task(id: "\(model.dayKey)/\(model.verse.id)") { await model.loadExtras() }
     }
 }

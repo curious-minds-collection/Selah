@@ -23,6 +23,7 @@ Legend: ✅ built and verified, 🟡 built, partly verified, ⬜ not started, �
 | Reboot / timezone resilience | ⬜ | ✅ | Android verified on emulator; iOS needs signed device |
 | Home Screen widget | 🟡 | ✅ | iOS WidgetKit built, not added on simulator yet; Android Glance verified |
 | Lock Screen widget | 🟡 | n/a | iOS rectangular/inline built, unverified |
+| Optional sign-in (user icon on Today) | 🟡 | 🟡 | iOS: Sign in with Apple, sheet verified on simulator, real sign-in needs a signed build with the capability. Android: Google via Credential Manager, hidden until `selahGoogleClientId` is set; dialog verified, sign-in not. Identity on-device only, no server, nothing gated |
 | Online extras (art + 1-3 sentence explainer) | 🔒 | 🔒 | Client code and tests done; base URL blank; offline/404 silent |
 | Extras pipeline (`infra/`) | ✅ | ✅ | Generator, validator, `publish.sh` (untested vs real bucket), CI |
 | Supporter gating (archive, themes, past explainers) | 🔒 | 🔒 | StoreKit 2 / Play Billing built behind flags; product `app.selah.supporter` not created |
@@ -58,6 +59,7 @@ Legend: ✅ built and verified, 🟡 built, partly verified, ⬜ not started, �
 - Open: human proofread of WEB/KJV; confirm eBible.org naming guidance for "World English Bible".
 
 ## Remaining manual (owner) tasks
+- Sign-in: enable the Sign in with Apple capability on App ID `app.selah.ios`. For Google, create an OAuth web client ID plus an Android client (package `app.selah.android`, SHA-1) in Google Cloud and set `selahGoogleClientId` in `~/.gradle/gradle.properties`. Update App Privacy / Data Safety (name and email/ID are read but kept on device) and add Google Play services to the dependency audit. Note: Apple requires Sign in with Apple whenever another third-party login is offered, which holds here.
 - Signed iOS device: register App Group and IDs `app.selah.ios` / `app.selah.ios.widget`, set `DEVELOPMENT_TEAM`; check delivery, reboot, DST/timezone, Lock Screen widget.
 - App Store Connect / Play Console: apps, Supporter IAP `app.selah.supporter`.
 - Hosted privacy policy URL and contact email in `docs/AppReviewNotes.md`; audit dependencies before filling App Privacy / Data Safety (Android INTERNET permission already noted).

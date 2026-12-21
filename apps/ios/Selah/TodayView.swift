@@ -49,6 +49,14 @@ struct TodayView: View {
         }
         .padding(.top, 8)
         .accessibilityElement(children: .combine)
+        .frame(maxWidth: .infinity)
+        .overlay(alignment: .topTrailing) {
+            Button { model.showAccount = true } label: {
+                Image(systemName: model.account.isSignedIn ? "person.crop.circle.fill" : "person.crop.circle")
+                    .font(.system(size: 24, weight: .light)).foregroundStyle(p.text)
+            }
+            .accessibilityLabel(model.account.isSignedIn ? "Account" : "Sign in (optional)")
+        }
     }
 
     private var dateLine: String {

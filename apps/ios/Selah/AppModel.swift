@@ -48,6 +48,8 @@ final class AppModel {
     var extras: DailyExtras?
     var favoriteIDs: [String]
     let entitlements = EntitlementStore()
+    let account = AccountStore()
+    var showAccount = false
     var showPaywall = false
     /// With payments off, everything is unlocked.
     var isSupporter: Bool { !Monetization.paymentsEnabled || entitlements.isSupporter }

@@ -29,6 +29,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AccountCircle
+import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
@@ -88,6 +90,7 @@ fun SelahRoot(state: AppState, modifier: Modifier = Modifier, activity: android.
             kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { state.loadExtras(state.today) }
         }
     }
+    if (state.showAccount) AccountDialog(state, p, activity)
     if (state.showPaywall) state.billing?.let { PaywallDialog(state, it, p, activity) }
     var tab by remember { mutableIntStateOf(0) }
     Column(modifier.fillMaxSize().background(p.background)) {
@@ -120,7 +123,13 @@ fun TodayScreen(state: AppState, p: Palette, openArchive: () -> Unit) {
             Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 28.dp, vertical = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
-            Text("SELAH", fontFamily = FontFamily.Serif, fontSize = 26.sp, letterSpacing = 5.sp, color = p.text)
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                Text("SELAH", fontFamily = FontFamily.Serif, fontSize = 26.sp, letterSpacing = 5.sp, color = p.text)
+                IconButton({ state.showAccount = true }, Modifier.align(Alignment.CenterEnd).size(40.dp)) {
+                    Icon(if (state.account.isSignedIn) Icons.Filled.AccountCircle else Icons.Outlined.AccountCircle,
+                        if (state.account.isSignedIn) "Account" else "Sign in (optional)", tint = p.text)
+                }
+            }
             Text("TODAY • " + state.today.format(DateTimeFormatter.ofPattern("EEEE, MMMM d", Locale.ENGLISH)).uppercase(),
                 fontSize = 13.sp, letterSpacing = 1.5.sp, color = p.secondary)
             state.artwork()?.let {

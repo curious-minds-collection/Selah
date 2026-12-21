@@ -27,6 +27,7 @@ targets:
       path: Selah/Selah.entitlements
       properties:
         com.apple.security.application-groups: [group.app.selah.shared]
+        com.apple.developer.applesignin: [Default]
     info:
       path: Selah/Info.plist
       properties:

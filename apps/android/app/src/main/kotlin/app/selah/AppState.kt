@@ -41,6 +41,9 @@ object ExtrasConfig {
 }
 
 class AppState(private val context: Context) {
+    val appContext: Context get() = context
+    val account = AccountStore(context)
+    var showAccount by mutableStateOf(false)
     private val prefs = context.getSharedPreferences("selah", Context.MODE_PRIVATE)
     private val assets = context.assets
 

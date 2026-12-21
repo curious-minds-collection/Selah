@@ -20,6 +20,10 @@ android {
     val stagingExtras = providers.gradleProperty("selahExtrasStagingUrl").orElse("").get()
     val productionExtras = providers.gradleProperty("selahExtrasProductionUrl").orElse("").get()
 
+    // Web client ID from Google Cloud Console (OAuth). Blank hides Google sign-in. Set in ~/.gradle/gradle.properties.
+    val googleClientId = providers.gradleProperty("selahGoogleClientId").orElse("").get()
+    defaultConfig { buildConfigField("String", "GOOGLE_CLIENT_ID", "\"$googleClientId\"") }
+
     buildTypes {
         debug { buildConfigField("String", "EXTRAS_BASE_URL", "\"$stagingExtras\"") }
         release {
@@ -52,4 +56,7 @@ dependencies {
     implementation("androidx.glance:glance-appwidget:1.1.1")
     implementation("androidx.core:core-ktx:1.16.0")
     implementation("com.android.billingclient:billing:7.1.1")
+    implementation("androidx.credentials:credentials:1.5.0")
+    implementation("androidx.credentials:credentials-play-services-auth:1.5.0")
+    implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
 }

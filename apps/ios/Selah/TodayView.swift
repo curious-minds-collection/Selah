@@ -29,7 +29,7 @@ struct TodayView: View {
                         .selahFont(15, weight: .regular).tracking(1.8)
                         .foregroundStyle(p.secondary)
                     Rectangle().fill(p.accent.opacity(0.4)).frame(width: 64, height: 1)
-                    if let note = model.extras?.explainer {
+                    if model.viewOffset == 0, let note = model.extras?.explainer {
                         Text(note)
                             .selahFont(17).lineSpacing(4)
                             .multilineTextAlignment(.center)
@@ -39,7 +39,49 @@ struct TodayView: View {
                 .padding(.horizontal, 28).padding(.top, 12).padding(.bottom, 24)
             }
         }
-        .safeAreaInset(edge: .bottom, spacing: 0) { actionBar(p, verse) }
+        .simultaneousGesture(DragGesture(minimumDistance: 40).onEnded { v in
+            guard abs(v.translation.height) > 80, abs(v.translation.height) > abs(v.translation.width) * 1.5 else { return }
+            withAnimation(.easeInOut(duration: 0.2)) { model.step(v.translation.height < 0 ? 1 : -1) }
+        })
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            VStack(spacing: 0) { progress(p); actionBar(p, verse) }.background(p.background)
+        }
+    }
+
+    private func progress(_ p: Palette) -> some View {
+        let total = AppModel.freeMonthlyVerses
+        return VStack(spacing: 8) {
+            GeometryReader { g in
+                ZStack(alignment: .leading) {
+                    Capsule().fill(p.accent.opacity(0.35))
+                    Capsule().fill(p.secondary.opacity(0.75))
+                        .frame(width: g.size.width * CGFloat(model.position) / CGFloat(total))
+                }
+            }
+            .frame(height: 10)
+            .animation(.easeInOut(duration: 0.2), value: model.position)
+            Text("\(model.position) of \(total) free verses this month")
+                .selahFont(13).tracking(1).foregroundStyle(p.secondary)
+            HStack {
+                navButton("Yesterday", "chevron.up", enabled: model.canGoBack, -1)
+                Spacer()
+                navButton("Tomorrow", "chevron.down", enabled: model.canGoForward, 1)
+            }
+        }
+        .padding(.horizontal, 28).padding(.top, 10).padding(.bottom, 6)
+        .accessibilityElement(children: .contain)
+    }
+
+    private func navButton(_ title: String, _ icon: String, enabled: Bool, _ delta: Int) -> some View {
+        Button { withAnimation(.easeInOut(duration: 0.2)) { model.step(delta) } } label: {
+            VStack(spacing: 2) {
+                Image(systemName: icon).selahFont(14)
+                Text(title).selahFont(12)
+            }
+        }
+        .disabled(!enabled)
+        .opacity(enabled ? 1 : 0.3)
+        .accessibilityLabel(delta < 0 ? "Previous verse" : "Next verse")
     }
 
     private func header(_ p: Palette) -> some View {

@@ -45,6 +45,8 @@ final class AppModel {
     var notificationsEnabled: Bool { didSet { defaults.set(notificationsEnabled, forKey: "notifOn"); syncNotifications() } }
     var notifyMinutes: Int { didSet { defaults.set(notifyMinutes, forKey: "notifMinutes"); syncNotifications() } }
     var today: DateComponents
+    /// Days the reader has swiped away from today. The header date never changes; only the verse and progress move.
+    var viewOffset = 0
     var extras: DailyExtras?
     var favoriteIDs: [String]
     let entitlements = EntitlementStore()
@@ -87,7 +89,21 @@ final class AppModel {
     }
 
     var dayKey: String { HistoryStore.key(today) }
-    var verse: Verse { mode.verse(on: today, library: library) }
+    static let freeMonthlyVerses = 30
+    var todayVerse: Verse { mode.verse(on: today, library: library) }
+    var verse: Verse { viewOffset == 0 ? todayVerse : (verse(onDayOffset: viewOffset)?.verse ?? todayVerse) }
+
+    /// 1-based position in this month's free allowance; today sits at its day of the month (31st counts as 30).
+    var basePosition: Int { min(max(today.day ?? 1, 1), Self.freeMonthlyVerses) }
+    var position: Int { basePosition + viewOffset }
+    var canGoBack: Bool { position > 1 }
+    var canGoForward: Bool { position < Self.freeMonthlyVerses }
+
+    func step(_ delta: Int) {
+        let next = viewOffset + delta
+        guard (1...Self.freeMonthlyVerses).contains(basePosition + next) else { return }
+        viewOffset = next
+    }
     var verseText: String { verse.text(for: translation) }
     var translationName: String { translation == "kjv" ? "King James Version" : "World English Bible" }
 
@@ -99,8 +115,8 @@ final class AppModel {
     }
 
     var artwork: UIImage? {
-        if extras != nil, let url = extrasService.cachedImageURL(dayKey), let img = UIImage(contentsOfFile: url.path) { return img }
-        guard let bg = backgrounds.pick(for: verse, ordinal: VersePicker.ordinal(today)),
+        if viewOffset == 0, extras != nil, let url = extrasService.cachedImageURL(dayKey), let img = UIImage(contentsOfFile: url.path) { return img }
+        guard let bg = backgrounds.pick(for: verse, ordinal: VersePicker.ordinal(today) + viewOffset),
               let root = Bundle.main.url(forResource: "backgrounds", withExtension: nil) else { return nil }
         return UIImage(contentsOfFile: root.appending(path: bg.file).path)
     }
@@ -123,12 +139,16 @@ final class AppModel {
         let now = VersePicker.localDate(Date(), in: .current)
         guard now != today else { return }
         today = now
+        viewOffset = 0
         extras = nil
         syncNotifications()
         history.record(day: dayKey, verseID: verse.id)
     }
 
-    func loadExtras() async { extras = await extrasService.load(day: dayKey, verseID: verse.id) }
+    func loadExtras() async {
+        guard viewOffset == 0 else { return }
+        extras = await extrasService.load(day: dayKey, verseID: todayVerse.id)
+    }
 
     func verse(onDaysAgo n: Int) -> (key: String, verse: Verse)? { verse(onDayOffset: -n) }
 

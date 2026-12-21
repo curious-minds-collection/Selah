@@ -43,4 +43,13 @@ final class SelahUITests: XCTestCase {
         app.buttons["Done"].tap()
         XCTAssertTrue(app.staticTexts["SELAH"].waitForExistence(timeout: 5))
     }
+
+    func testNextVerseMovesProgressButNotTheDate() {
+        let date = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'TODAY'")).firstMatch.label
+        let before = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'free verses this month'")).firstMatch.label
+        app.buttons["Next verse"].tap()
+        let after = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'free verses this month'")).firstMatch
+        XCTAssertNotEqual(before, after.label)
+        XCTAssertEqual(date, app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'TODAY'")).firstMatch.label)
+    }
 }

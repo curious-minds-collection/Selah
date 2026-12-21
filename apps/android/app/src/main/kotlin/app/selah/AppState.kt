@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.BitmapFactory
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.ImageBitmap
@@ -80,9 +81,22 @@ class AppState(private val context: Context) {
     val isSupporter: Boolean get() = billing?.owned ?: true
     var showPaywall by mutableStateOf(false)
 
-    init { history.record(today, verse.id) }
+    init { history.record(today, todayVerse.id) }
 
-    val verse: Verse get() = mode.verse(today, library)
+    /** Days swiped away from today. The header date never changes; only the verse and progress move. */
+    var viewOffset by mutableIntStateOf(0)
+    val todayVerse: Verse get() = mode.verse(today, library)
+    val verse: Verse get() = mode.verse(today.plusDays(viewOffset.toLong()), library)
+
+    /** 1-based position in this month's free allowance; today sits at its day of the month (31st counts as 30). */
+    val basePosition: Int get() = today.dayOfMonth.coerceIn(1, FREE_MONTHLY_VERSES)
+    val position: Int get() = basePosition + viewOffset
+    val canGoBack: Boolean get() = position > 1
+    val canGoForward: Boolean get() = position < FREE_MONTHLY_VERSES
+
+    fun step(delta: Int) {
+        if (basePosition + viewOffset + delta in 1..FREE_MONTHLY_VERSES) viewOffset += delta
+    }
     val verseText: String get() = verse.text(translation)
     val isFavorite: Boolean get() = verse.id in favoriteIds
     val translationName: String get() = if (translation == "kjv") "King James Version" else "World English Bible"
@@ -92,7 +106,7 @@ class AppState(private val context: Context) {
     /** Fetches (or reads the cache of) today's extras. Call from a background dispatcher; offline just leaves them empty. */
     fun loadExtras(day: LocalDate) {
         val key = day.toString()
-        val loaded = extrasService.load(key, verse.id)
+        val loaded = extrasService.load(key, todayVerse.id)
         val art = loaded?.let { extrasService.cachedImage(key) }?.let {
             runCatching { BitmapFactory.decodeFile(it.path)?.asImageBitmap() }.getOrNull()
         }
@@ -100,8 +114,8 @@ class AppState(private val context: Context) {
     }
 
     fun artwork(): ImageBitmap? {
-        extrasArt?.let { return it }
-        val bg = backgrounds.pick(verse, VersePicker.ordinal(today)) ?: return null
+        if (viewOffset == 0) extrasArt?.let { return it }
+        val bg = backgrounds.pick(verse, VersePicker.ordinal(today) + viewOffset) ?: return null
         return runCatching {
             assets.open("backgrounds/${bg.file}").use { BitmapFactory.decodeStream(it)?.asImageBitmap() }
         }.getOrNull()
@@ -153,6 +167,7 @@ class AppState(private val context: Context) {
         val now = LocalDate.now()
         if (now == today) return
         today = now
+        viewOffset = 0
         extras = null; extrasArt = null
         history.record(today, verse.id)
     }
@@ -174,3 +189,5 @@ class AppState(private val context: Context) {
         return VerseLibrary(books, readAsset("verses/plans/daily-curated.json"))
     }
 }
+
+const val FREE_MONTHLY_VERSES = 30

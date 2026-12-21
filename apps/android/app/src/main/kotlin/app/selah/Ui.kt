@@ -16,6 +16,15 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.unit.Velocity
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.ui.draw.alpha
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -118,7 +127,22 @@ fun TodayScreen(state: AppState, p: Palette, openArchive: () -> Unit) {
     val verse = state.verse
     val context = LocalContext.current
     var themeMenu by remember { mutableStateOf(false) }
-    Column(Modifier.fillMaxSize()) {
+    // Only the scroll distance the verse could not absorb counts as a swipe, so long verses still scroll normally.
+    val swipe = remember {
+        object : NestedScrollConnection {
+            var leftover = 0f
+            override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
+                leftover += available.y
+                return Offset.Zero
+            }
+            override suspend fun onPostFling(consumed: Velocity, available: Velocity): Velocity {
+                if (leftover < -120f) state.step(1) else if (leftover > 120f) state.step(-1)
+                leftover = 0f
+                return Velocity.Zero
+            }
+        }
+    }
+    Column(Modifier.fillMaxSize().nestedScroll(swipe)) {
         Column(
             Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 28.dp, vertical = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(20.dp),
@@ -139,10 +163,11 @@ fun TodayScreen(state: AppState, p: Palette, openArchive: () -> Unit) {
                 textAlign = TextAlign.Center, color = p.text)
             Text(verse.reference.uppercase(), fontSize = 15.sp, letterSpacing = 1.8.sp, color = p.secondary)
             Box(Modifier.size(width = 64.dp, height = 1.dp).background(p.accent.copy(alpha = 0.4f)))
-            state.extras?.explainer?.let {
+            state.extras?.explainer?.takeIf { state.viewOffset == 0 }?.let {
                 Text(it, fontSize = 17.sp, lineHeight = 24.sp, textAlign = TextAlign.Center, color = p.secondary)
             }
         }
+        FreeProgress(state, p)
         HorizontalDivider(color = p.secondary.copy(alpha = 0.2f))
         Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 6.dp), horizontalArrangement = Arrangement.SpaceBetween) {
             IconButton({ state.toggleFavorite() }) {
@@ -166,6 +191,30 @@ fun TodayScreen(state: AppState, p: Palette, openArchive: () -> Unit) {
                             onClick = { themeMenu = false; state.select(id) })
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun FreeProgress(state: AppState, p: Palette) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = 28.dp, vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(Modifier.fillMaxWidth().height(10.dp).clip(CircleShape).background(p.accent.copy(alpha = 0.35f))) {
+            Box(Modifier.fillMaxHeight().fillMaxWidth(state.position / FREE_MONTHLY_VERSES.toFloat())
+                .clip(CircleShape).background(p.secondary.copy(alpha = 0.75f)))
+        }
+        Spacer(Modifier.height(8.dp))
+        Text("${state.position} of $FREE_MONTHLY_VERSES free verses this month", fontSize = 13.sp, letterSpacing = 1.sp, color = p.secondary)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Column(Modifier.clickable(enabled = state.canGoBack) { state.step(-1) }.alpha(if (state.canGoBack) 1f else 0.3f),
+                horizontalAlignment = Alignment.CenterHorizontally) {
+                Icon(Icons.Filled.KeyboardArrowUp, "Previous verse", tint = p.secondary)
+                Text("Yesterday", fontSize = 12.sp, color = p.secondary)
+            }
+            Column(Modifier.clickable(enabled = state.canGoForward) { state.step(1) }.alpha(if (state.canGoForward) 1f else 0.3f),
+                horizontalAlignment = Alignment.CenterHorizontally) {
+                Icon(Icons.Filled.KeyboardArrowDown, "Next verse", tint = p.secondary)
+                Text("Tomorrow", fontSize = 12.sp, color = p.secondary)
             }
         }
     }

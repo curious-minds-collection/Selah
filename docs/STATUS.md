@@ -23,7 +23,7 @@ Legend: ✅ built and verified, 🟡 built, partly verified, ⬜ not started, �
 | Reboot / timezone resilience | ⬜ | ✅ | Android verified on emulator; iOS needs signed device |
 | Home Screen widget | 🟡 | ✅ | iOS WidgetKit built, not added on simulator yet; Android Glance verified |
 | Lock Screen widget | 🟡 | n/a | iOS rectangular/inline built, unverified |
-| Optional sign-in (user icon on Today) | 🟡 | 🟡 | iOS: Sign in with Apple, sheet verified on simulator, real sign-in needs a signed build with the capability. Android: Google via Credential Manager, hidden until `selahGoogleClientId` is set; dialog verified, sign-in not. Identity on-device only, no server, nothing gated |
+| Optional sign-in (user icon on Today) | 🟡 | 🟡 | iOS: Sign in with Apple; sheet verified, and tapping the button reaches Apple's system prompt (simulator has no Apple Account, so it stops at "Sign in to your Apple Account"). Completed sign-in, name/email save and sign-out still need a simulator or device signed into an Apple Account. Android: Google via Credential Manager, hidden until `selahGoogleClientId` is set; dialog verified, sign-in not. Identity on-device only, no server, nothing gated |
 | Online extras (art + 1-3 sentence explainer) | 🔒 | 🔒 | Client code and tests done; base URL blank; offline/404 silent |
 | Extras pipeline (`infra/`) | ✅ | ✅ | Generator, validator, `publish.sh` (untested vs real bucket), CI |
 | Supporter gating (archive, themes, past explainers) | 🔒 | 🔒 | StoreKit 2 / Play Billing built behind flags; product `app.selah.supporter` not created |

@@ -1,0 +1,15 @@
+# UNTESTED: needs a Play Console app and service account. See docs/RELEASE.md.
+default_platform(:android)
+
+platform :android do
+  desc "Build a signed AAB and upload to the Play internal track"
+  lane :internal do
+    gradle(task: "bundle", build_type: "Release")
+    upload_to_play_store(
+      track: "internal",
+      aab: lane_context[SharedValues::GRADLE_AAB_OUTPUT_PATH],
+      package_name: "app.selah.android",
+      json_key_data: ENV.fetch("PLAY_JSON_KEY_DATA")
+    )
+  end
+end

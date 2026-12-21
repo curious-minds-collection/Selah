@@ -11,18 +11,47 @@ struct VerseEntry: TimelineEntry {
     let date: Date
     let reference: String
     let text: String
+    var colors = WidgetColors.lightPaper
+}
+
+struct WidgetColors {
+    let background: Color, text: Color, secondary: Color, accent: Color
+
+    static let lightPaper = WidgetColors(background: Color(hex: "#F7F5EF"), text: Color(hex: "#2F2F2B"),
+                                         secondary: Color(hex: "#8A8379"), accent: Color(hex: "#C08A55"))
+
+    init(background: Color, text: Color, secondary: Color, accent: Color) {
+        self.background = background; self.text = text; self.secondary = secondary; self.accent = accent
+    }
+
+    init(_ c: ThemeColors) {
+        self.init(background: Color(hex: c.background), text: Color(hex: c.text),
+                  secondary: Color(hex: c.secondaryText), accent: Color(hex: c.accent))
+    }
+}
+
+extension Color {
+    init(hex: String) {
+        let v = UInt64(hex.trimmingCharacters(in: CharacterSet(charactersIn: "#")), radix: 16) ?? 0
+        self.init(red: Double((v >> 16) & 0xFF) / 255, green: Double((v >> 8) & 0xFF) / 255, blue: Double(v & 0xFF) / 255)
+    }
 }
 
 struct Provider: TimelineProvider {
     private let library: VerseLibrary? = Bundle.main.url(forResource: "verses", withExtension: nil)
         .flatMap { try? VerseLibrary(directory: $0) }
+    private let tokens: DesignTokens? = Bundle.main.url(forResource: "tokens", withExtension: nil)
+        .flatMap { try? Data(contentsOf: $0.appending(path: "tokens.json")) }
+        .flatMap { try? DesignTokens(data: $0) }
 
     private func entry(for date: Date) -> VerseEntry {
         guard let library else { return VerseEntry(date: date, reference: "Psalm 46:10", text: "Be still, and know that I am God.") }
         let mode = Shared.defaults.data(forKey: "mode").flatMap { try? JSONDecoder().decode(ReadingMode.self, from: $0) } ?? .curated
         let translation = Shared.defaults.string(forKey: "translation") ?? "web"
         let verse = mode.verse(on: VersePicker.localDate(date, in: .current), library: library)
-        return VerseEntry(date: date, reference: verse.reference, text: verse.text(for: translation))
+        let theme = ThemeID(rawValue: Shared.defaults.string(forKey: "theme") ?? "") ?? .lightPaper
+        let colors = tokens.map { WidgetColors($0.colors(theme)) } ?? .lightPaper
+        return VerseEntry(date: date, reference: verse.reference, text: verse.text(for: translation), colors: colors)
     }
 
     func placeholder(in context: Context) -> VerseEntry { entry(for: Date()) }
@@ -56,13 +85,13 @@ struct VerseWidgetView: View {
             }
         default:
             VStack(spacing: 8) {
-                Text("SELAH").font(.system(size: 11, design: .serif)).tracking(3).foregroundStyle(Color(red: 0.54, green: 0.51, blue: 0.47))
+                Text("SELAH").font(.system(size: 11, design: .serif)).tracking(3).foregroundStyle(entry.colors.secondary)
                 Text(entry.text)
                     .font(.system(size: family == .systemSmall ? 14 : 18, design: .serif))
                     .multilineTextAlignment(.center).minimumScaleFactor(0.6)
-                    .foregroundStyle(Color(red: 0.18, green: 0.18, blue: 0.17))
+                    .foregroundStyle(entry.colors.text)
                 Text(entry.reference.uppercased()).font(.system(size: 10)).tracking(1.5)
-                    .foregroundStyle(Color(red: 0.75, green: 0.54, blue: 0.33))
+                    .foregroundStyle(entry.colors.accent)
             }
             .padding(4)
         }
@@ -73,7 +102,7 @@ struct SelahVerseWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "SelahVerseWidget", provider: Provider()) { entry in
             VerseWidgetView(entry: entry)
-                .containerBackground(Color(red: 0.97, green: 0.96, blue: 0.94), for: .widget)
+                .containerBackground(entry.colors.background, for: .widget)
         }
         .configurationDisplayName("Verse of the Day")
         .description("Today's verse, offline and ad-free.")

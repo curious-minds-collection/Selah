@@ -11,8 +11,8 @@ struct ArchiveView: View {
         let p = model.palette
         VStack(spacing: 0) {
         VStack(spacing: 4) {
-            Text("Archive").font(.system(size: 30, design: .serif)).foregroundStyle(p.text)
-            Text("Verses from days gone by").font(.system(size: 17)).foregroundStyle(p.secondary)
+            Text("Archive").selahFont(30, design: .serif).foregroundStyle(p.text)
+            Text("Verses from days gone by").selahFont(17).foregroundStyle(p.secondary)
         }.padding(.vertical, 12)
         Divider()
         if model.isSupporter {
@@ -26,9 +26,9 @@ struct ArchiveView: View {
             .background(p.background)
         } else {
             VStack(spacing: 10) {
-                Image(systemName: "lock").font(.system(size: 28))
-                Text("The archive is a Supporter feature").font(.system(size: 17, design: .serif))
-                Text("Today’s verse is always free, offline, and ad-free.").font(.system(size: 14))
+                Image(systemName: "lock").selahFont(28)
+                Text("The archive is a Supporter feature").selahFont(17, design: .serif)
+                Text("Today’s verse is always free, offline, and ad-free.").selahFont(14)
                 Button("Become a Supporter") { model.showPaywall = true }.padding(.top, 8).foregroundStyle(p.accent)
             }
             .foregroundStyle(p.secondary).frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -40,9 +40,9 @@ struct ArchiveView: View {
 
     private func row(_ key: String, _ v: Verse, _ p: Palette) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(SavedView.chip(key)).font(.system(size: 13, weight: .semibold)).foregroundStyle(p.accent)
-            Text("“\(v.text(for: model.translation))”").font(.system(size: 20, design: .serif)).foregroundStyle(p.text)
-            Text(v.reference).font(.system(size: 14)).foregroundStyle(p.secondary)
+            Text(SavedView.chip(key)).selahFont(13, weight: .semibold).foregroundStyle(p.accent)
+            Text("“\(v.text(for: model.translation))”").selahFont(20, design: .serif).foregroundStyle(p.text)
+            Text(v.reference).selahFont(14).foregroundStyle(p.secondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(18)

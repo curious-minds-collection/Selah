@@ -4,6 +4,7 @@
   "book": "Jeremiah",
   "bookNumber": 24,
   "verses": [
+    {"chapter":29,"verse":11,"text":"For I know the thoughts that I think toward you,” says Yahweh, “thoughts of peace, and not of evil, to give you hope and a future."},
     {"chapter":29,"verse":13,"text":"You shall seek me and find me, when you search for me with all your heart."}
   ]
 }

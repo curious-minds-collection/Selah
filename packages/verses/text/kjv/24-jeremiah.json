@@ -4,6 +4,7 @@
   "book": "Jeremiah",
   "bookNumber": 24,
   "verses": [
+    {"chapter":29,"verse":11,"text":"For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil, to give you an expected end."},
     {"chapter":29,"verse":13,"text":"And ye shall seek me, and find me, when ye shall search for me with all your heart."}
   ]
 }

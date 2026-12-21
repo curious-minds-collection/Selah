@@ -5,6 +5,8 @@
   "bookNumber": 23,
   "verses": [
     {"chapter":26,"verse":3,"text":"Thou wilt keep him in perfect peace, whose mind is stayed on thee: because he trusteth in thee."},
-    {"chapter":41,"verse":10,"text":"Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee; yea, I will uphold thee with the right hand of my righteousness."}
+    {"chapter":40,"verse":31,"text":"But they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint."},
+    {"chapter":41,"verse":10,"text":"Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee; yea, I will uphold thee with the right hand of my righteousness."},
+    {"chapter":43,"verse":2,"text":"When thou passest through the waters, I will be with thee; and through the rivers, they shall not overflow thee: when thou walkest through the fire, thou shalt not be burned; neither shall the flame kindle upon thee."}
   ]
 }

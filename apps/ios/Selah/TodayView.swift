@@ -21,17 +21,17 @@ struct TodayView: View {
                             .accessibilityHidden(true)
                     }
                     Text(model.verseText)
-                        .font(.system(size: model.tokens.typography.scale["verse"]?.size ?? 28, design: .serif))
+                        .selahFont(model.tokens.typography.scale["verse"]?.size ?? 28, design: .serif)
                         .lineSpacing(6)
                         .multilineTextAlignment(.center)
                         .foregroundStyle(p.text)
                     Text(verse.reference.uppercased())
-                        .font(.system(size: 15, weight: .regular)).tracking(1.8)
+                        .selahFont(15, weight: .regular).tracking(1.8)
                         .foregroundStyle(p.secondary)
                     Rectangle().fill(p.accent.opacity(0.4)).frame(width: 64, height: 1)
                     if let note = model.extras?.explainer {
                         Text(note)
-                            .font(.system(size: 17)).lineSpacing(4)
+                            .selahFont(17).lineSpacing(4)
                             .multilineTextAlignment(.center)
                             .foregroundStyle(p.secondary)
                     }
@@ -44,8 +44,8 @@ struct TodayView: View {
 
     private func header(_ p: Palette) -> some View {
         VStack(spacing: 6) {
-            Text("SELAH").font(.system(size: 26, design: .serif)).tracking(5).foregroundStyle(p.text)
-            Text(dateLine).font(.system(size: 13)).tracking(1.5).foregroundStyle(p.secondary)
+            Text("SELAH").selahFont(26, design: .serif).tracking(5).foregroundStyle(p.text)
+            Text(dateLine).selahFont(13).tracking(1.5).foregroundStyle(p.secondary)
         }
         .padding(.top, 8)
         .accessibilityElement(children: .combine)
@@ -53,7 +53,7 @@ struct TodayView: View {
         .overlay(alignment: .topTrailing) {
             Button { model.showAccount = true } label: {
                 Image(systemName: model.account.isSignedIn ? "person.crop.circle.fill" : "person.crop.circle")
-                    .font(.system(size: 24, weight: .light)).foregroundStyle(p.text)
+                    .selahFont(24, weight: .light).foregroundStyle(p.text)
             }
             .accessibilityLabel(model.account.isSignedIn ? "Account" : "Sign in (optional)")
         }
@@ -86,7 +86,7 @@ struct TodayView: View {
                 }
             } label: { Image(systemName: "circle.lefthalf.filled") }.accessibilityLabel("Theme")
         }
-        .font(.system(size: 22))
+        .selahFont(22)
         .foregroundStyle(p.secondary)
         .padding(.horizontal, 36).padding(.vertical, 14)
         .background(p.background)

@@ -116,6 +116,7 @@ class AppState(private val context: Context) {
         if (!tokens.colors(id).free && !isSupporter) { showPaywall = true; return false }
         theme = id
         prefs.edit().putString("theme", id.key).apply()
+        refreshSurfaces()
         return true
     }
 

@@ -31,6 +31,7 @@ struct RootView: View {
                 .tabItem { Label("Archive", systemImage: "calendar") }.tag(2)
         }
         .tint(p.text)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
         .toolbarBackground(p.background, for: .tabBar)
         .toolbarBackground(.visible, for: .tabBar)
         .preferredColorScheme(model.theme == .charcoalDark ? .dark : .light)

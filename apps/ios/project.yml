@@ -49,6 +49,7 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: "Selah"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_BackgroundColor: LaunchBackground
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
         INFOPLIST_KEY_LSApplicationCategoryType: "public.app-category.lifestyle"
@@ -60,6 +61,8 @@ targets:
       - path: ../../packages/verses
         type: folder
         excludes: [scripts/**]
+      - path: ../../packages/tokens
+        type: folder
     dependencies:
       - package: SelahCore
     entitlements:
@@ -82,6 +85,18 @@ targets:
         SWIFT_VERSION: "5.0"
         TARGETED_DEVICE_FAMILY: "1"
         SKIP_INSTALL: YES
+  SelahUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: SelahUITests
+    dependencies:
+      - target: Selah
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.selah.ios.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "5.0"
 schemes:
   Selah:
     build:
@@ -89,3 +104,5 @@ schemes:
         Selah: all
     run:
       storeKitConfiguration: Selah.storekit
+    test:
+      targets: [SelahUITests]

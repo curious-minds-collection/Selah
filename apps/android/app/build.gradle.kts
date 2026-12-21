@@ -24,10 +24,24 @@ android {
     val googleClientId = providers.gradleProperty("selahGoogleClientId").orElse("").get()
     defaultConfig { buildConfigField("String", "GOOGLE_CLIENT_ID", "\"$googleClientId\"") }
 
+    // Release signing is optional: it is applied only when a keystore is supplied
+    // (SELAH_KEYSTORE_PATH etc. as env vars or Gradle properties).
+    fun secret(name: String): String? = (findProperty(name) as String?) ?: System.getenv(name)
+    val keystorePath = secret("SELAH_KEYSTORE_PATH")
+    if (keystorePath != null) {
+        signingConfigs.create("release") {
+            storeFile = file(keystorePath)
+            storePassword = secret("SELAH_KEYSTORE_PASSWORD")
+            keyAlias = secret("SELAH_KEY_ALIAS")
+            keyPassword = secret("SELAH_KEY_PASSWORD")
+        }
+    }
+
     buildTypes {
         debug { buildConfigField("String", "EXTRAS_BASE_URL", "\"$stagingExtras\"") }
         release {
             isMinifyEnabled = false
+            signingConfigs.findByName("release")?.let { signingConfig = it }
             buildConfigField("String", "EXTRAS_BASE_URL", "\"$productionExtras\"")
         }
     }

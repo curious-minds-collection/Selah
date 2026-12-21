@@ -4,6 +4,7 @@
   "book": "1 Corinthians",
   "bookNumber": 46,
   "verses": [
+    {"chapter":13,"verse":4,"text":"Love is patient and is kind. Love doesn’t envy. Love doesn’t brag, is not proud,"},
     {"chapter":13,"verse":13,"text":"But now faith, hope, and love remain—these three. The greatest of these is love."}
   ]
 }

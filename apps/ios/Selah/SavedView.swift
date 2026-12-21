@@ -13,10 +13,10 @@ struct SavedView: View {
                 Button { showSettings = true } label: { Image(systemName: "slider.horizontal.3") }
                     .accessibilityLabel("Reading settings")
             }
-            .font(.system(size: 20)).foregroundStyle(p.secondary).padding(.horizontal, 24)
+            .selahFont(20).foregroundStyle(p.secondary).padding(.horizontal, 24)
             VStack(spacing: 4) {
-                Text("Saved Verses").font(.system(size: 30, design: .serif)).foregroundStyle(p.text)
-                Text("Your peaceful collection").font(.system(size: 17)).foregroundStyle(p.secondary)
+                Text("Saved Verses").selahFont(30, design: .serif).foregroundStyle(p.text)
+                Text("Your peaceful collection").selahFont(17).foregroundStyle(p.secondary)
             }.padding(.bottom, 12)
             Divider()
             ScrollView {
@@ -40,7 +40,7 @@ struct SavedView: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
                 if let day = model.history.days.first(where: { model.history.verseID(on: $0) == v.id }) {
-                    Text(Self.chip(day)).font(.system(size: 13, weight: .semibold)).foregroundStyle(p.accent)
+                    Text(Self.chip(day)).selahFont(13, weight: .semibold).foregroundStyle(p.accent)
                         .padding(.horizontal, 10).padding(.vertical, 4)
                         .background(p.accent.opacity(0.15), in: RoundedRectangle(cornerRadius: 6))
                 }
@@ -48,9 +48,9 @@ struct SavedView: View {
                 Button { model.toggleFavorite(v.id) } label: { Image(systemName: "heart.fill").foregroundStyle(p.accent) }
                     .accessibilityLabel("Remove from saved")
             }
-            Text("“\(v.text(for: model.translation))”").font(.system(size: 21, design: .serif)).foregroundStyle(p.text)
+            Text("“\(v.text(for: model.translation))”").selahFont(21, design: .serif).foregroundStyle(p.text)
             Divider()
-            Text("\(v.reference)  •  \(model.translationName)").font(.system(size: 14)).foregroundStyle(p.secondary)
+            Text("\(v.reference)  •  \(model.translationName)").selahFont(14).foregroundStyle(p.secondary)
         }
         .padding(18)
         .background(p.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
@@ -59,7 +59,7 @@ struct SavedView: View {
 
     private func themeSection(_ p: Palette) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("THEMES").font(.system(size: 13)).tracking(1.5).foregroundStyle(p.secondary)
+            Text("THEMES").selahFont(13).tracking(1.5).foregroundStyle(p.secondary)
             HStack(spacing: 0) {
                 ForEach(ThemeID.allCases, id: \.self) { id in
                     let c = model.tokens.colors(id)
@@ -70,17 +70,17 @@ struct SavedView: View {
                                 .overlay(Circle().strokeBorder(Color(hex: c.accent).opacity(0.5), lineWidth: model.theme == id ? 3 : 1))
                                 .overlay {
                                     if model.theme == id { Image(systemName: "checkmark").foregroundStyle(Color(hex: c.secondaryText)) }
-                                    else if locked { Image(systemName: "lock.fill").font(.system(size: 14)).foregroundStyle(Color(hex: c.secondaryText)) }
+                                    else if locked { Image(systemName: "lock.fill").selahFont(14).foregroundStyle(Color(hex: c.secondaryText)) }
                                 }
                                 .frame(width: 52, height: 52)
-                            Text(id.title).font(.system(size: 15)).foregroundStyle(p.text)
+                            Text(id.title).selahFont(15).foregroundStyle(p.text)
                         }.frame(maxWidth: .infinity)
                     }
                     .accessibilityLabel(id.title + (locked ? ", Supporter only" : ""))
                 }
             }
             Text("Supporter features • Offline & private")
-                .font(.system(size: 14)).foregroundStyle(p.secondary).frame(maxWidth: .infinity)
+                .selahFont(14).foregroundStyle(p.secondary).frame(maxWidth: .infinity)
         }
         .padding(18)
         .background(p.background)
@@ -109,7 +109,7 @@ struct SettingsSheet: View {
                         set: { model.mode = $0 == 0 ? .curated : .inOrder(startDay: model.dayKey) }
                     )) {
                         Text("Curated (varied daily verse)").tag(0)
-                        Text("Sequential (read in Bible order, starting today)").tag(1)
+                        Text("Sequential (read in Bible order)").tag(1)
                     }.pickerStyle(.inline).labelsHidden()
                 } header: {
                     Text("Daily verse")

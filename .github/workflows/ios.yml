@@ -2,7 +2,7 @@ name: ios
 
 on:
   push:
-    branches: [main]
+    branches: [main, master]
     tags: ["ios-v*"]
     paths: ["apps/ios/**", "packages/verses/**", "packages/backgrounds/**", "packages/tokens/**", ".github/workflows/ios.yml"]
   pull_request:
@@ -16,3 +16,24 @@ jobs:
       - name: Test SelahCore
         working-directory: apps/ios/SelahCore
         run: swift test
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/ios-v')
+    needs: build
+    runs-on: macos-latest
+    env:
+      DEVELOPMENT_TEAM: ${{ secrets.APPLE_TEAM_ID }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_CONTENT: ${{ secrets.ASC_KEY_CONTENT }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+          working-directory: apps/ios
+      - name: Upload to TestFlight
+        working-directory: apps/ios
+        run: bundle exec fastlane beta

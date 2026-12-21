@@ -57,19 +57,19 @@ struct AccountView: View {
             ZStack {
                 p.background.ignoresSafeArea()
                 VStack(spacing: 18) {
-                    Image(systemName: "person.crop.circle").font(.system(size: 56, weight: .light)).foregroundStyle(p.secondary)
+                    Image(systemName: "person.crop.circle").selahFont(56, weight: .light).foregroundStyle(p.secondary)
                     if account.isSignedIn {
-                        Text(account.name ?? "Signed in").font(.system(size: 22, design: .serif)).foregroundStyle(p.text)
-                        if let e = account.email { Text(e).font(.system(size: 15)).foregroundStyle(p.secondary) }
+                        Text(account.name ?? "Signed in").selahFont(22, design: .serif).foregroundStyle(p.text)
+                        if let e = account.email { Text(e).selahFont(15).foregroundStyle(p.secondary) }
                         Button("Sign out") { account.signOut() }.padding(.top, 8).tint(p.text)
                     } else {
-                        Text("Sign in (optional)").font(.system(size: 22, design: .serif)).foregroundStyle(p.text)
+                        Text("Sign in (optional)").selahFont(22, design: .serif).foregroundStyle(p.text)
                         SignInWithAppleButton(.signIn, onRequest: account.configure, onCompletion: account.handle)
                             .signInWithAppleButtonStyle(model.theme == .charcoalDark ? .white : .black)
                             .frame(height: 50).padding(.horizontal, 40).padding(.top, 8)
                     }
                     Text("Selah works fully without an account. Today’s verse, saved verses and reminders stay free, offline and on this device.")
-                        .font(.system(size: 14)).multilineTextAlignment(.center).foregroundStyle(p.secondary)
+                        .selahFont(14).multilineTextAlignment(.center).foregroundStyle(p.secondary)
                         .padding(.horizontal, 36).padding(.top, 12)
                     Spacer()
                 }

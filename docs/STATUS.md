@@ -12,7 +12,7 @@ Legend: ✅ built and verified, 🟡 built, partly verified, ⬜ not started, �
 |---|---|---|---|
 | Deterministic daily verse (ordinal mod plan length) | ✅ | ✅ | Shared golden fixture; DST/timezone tests on both |
 | Curated + Sequential reading modes | ✅ | ✅ | Sequential day 0 = Exodus 14:14 (canonical[0]) |
-| WEB (primary) / KJV (optional) | ✅ | ✅ | eBible.org text, 46 verses; human proofread pending |
+| WEB (primary) / KJV (optional) | ✅ | ✅ | eBible.org text, 69 verses; human proofread pending |
 | Today view | ✅ | ✅ | Simulator and emulator checked |
 | Saved / favorites + history (local, offline) | ✅ | ✅ | Corrupt files fall back to empty |
 | Archive (last 30 days) | ✅ | ✅ | Unlocked while payments are off |
@@ -53,9 +53,9 @@ Legend: ✅ built and verified, 🟡 built, partly verified, ⬜ not started, �
 - Xcode GUI may show "Missing package product 'SelahCore'" after `xcodegen generate` while open; quit/reopen Xcode and reset package caches. Xcode 27.3 has no standalone Simulator.app (use DeviceHub).
 
 ## Content and infra
-- 46 curated verses, 22 books, 16 plan tags; plan is append-only after launch. `DataIntegrityTests` gates `packages/**` changes in Android CI.
+- 69 curated verses, 23 books, 16 plan tags; plan is append-only after launch. `DataIntegrityTests` gates `packages/**` changes in Android CI.
 - Backgrounds: 2 placeholder images cover all tags; replace with licensed/original art.
-- 46 draft explainers in `infra/content/explainers.json`; editorial review pending.
+- 69 draft explainers in `infra/content/explainers.json`; editorial review pending.
 - Open: human proofread of WEB/KJV; confirm eBible.org naming guidance for "World English Bible".
 
 ## Remaining manual (owner) tasks
@@ -76,3 +76,9 @@ Legend: ✅ built and verified, 🟡 built, partly verified, ⬜ not started, �
 6. Polish: icons, widget theme, Dynamic Type, UI tests.
 
 Manual verification steps: `docs/MANUAL_CHECKS.md`. Extras details: `infra/README.md`.
+
+## Update: polish and release prep
+- iOS: Dynamic Type, theme-aware widget, launch background color, 5 XCUITests passing.
+- Android: widget refreshes on theme change, widget picker preview, status-bar style by theme, paper splash background. Built; not re-checked on the emulator. Compose UI tests not written yet.
+- Release scaffolding (UNTESTED, needs accounts): Fastlane + tag-triggered CI jobs + optional Android signing. See `docs/RELEASE.md`.
+- CI branch filters now include `master`.

@@ -5,6 +5,8 @@
   "bookNumber": 20,
   "verses": [
     {"chapter":3,"verse":5,"text":"Trust in the LORD with all thine heart; and lean not unto thine own understanding."},
-    {"chapter":15,"verse":1,"text":"A soft answer turneth away wrath: but grievous words stir up anger."}
+    {"chapter":15,"verse":1,"text":"A soft answer turneth away wrath: but grievous words stir up anger."},
+    {"chapter":16,"verse":3,"text":"Commit thy works unto the LORD, and thy thoughts shall be established."},
+    {"chapter":17,"verse":22,"text":"A merry heart doeth good like a medicine: but a broken spirit drieth the bones."}
   ]
 }

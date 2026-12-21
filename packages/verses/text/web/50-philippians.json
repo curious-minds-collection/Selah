@@ -4,6 +4,7 @@
   "book": "Philippians",
   "bookNumber": 50,
   "verses": [
-    {"chapter":4,"verse":6,"text":"In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God."}
+    {"chapter":4,"verse":6,"text":"In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God."},
+    {"chapter":4,"verse":13,"text":"I can do all things through Christ who strengthens me."}
   ]
 }

@@ -90,3 +90,6 @@ Manual verification steps: `docs/MANUAL_CHECKS.md`. Extras details: `infra/READM
 
 ## Sharing
 Share opens the system share sheet with a 1080x1350 verse card (current theme, chosen translation, today's art when present) plus a text caption: the verse, its reference and "Shared from Selah: One Daily Bible Verse". Cards are rendered on-device, so sharing works offline and uses no accounts. `ShareInfo.appLink` (iOS `ShareCard.swift`, Android `ShareCard.kt`) is empty on purpose; set it to the store URL once the app is live and it is appended to the caption.
+
+## Paged swipe and avatar (iOS + Android)
+Verses page like a short-video feed: the verse follows the finger, slides off and the next slides in from the opposite edge; a short drag springs back, and the ends resist. Chevron buttons use the same animation. Signed-in users see an initial in a filled circle on Today and in the account screen (Apple and Google provide no usable profile photo). On Android the initial needs a Google display name, and Google sign-in is still hidden until `selahGoogleClientId` is set, so the avatar is compile-checked only.

@@ -38,8 +38,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AccountCircle
-import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
@@ -56,6 +54,18 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Text
+import androidx.compose.animation.core.FastOutLinearInEasing
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animate
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.onSizeChanged
+import kotlinx.coroutines.launch
+import kotlin.math.abs
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -127,31 +137,48 @@ fun TodayScreen(state: AppState, p: Palette, openArchive: () -> Unit) {
     val verse = state.verse
     val context = LocalContext.current
     var themeMenu by remember { mutableStateOf(false) }
-    // Only the scroll distance the verse could not absorb counts as a swipe, so long verses still scroll normally.
+    val scope = rememberCoroutineScope()
+    var dragY by remember { mutableFloatStateOf(0f) }
+    var pageH by remember { mutableFloatStateOf(1600f) }
+    val settle = spring<Float>(dampingRatio = 0.86f, stiffness = Spring.StiffnessMediumLow)
+    // Slide the current verse off, then bring the next one in from the opposite edge, like a short-video feed.
+    suspend fun page(delta: Int) {
+        val exit = if (delta > 0) -pageH else pageH
+        animate(dragY, exit, animationSpec = tween(180, easing = FastOutLinearInEasing)) { v, _ -> dragY = v }
+        state.step(delta)
+        dragY = -exit
+        animate(-exit, 0f, animationSpec = settle) { v, _ -> dragY = v }
+    }
+    // Only the scroll distance the verse could not absorb follows the finger, so long verses still scroll normally.
     val swipe = remember {
         object : NestedScrollConnection {
             var leftover = 0f
+            private fun allowed(dir: Int) = if (dir > 0) state.canGoForward else state.canGoBack
             override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
                 leftover += available.y
+                dragY = if (allowed(if (leftover < 0) 1 else -1)) leftover else leftover * 0.2f
                 return Offset.Zero
             }
             override suspend fun onPostFling(consumed: Velocity, available: Velocity): Velocity {
-                if (leftover < -120f) state.step(1) else if (leftover > 120f) state.step(-1)
+                val dir = if (leftover < 0) 1 else -1
+                val travelled = abs(leftover) > pageH * 0.2f || (abs(available.y) > 1500f && abs(leftover) > 40f)
                 leftover = 0f
+                if (travelled && allowed(dir)) page(dir) else animate(dragY, 0f, animationSpec = settle) { v, _ -> dragY = v }
                 return Velocity.Zero
             }
         }
     }
     Column(Modifier.fillMaxSize().nestedScroll(swipe)) {
         Column(
-            Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 28.dp, vertical = 16.dp),
+            Modifier.weight(1f).clipToBounds().onSizeChanged { pageH = it.height.toFloat() }
+                .graphicsLayer { translationY = dragY; alpha = 1f - minOf(abs(dragY) / pageH, 1f) * 0.6f }
+                .verticalScroll(rememberScrollState()).padding(horizontal = 28.dp, vertical = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                 Text("SELAH", fontFamily = FontFamily.Serif, fontSize = 26.sp, letterSpacing = 5.sp, color = p.text)
                 IconButton({ state.showAccount = true }, Modifier.align(Alignment.CenterEnd).size(40.dp)) {
-                    Icon(if (state.account.isSignedIn) Icons.Filled.AccountCircle else Icons.Outlined.AccountCircle,
-                        if (state.account.isSignedIn) "Account" else "Sign in (optional)", tint = p.text)
+                    Avatar(state.account, 32.dp, p, if (state.account.isSignedIn) "Account" else "Sign in (optional)")
                 }
             }
             Text("TODAY • " + state.today.format(DateTimeFormatter.ofPattern("EEEE, MMMM d", Locale.ENGLISH)).uppercase(),
@@ -167,7 +194,7 @@ fun TodayScreen(state: AppState, p: Palette, openArchive: () -> Unit) {
                 Text(it, fontSize = 17.sp, lineHeight = 24.sp, textAlign = TextAlign.Center, color = p.secondary)
             }
         }
-        FreeProgress(state, p)
+        FreeProgress(state, p) { scope.launch { page(it) } }
         HorizontalDivider(color = p.secondary.copy(alpha = 0.2f))
         Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 6.dp), horizontalArrangement = Arrangement.SpaceBetween) {
             IconButton({ state.toggleFavorite() }) {
@@ -193,7 +220,7 @@ fun TodayScreen(state: AppState, p: Palette, openArchive: () -> Unit) {
 }
 
 @Composable
-private fun FreeProgress(state: AppState, p: Palette) {
+private fun FreeProgress(state: AppState, p: Palette, onStep: (Int) -> Unit) {
     Column(Modifier.fillMaxWidth().padding(horizontal = 28.dp, vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.fillMaxWidth().height(10.dp).clip(CircleShape).background(p.accent.copy(alpha = 0.35f))) {
             Box(Modifier.fillMaxHeight().fillMaxWidth(state.position / FREE_MONTHLY_VERSES.toFloat())
@@ -201,12 +228,12 @@ private fun FreeProgress(state: AppState, p: Palette) {
         }
         Spacer(Modifier.height(8.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-            IconButton({ state.step(-1) }, enabled = state.canGoBack, modifier = Modifier.size(32.dp).alpha(if (state.canGoBack) 0.8f else 0.25f)) {
+            IconButton({ onStep(-1) }, enabled = state.canGoBack, modifier = Modifier.size(32.dp).alpha(if (state.canGoBack) 0.8f else 0.25f)) {
                 Icon(Icons.Filled.KeyboardArrowUp, "Previous verse", tint = p.secondary)
             }
             Text("${state.position} of $FREE_MONTHLY_VERSES free verses this month", fontSize = 13.sp, letterSpacing = 1.sp,
                 color = p.secondary, modifier = Modifier.padding(horizontal = 8.dp))
-            IconButton({ state.step(1) }, enabled = state.canGoForward, modifier = Modifier.size(32.dp).alpha(if (state.canGoForward) 0.8f else 0.25f)) {
+            IconButton({ onStep(1) }, enabled = state.canGoForward, modifier = Modifier.size(32.dp).alpha(if (state.canGoForward) 0.8f else 0.25f)) {
                 Icon(Icons.Filled.KeyboardArrowDown, "Next verse", tint = p.secondary)
             }
         }

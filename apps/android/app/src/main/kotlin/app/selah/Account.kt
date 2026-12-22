@@ -2,7 +2,22 @@ package app.selah
 
 import android.app.Activity
 import android.content.Context
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.outlined.AccountCircle
+import androidx.compose.material3.Icon
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.AlertDialog
@@ -35,6 +50,9 @@ class AccountStore(context: Context) {
     var name by mutableStateOf(prefs.getString("name", null)); private set
 
     val isSignedIn get() = id != null
+
+    /** The sign-in provider gives no usable photo here, so signed-in users get their initial. */
+    val initial: String? get() = name?.trim()?.firstOrNull()?.uppercase()
     val googleConfigured get() = BuildConfig.GOOGLE_CLIENT_ID.isNotBlank()
 
     suspend fun signIn(activity: Activity) {
@@ -60,6 +78,22 @@ class AccountStore(context: Context) {
     }
 }
 
+/** Profile icon: the user's initial in a filled circle when signed in, an outline person otherwise. */
+@Composable
+fun Avatar(account: AccountStore, size: Dp, p: Palette, description: String) {
+    if (account.isSignedIn) {
+        Box(Modifier.size(size).clip(CircleShape).background(p.accent).semantics { contentDescription = description },
+            contentAlignment = Alignment.Center) {
+            val letter = account.initial
+            if (letter != null) Text(letter, fontFamily = FontFamily.Serif, fontWeight = FontWeight.SemiBold,
+                fontSize = (size.value * 0.5f).sp, color = p.background)
+            else Icon(Icons.Filled.Person, null, Modifier.size(size * 0.55f), tint = p.background)
+        }
+    } else {
+        Icon(Icons.Outlined.AccountCircle, description, Modifier.size(size), tint = p.text)
+    }
+}
+
 @Composable
 fun AccountDialog(state: AppState, p: Palette, activity: Activity?) {
     val account = state.account
@@ -73,6 +107,10 @@ fun AccountDialog(state: AppState, p: Palette, activity: Activity?) {
         },
         text = {
             Column {
+                if (account.isSignedIn) {
+                    Avatar(account, 56.dp, p, "Account")
+                    Spacer(Modifier.height(12.dp))
+                }
                 if (!account.isSignedIn && !account.googleConfigured) {
                     Text("Sign-in isn’t available in this build.", color = p.secondary)
                     Spacer(Modifier.height(8.dp))

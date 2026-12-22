@@ -90,8 +90,7 @@ struct TodayView: View {
         .frame(maxWidth: .infinity)
         .overlay(alignment: .topTrailing) {
             Button { model.showAccount = true } label: {
-                Image(systemName: model.account.isSignedIn ? "person.crop.circle.fill" : "person.crop.circle")
-                    .selahFont(24, weight: .light).foregroundStyle(p.text)
+                AvatarView(account: model.account, size: 28, palette: p)
             }
             .accessibilityLabel(model.account.isSignedIn ? "Account" : "Sign in (optional)")
         }

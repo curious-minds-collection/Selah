@@ -12,6 +12,13 @@ final class AccountStore {
 
     var isSignedIn: Bool { userID != nil }
 
+    /// Apple provides no profile photo, so signed-in users get their initial. Relay emails give no useful letter.
+    var initial: String? {
+        let source = name?.trimmingCharacters(in: .whitespaces).nilIfEmpty
+            ?? email.flatMap { $0.contains("privaterelay") ? nil : $0 }
+        return source?.first.map { String($0).uppercased() }
+    }
+
     init() {
         userID = defaults.string(forKey: "acct.id")
         name = defaults.string(forKey: "acct.name")
@@ -46,6 +53,33 @@ final class AccountStore {
     }
 }
 
+private extension String {
+    var nilIfEmpty: String? { isEmpty ? nil : self }
+}
+
+/// Profile icon: the user's initial in a filled circle when signed in, an outline person otherwise.
+struct AvatarView: View {
+    let account: AccountStore
+    let size: CGFloat
+    let palette: Palette
+
+    var body: some View {
+        if account.isSignedIn {
+            ZStack {
+                Circle().fill(palette.accent)
+                if let letter = account.initial {
+                    Text(letter).selahFont(size * 0.5, weight: .semibold, design: .serif).foregroundStyle(palette.background)
+                } else {
+                    Image(systemName: "person.fill").selahFont(size * 0.5).foregroundStyle(palette.background)
+                }
+            }
+            .frame(width: size, height: size)
+        } else {
+            Image(systemName: "person.crop.circle").selahFont(size, weight: .light).foregroundStyle(palette.text)
+        }
+    }
+}
+
 struct AccountView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
@@ -57,7 +91,7 @@ struct AccountView: View {
             ZStack {
                 p.background.ignoresSafeArea()
                 VStack(spacing: 18) {
-                    Image(systemName: "person.crop.circle").selahFont(56, weight: .light).foregroundStyle(p.secondary)
+                    AvatarView(account: account, size: 64, palette: p)
                     if account.isSignedIn {
                         Text(account.name ?? "Signed in").selahFont(22, design: .serif).foregroundStyle(p.text)
                         if let e = account.email { Text(e).selahFont(15).foregroundStyle(p.secondary) }

@@ -93,3 +93,6 @@ Share opens the system share sheet with a 1080x1350 verse card (current theme, c
 
 ## Paged swipe and avatar (iOS + Android)
 Verses page like a short-video feed: the verse follows the finger, slides off and the next slides in from the opposite edge; a short drag springs back, and the ends resist. Chevron buttons use the same animation. Signed-in users see an initial in a filled circle on Today and in the account screen (Apple and Google provide no usable profile photo). On Android the initial needs a Google display name, and Google sign-in is still hidden until `selahGoogleClientId` is set, so the avatar is compile-checked only.
+
+## Background art
+22 calm watercolor images in `packages/backgrounds/images/` (about 1.5 MB total), all tagged in `manifest.json`. Format for new art: landscape 3:2 (about 960x640, or 1200x800 if the source is sharp enough), JPEG quality about 72, progressive; aim for under 100 KB each. Portrait sources were center-cropped to 3:2.

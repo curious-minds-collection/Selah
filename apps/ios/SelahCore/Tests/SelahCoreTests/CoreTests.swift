@@ -196,7 +196,8 @@ func instant(_ iso: String) -> Date { ISO8601DateFormatter().date(from: iso)! }
         let v = try #require(lib.verse(id: "psa-46-10"))
         let o = VersePicker.ordinal(year: 2026, month: 12, day: 20)
         #expect(m.pick(for: v, ordinal: o) == m.pick(for: v, ordinal: o))
-        #expect(m.pick(for: v, ordinal: o)?.id == "lake")
+        let picked = try #require(m.pick(for: v, ordinal: o))
+        #expect(!Set(picked.tags).isDisjoint(with: v.tags), "picked background should match a verse tag")
     }
 
     @Test func tokensCoverEveryTheme() throws {

@@ -4,6 +4,8 @@ import SelahCore
 struct TodayView: View {
     @Environment(AppModel.self) private var model
     let openArchive: () -> Void
+    @State private var dragY: CGFloat = 0
+    @State private var pageHeight: CGFloat = 800
 
     var body: some View {
         let p = model.palette
@@ -38,13 +40,40 @@ struct TodayView: View {
                 }
                 .padding(.horizontal, 28).padding(.top, 12).padding(.bottom, 24)
             }
+            .offset(y: dragY)
+            .opacity(1 - min(abs(dragY) / pageHeight, 1) * 0.6)
         }
-        .simultaneousGesture(DragGesture(minimumDistance: 40).onEnded { v in
-            guard abs(v.translation.height) > 80, abs(v.translation.height) > abs(v.translation.width) * 1.5 else { return }
-            withAnimation(.easeInOut(duration: 0.2)) { model.step(v.translation.height < 0 ? 1 : -1) }
-        })
+        .background(GeometryReader { g in Color.clear.onAppear { pageHeight = g.size.height }.onChange(of: g.size.height) { _, h in pageHeight = h } })
+        .clipped()
+        .simultaneousGesture(DragGesture(minimumDistance: 12)
+            .onChanged { v in
+                guard abs(v.translation.height) > abs(v.translation.width) else { return }
+                let delta = v.translation.height < 0 ? 1 : -1
+                let allowed = (1...AppModel.freeMonthlyVerses).contains(model.position + delta)
+                dragY = allowed ? v.translation.height : v.translation.height * 0.2
+            }
+            .onEnded { v in
+                let delta = v.translation.height < 0 ? 1 : -1
+                let travelled = abs(v.predictedEndTranslation.height) > pageHeight * 0.35 || abs(v.translation.height) > pageHeight * 0.2
+                guard travelled, abs(v.translation.height) > abs(v.translation.width), (delta > 0 ? model.canGoForward : model.canGoBack) else {
+                    withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) { dragY = 0 }
+                    return
+                }
+                page(delta)
+            })
         .safeAreaInset(edge: .bottom, spacing: 0) {
             VStack(spacing: 0) { progress(p); actionBar(p, verse) }.background(p.background)
+        }
+    }
+
+    /// Slide the current verse off, then bring the next one in from the opposite edge, like a short-video feed.
+    private func page(_ delta: Int) {
+        let exit: CGFloat = delta > 0 ? -pageHeight : pageHeight
+        withAnimation(.easeIn(duration: 0.18)) { dragY = exit }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.18) {
+            var t = Transaction(); t.disablesAnimations = true
+            withTransaction(t) { model.step(delta); dragY = -exit }
+            withAnimation(.spring(response: 0.4, dampingFraction: 0.86)) { dragY = 0 }
         }
     }
 
@@ -72,7 +101,7 @@ struct TodayView: View {
     }
 
     private func swipeHint(_ icon: String, enabled: Bool, _ delta: Int) -> some View {
-        Button { withAnimation(.easeInOut(duration: 0.2)) { model.step(delta) } } label: {
+        Button { page(delta) } label: {
             Image(systemName: icon).selahFont(13, weight: .medium).frame(width: 28, height: 28)
         }
         .disabled(!enabled)

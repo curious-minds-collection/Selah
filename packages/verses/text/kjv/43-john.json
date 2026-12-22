@@ -4,10 +4,26 @@
   "book": "John",
   "bookNumber": 43,
   "verses": [
+    {"chapter":1,"verse":4,"text":"In him was life; and the life was the light of men."},
     {"chapter":1,"verse":5,"text":"And the light shineth in darkness; and the darkness comprehended it not."},
+    {"chapter":1,"verse":14,"text":"And the Word was made flesh, and dwelt among us, (and we beheld his glory, the glory as of the only begotten of the Father,) full of grace and truth."},
+    {"chapter":1,"verse":16,"text":"And of his fulness have all we received, and grace for grace."},
     {"chapter":3,"verse":16,"text":"For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life."},
+    {"chapter":3,"verse":17,"text":"For God sent not his Son into the world to condemn the world; but that the world through him might be saved."},
+    {"chapter":6,"verse":35,"text":"And Jesus said unto them, I am the bread of life: he that cometh to me shall never hunger; and he that believeth on me shall never thirst."},
+    {"chapter":8,"verse":12,"text":"Then spake Jesus again unto them, saying, I am the light of the world: he that followeth me shall not walk in darkness, but shall have the light of life."},
+    {"chapter":8,"verse":32,"text":"And ye shall know the truth, and the truth shall make you free."},
+    {"chapter":10,"verse":10,"text":"The thief cometh not, but for to steal, and to kill, and to destroy: I am come that they might have life, and that they might have it more abundantly."},
+    {"chapter":11,"verse":25,"text":"Jesus said unto her, I am the resurrection, and the life: he that believeth in me, though he were dead, yet shall he live:"},
+    {"chapter":13,"verse":34,"text":"A new commandment I give unto you, That ye love one another; as I have loved you, that ye also love one another."},
+    {"chapter":14,"verse":6,"text":"Jesus saith unto him, I am the way, the truth, and the life: no man cometh unto the Father, but by me."},
     {"chapter":14,"verse":27,"text":"Peace I leave with you, my peace I give unto you: not as the world giveth, give I unto you. Let not your heart be troubled, neither let it be afraid."},
+    {"chapter":15,"verse":5,"text":"I am the vine, ye are the branches: He that abideth in me, and I in him, the same bringeth forth much fruit: for without me ye can do nothing."},
+    {"chapter":15,"verse":9,"text":"As the Father hath loved me, so have I loved you: continue ye in my love."},
+    {"chapter":15,"verse":11,"text":"These things have I spoken unto you, that my joy might remain in you, and that your joy might be full."},
     {"chapter":15,"verse":12,"text":"This is my commandment, That ye love one another, as I have loved you."},
+    {"chapter":15,"verse":13,"text":"Greater love hath no man than this, that a man lay down his life for his friends."},
+    {"chapter":16,"verse":24,"text":"Hitherto have ye asked nothing in my name: ask, and ye shall receive, that your joy may be full."},
     {"chapter":16,"verse":33,"text":"These things I have spoken unto you, that in me ye might have peace. In the world ye shall have tribulation: but be of good cheer; I have overcome the world."}
   ]
 }

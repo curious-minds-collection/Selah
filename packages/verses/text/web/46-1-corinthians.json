@@ -4,7 +4,13 @@
   "book": "1 Corinthians",
   "bookNumber": 46,
   "verses": [
+    {"chapter":1,"verse":9,"text":"God is faithful, through whom you were called into the fellowship of his Son, Jesus Christ our Lord."},
+    {"chapter":10,"verse":13,"text":"No temptation has taken you except what is common to man. God is faithful, who will not allow you to be tempted above what you are able, but will with the temptation also make the way of escape, that you may be able to endure it."},
     {"chapter":13,"verse":4,"text":"Love is patient and is kind. Love doesn’t envy. Love doesn’t brag, is not proud,"},
-    {"chapter":13,"verse":13,"text":"But now faith, hope, and love remain—these three. The greatest of these is love."}
+    {"chapter":13,"verse":13,"text":"But now faith, hope, and love remain—these three. The greatest of these is love."},
+    {"chapter":15,"verse":57,"text":"But thanks be to God, who gives us the victory through our Lord Jesus Christ."},
+    {"chapter":15,"verse":58,"text":"Therefore, my beloved brothers, be steadfast, immovable, always abounding in the Lord’s work, because you know that your labor is not in vain in the Lord."},
+    {"chapter":16,"verse":13,"text":"Watch! Stand firm in the faith! Be courageous! Be strong!"},
+    {"chapter":16,"verse":14,"text":"Let all that you do be done in love."}
   ]
 }

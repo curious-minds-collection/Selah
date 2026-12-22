@@ -4,9 +4,21 @@
   "book": "Proverbs",
   "bookNumber": 20,
   "verses": [
+    {"chapter":2,"verse":6,"text":"For Yahweh gives wisdom. Out of his mouth comes knowledge and understanding."},
     {"chapter":3,"verse":5,"text":"Trust in Yahweh with all your heart, and don’t lean on your own understanding."},
+    {"chapter":3,"verse":6,"text":"In all your ways acknowledge him, and he will make your paths straight."},
+    {"chapter":4,"verse":23,"text":"Keep your heart with all diligence, for out of it is the wellspring of life."},
+    {"chapter":9,"verse":10,"text":"The fear of Yahweh is the beginning of wisdom. The knowledge of the Holy One is understanding."},
+    {"chapter":10,"verse":12,"text":"Hatred stirs up strife, but love covers all wrongs."},
+    {"chapter":12,"verse":25,"text":"Anxiety in a man’s heart weighs it down, but a kind word makes it glad."},
+    {"chapter":14,"verse":30,"text":"The life of the body is a heart at peace, but envy rots the bones."},
     {"chapter":15,"verse":1,"text":"A gentle answer turns away wrath, but a harsh word stirs up anger."},
+    {"chapter":15,"verse":13,"text":"A glad heart makes a cheerful face, but an aching heart breaks the spirit."},
     {"chapter":16,"verse":3,"text":"Commit your deeds to Yahweh, and your plans shall succeed."},
-    {"chapter":17,"verse":22,"text":"A cheerful heart makes good medicine, but a crushed spirit dries up the bones."}
+    {"chapter":16,"verse":24,"text":"Pleasant words are a honeycomb, sweet to the soul, and health to the bones."},
+    {"chapter":17,"verse":17,"text":"A friend loves at all times; and a brother is born for adversity."},
+    {"chapter":17,"verse":22,"text":"A cheerful heart makes good medicine, but a crushed spirit dries up the bones."},
+    {"chapter":18,"verse":10,"text":"Yahweh’s name is a strong tower: the righteous run to him, and are safe."},
+    {"chapter":31,"verse":25,"text":"Strength and dignity are her clothing. She laughs at the time to come."}
   ]
 }

@@ -4,9 +4,21 @@
   "book": "Proverbs",
   "bookNumber": 20,
   "verses": [
+    {"chapter":2,"verse":6,"text":"For the LORD giveth wisdom: out of his mouth cometh knowledge and understanding."},
     {"chapter":3,"verse":5,"text":"Trust in the LORD with all thine heart; and lean not unto thine own understanding."},
+    {"chapter":3,"verse":6,"text":"In all thy ways acknowledge him, and he shall direct thy paths."},
+    {"chapter":4,"verse":23,"text":"Keep thy heart with all diligence; for out of it are the issues of life."},
+    {"chapter":9,"verse":10,"text":"The fear of the LORD is the beginning of wisdom: and the knowledge of the holy is understanding."},
+    {"chapter":10,"verse":12,"text":"Hatred stirreth up strifes: but love covereth all sins."},
+    {"chapter":12,"verse":25,"text":"Heaviness in the heart of man maketh it stoop: but a good word maketh it glad."},
+    {"chapter":14,"verse":30,"text":"A sound heart is the life of the flesh: but envy the rottenness of the bones."},
     {"chapter":15,"verse":1,"text":"A soft answer turneth away wrath: but grievous words stir up anger."},
+    {"chapter":15,"verse":13,"text":"A merry heart maketh a cheerful countenance: but by sorrow of the heart the spirit is broken."},
     {"chapter":16,"verse":3,"text":"Commit thy works unto the LORD, and thy thoughts shall be established."},
-    {"chapter":17,"verse":22,"text":"A merry heart doeth good like a medicine: but a broken spirit drieth the bones."}
+    {"chapter":16,"verse":24,"text":"Pleasant words are as an honeycomb, sweet to the soul, and health to the bones."},
+    {"chapter":17,"verse":17,"text":"A friend loveth at all times, and a brother is born for adversity."},
+    {"chapter":17,"verse":22,"text":"A merry heart doeth good like a medicine: but a broken spirit drieth the bones."},
+    {"chapter":18,"verse":10,"text":"The name of the LORD is a strong tower: the righteous runneth into it, and is safe."},
+    {"chapter":31,"verse":25,"text":"Strength and honour are her clothing; and she shall rejoice in time to come."}
   ]
 }

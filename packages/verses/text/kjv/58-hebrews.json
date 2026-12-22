@@ -4,6 +4,10 @@
   "book": "Hebrews",
   "bookNumber": 58,
   "verses": [
-    {"chapter":11,"verse":1,"text":"Now faith is the substance of things hoped for, the evidence of things not seen."}
+    {"chapter":4,"verse":16,"text":"Let us therefore come boldly unto the throne of grace, that we may obtain mercy, and find grace to help in time of need."},
+    {"chapter":11,"verse":1,"text":"Now faith is the substance of things hoped for, the evidence of things not seen."},
+    {"chapter":13,"verse":5,"text":"Let your conversation be without covetousness; and be content with such things as ye have: for he hath said, I will never leave thee, nor forsake thee."},
+    {"chapter":13,"verse":6,"text":"So that we may boldly say, The Lord is my helper, and I will not fear what man shall do unto me."},
+    {"chapter":13,"verse":8,"text":"Jesus Christ the same yesterday, and to day, and for ever."}
   ]
 }

@@ -4,10 +4,23 @@
   "book": "Matthew",
   "bookNumber": 40,
   "verses": [
+    {"chapter":5,"verse":4,"text":"Blessed are those who mourn, for they shall be comforted."},
+    {"chapter":5,"verse":7,"text":"Blessed are the merciful, for they shall obtain mercy."},
     {"chapter":5,"verse":9,"text":"Blessed are the peacemakers, for they shall be called children of God."},
+    {"chapter":5,"verse":14,"text":"You are the light of the world. A city located on a hill can’t be hidden."},
+    {"chapter":6,"verse":26,"text":"See the birds of the sky, that they don’t sow, neither do they reap, nor gather into barns. Your heavenly Father feeds them. Aren’t you of much more value than they?"},
     {"chapter":6,"verse":33,"text":"But seek first God’s Kingdom and his righteousness; and all these things will be given to you as well."},
     {"chapter":6,"verse":34,"text":"Therefore don’t be anxious for tomorrow, for tomorrow will be anxious for itself. Each day’s own evil is sufficient."},
     {"chapter":7,"verse":7,"text":"Ask, and it will be given you. Seek, and you will find. Knock, and it will be opened for you."},
-    {"chapter":11,"verse":28,"text":"Come to me, all you who labor and are heavily burdened, and I will give you rest."}
+    {"chapter":7,"verse":12,"text":"Therefore, whatever you desire for men to do to you, you shall also do to them; for this is the law and the prophets."},
+    {"chapter":11,"verse":28,"text":"Come to me, all you who labor and are heavily burdened, and I will give you rest."},
+    {"chapter":11,"verse":29,"text":"Take my yoke upon you and learn from me, for I am gentle and humble in heart; and you will find rest for your souls."},
+    {"chapter":11,"verse":30,"text":"For my yoke is easy, and my burden is light."},
+    {"chapter":18,"verse":20,"text":"For where two or three are gathered together in my name, there I am in the middle of them."},
+    {"chapter":19,"verse":14,"text":"But Jesus said, “Allow the little children, and don’t forbid them to come to me; for the Kingdom of Heaven belongs to ones like these.”"},
+    {"chapter":19,"verse":26,"text":"Looking at them, Jesus said, “With men this is impossible, but with God all things are possible.”"},
+    {"chapter":21,"verse":22,"text":"All things, whatever you ask in prayer, believing, you will receive."},
+    {"chapter":22,"verse":37,"text":"Jesus said to him, “‘You shall love the Lord your God with all your heart, with all your soul, and with all your mind.’"},
+    {"chapter":22,"verse":39,"text":"A second likewise is this, ‘You shall love your neighbor as yourself.’"}
   ]
 }

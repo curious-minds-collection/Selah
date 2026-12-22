@@ -4,6 +4,12 @@
   "book": "2 Corinthians",
   "bookNumber": 47,
   "verses": [
-    {"chapter":12,"verse":9,"text":"He has said to me, “My grace is sufficient for you, for my power is made perfect in weakness.” Most gladly therefore I will rather glory in my weaknesses, that the power of Christ may rest on me."}
+    {"chapter":3,"verse":17,"text":"Now the Lord is the Spirit; and where the Spirit of the Lord is, there is liberty."},
+    {"chapter":4,"verse":16,"text":"Therefore we don’t faint, but though our outward person is decaying, yet our inward person is renewed day by day."},
+    {"chapter":5,"verse":17,"text":"Therefore if anyone is in Christ, he is a new creation. The old things have passed away. Behold, all things have become new."},
+    {"chapter":9,"verse":7,"text":"Let each man give according as he has determined in his heart, not grudgingly or under compulsion, for God loves a cheerful giver."},
+    {"chapter":9,"verse":15,"text":"Now thanks be to God for his unspeakable gift!"},
+    {"chapter":12,"verse":9,"text":"He has said to me, “My grace is sufficient for you, for my power is made perfect in weakness.” Most gladly therefore I will rather glory in my weaknesses, that the power of Christ may rest on me."},
+    {"chapter":13,"verse":11,"text":"Finally, brothers, rejoice! Be perfected. Be comforted. Be of the same mind. Live in peace, and the God of love and peace will be with you."}
   ]
 }

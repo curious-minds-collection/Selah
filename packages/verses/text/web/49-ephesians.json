@@ -4,6 +4,8 @@
   "book": "Ephesians",
   "bookNumber": 49,
   "verses": [
-    {"chapter":4,"verse":32,"text":"And be kind to one another, tender hearted, forgiving each other, just as God also in Christ forgave you."}
+    {"chapter":4,"verse":32,"text":"And be kind to one another, tender hearted, forgiving each other, just as God also in Christ forgave you."},
+    {"chapter":5,"verse":2,"text":"Walk in love, even as Christ also loved us and gave himself up for us, an offering and a sacrifice to God for a sweet-smelling fragrance."},
+    {"chapter":6,"verse":10,"text":"Finally, be strong in the Lord and in the strength of his might."}
   ]
 }

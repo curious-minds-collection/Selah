@@ -4,6 +4,8 @@
   "book": "Exodus",
   "bookNumber": 2,
   "verses": [
-    {"chapter":14,"verse":14,"text":"The LORD shall fight for you, and ye shall hold your peace."}
+    {"chapter":14,"verse":14,"text":"The LORD shall fight for you, and ye shall hold your peace."},
+    {"chapter":15,"verse":2,"text":"The LORD is my strength and song, and he is become my salvation: he is my God, and I will prepare him an habitation; my father’s God, and I will exalt him."},
+    {"chapter":33,"verse":14,"text":"And he said, My presence shall go with thee, and I will give thee rest."}
   ]
 }

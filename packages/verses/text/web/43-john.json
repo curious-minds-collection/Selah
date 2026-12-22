@@ -4,10 +4,26 @@
   "book": "John",
   "bookNumber": 43,
   "verses": [
+    {"chapter":1,"verse":4,"text":"In him was life, and the life was the light of men."},
     {"chapter":1,"verse":5,"text":"The light shines in the darkness, and the darkness hasn’t overcome it."},
+    {"chapter":1,"verse":14,"text":"The Word became flesh and lived among us. We saw his glory, such glory as of the only born Son of the Father, full of grace and truth."},
+    {"chapter":1,"verse":16,"text":"From his fullness we all received grace upon grace."},
     {"chapter":3,"verse":16,"text":"For God so loved the world, that he gave his only born Son, that whoever believes in him should not perish, but have eternal life."},
+    {"chapter":3,"verse":17,"text":"For God didn’t send his Son into the world to judge the world, but that the world should be saved through him."},
+    {"chapter":6,"verse":35,"text":"Jesus said to them, “I am the bread of life. Whoever comes to me will not be hungry, and whoever believes in me will never be thirsty."},
+    {"chapter":8,"verse":12,"text":"Again, therefore, Jesus spoke to them, saying, “I am the light of the world. He who follows me will not walk in the darkness, but will have the light of life.”"},
+    {"chapter":8,"verse":32,"text":"You will know the truth, and the truth will make you free."},
+    {"chapter":10,"verse":10,"text":"The thief only comes to steal, kill, and destroy. I came that they may have life, and may have it abundantly."},
+    {"chapter":11,"verse":25,"text":"Jesus said to her, “I am the resurrection and the life. He who believes in me will still live, even if he dies."},
+    {"chapter":13,"verse":34,"text":"A new commandment I give to you, that you love one another. Just as I have loved you, you also love one another."},
+    {"chapter":14,"verse":6,"text":"Jesus said to him, “I am the way, the truth, and the life. No one comes to the Father, except through me."},
     {"chapter":14,"verse":27,"text":"Peace I leave with you. My peace I give to you; not as the world gives, I give to you. Don’t let your heart be troubled, neither let it be fearful."},
+    {"chapter":15,"verse":5,"text":"I am the vine. You are the branches. He who remains in me and I in him bears much fruit, for apart from me you can do nothing."},
+    {"chapter":15,"verse":9,"text":"Even as the Father has loved me, I also have loved you. Remain in my love."},
+    {"chapter":15,"verse":11,"text":"I have spoken these things to you, that my joy may remain in you, and that your joy may be made full."},
     {"chapter":15,"verse":12,"text":"This is my commandment, that you love one another, even as I have loved you."},
+    {"chapter":15,"verse":13,"text":"Greater love has no one than this, that someone lay down his life for his friends."},
+    {"chapter":16,"verse":24,"text":"Until now, you have asked nothing in my name. Ask, and you will receive, that your joy may be made full."},
     {"chapter":16,"verse":33,"text":"I have told you these things, that in me you may have peace. In the world you have trouble; but cheer up! I have overcome the world."}
   ]
 }

@@ -4,6 +4,7 @@
   "book": "1 Peter",
   "bookNumber": 60,
   "verses": [
+    {"chapter":4,"verse":8,"text":"And above all things have fervent charity among yourselves: for charity shall cover the multitude of sins."},
     {"chapter":5,"verse":7,"text":"Casting all your care upon him; for he careth for you."}
   ]
 }

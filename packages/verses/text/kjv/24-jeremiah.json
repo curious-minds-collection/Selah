@@ -4,7 +4,11 @@
   "book": "Jeremiah",
   "bookNumber": 24,
   "verses": [
+    {"chapter":17,"verse":7,"text":"Blessed is the man that trusteth in the LORD, and whose hope the LORD is."},
     {"chapter":29,"verse":11,"text":"For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil, to give you an expected end."},
-    {"chapter":29,"verse":13,"text":"And ye shall seek me, and find me, when ye shall search for me with all your heart."}
+    {"chapter":29,"verse":13,"text":"And ye shall seek me, and find me, when ye shall search for me with all your heart."},
+    {"chapter":31,"verse":3,"text":"The LORD hath appeared of old unto me, saying, Yea, I have loved thee with an everlasting love: therefore with lovingkindness have I drawn thee."},
+    {"chapter":31,"verse":25,"text":"For I have satiated the weary soul, and I have replenished every sorrowful soul."},
+    {"chapter":33,"verse":3,"text":"Call unto me, and I will answer thee, and shew thee great and mighty things, which thou knowest not."}
   ]
 }

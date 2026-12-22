@@ -5,7 +5,14 @@
   "bookNumber": 62,
   "verses": [
     {"chapter":1,"verse":9,"text":"If we confess our sins, he is faithful and just to forgive us our sins, and to cleanse us from all unrighteousness."},
+    {"chapter":3,"verse":1,"text":"Behold, what manner of love the Father hath bestowed upon us, that we should be called the sons of God: therefore the world knoweth us not, because it knew him not."},
+    {"chapter":3,"verse":18,"text":"My little children, let us not love in word, neither in tongue; but in deed and in truth."},
+    {"chapter":4,"verse":7,"text":"Beloved, let us love one another: for love is of God; and every one that loveth is born of God, and knoweth God."},
+    {"chapter":4,"verse":8,"text":"He that loveth not knoweth not God; for God is love."},
+    {"chapter":4,"verse":11,"text":"Beloved, if God so loved us, we ought also to love one another."},
+    {"chapter":4,"verse":16,"text":"And we have known and believed the love that God hath to us. God is love; and he that dwelleth in love dwelleth in God, and God in him."},
     {"chapter":4,"verse":18,"text":"There is no fear in love; but perfect love casteth out fear: because fear hath torment. He that feareth is not made perfect in love."},
-    {"chapter":4,"verse":19,"text":"We love him, because he first loved us."}
+    {"chapter":4,"verse":19,"text":"We love him, because he first loved us."},
+    {"chapter":5,"verse":14,"text":"And this is the confidence that we have in him, that, if we ask any thing according to his will, he heareth us:"}
   ]
 }

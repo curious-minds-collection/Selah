@@ -4,6 +4,9 @@
   "book": "Deuteronomy",
   "bookNumber": 5,
   "verses": [
-    {"chapter":31,"verse":6,"text":"Be strong and of a good courage, fear not, nor be afraid of them: for the LORD thy God, he it is that doth go with thee; he will not fail thee, nor forsake thee."}
+    {"chapter":6,"verse":5,"text":"And thou shalt love the LORD thy God with all thine heart, and with all thy soul, and with all thy might."},
+    {"chapter":31,"verse":6,"text":"Be strong and of a good courage, fear not, nor be afraid of them: for the LORD thy God, he it is that doth go with thee; he will not fail thee, nor forsake thee."},
+    {"chapter":31,"verse":8,"text":"And the LORD, he it is that doth go before thee; he will be with thee, he will not fail thee, neither forsake thee: fear not, neither be dismayed."},
+    {"chapter":33,"verse":27,"text":"The eternal God is thy refuge, and underneath are the everlasting arms: and he shall thrust out the enemy from before thee; and shall say, Destroy them."}
   ]
 }

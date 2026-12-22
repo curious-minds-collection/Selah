@@ -1,0 +1,10 @@
+{
+  "translation": "kjv",
+  "code": "num",
+  "book": "Numbers",
+  "bookNumber": 4,
+  "verses": [
+    {"chapter":6,"verse":24,"text":"The LORD bless thee, and keep thee:"},
+    {"chapter":6,"verse":26,"text":"The LORD lift up his countenance upon thee, and give thee peace."}
+  ]
+}

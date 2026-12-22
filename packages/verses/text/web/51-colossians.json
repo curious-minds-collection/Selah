@@ -4,6 +4,8 @@
   "book": "Colossians",
   "bookNumber": 51,
   "verses": [
-    {"chapter":3,"verse":15,"text":"And let the peace of God rule in your hearts, to which also you were called in one body, and be thankful."}
+    {"chapter":3,"verse":14,"text":"Above all these things, walk in love, which is the bond of perfection."},
+    {"chapter":3,"verse":15,"text":"And let the peace of God rule in your hearts, to which also you were called in one body, and be thankful."},
+    {"chapter":3,"verse":17,"text":"Whatever you do, in word or in deed, do all in the name of the Lord Jesus, giving thanks to God the Father through him."}
   ]
 }

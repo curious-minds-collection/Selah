@@ -4,6 +4,8 @@
   "book": "Colossians",
   "bookNumber": 51,
   "verses": [
-    {"chapter":3,"verse":15,"text":"And let the peace of God rule in your hearts, to the which also ye are called in one body; and be ye thankful."}
+    {"chapter":3,"verse":14,"text":"And above all these things put on charity, which is the bond of perfectness."},
+    {"chapter":3,"verse":15,"text":"And let the peace of God rule in your hearts, to the which also ye are called in one body; and be ye thankful."},
+    {"chapter":3,"verse":17,"text":"And what soever ye do in word or deed, do all in the name of the Lord Jesus, giving thanks to God and the Father by him."}
   ]
 }

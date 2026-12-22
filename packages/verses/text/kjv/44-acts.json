@@ -1,0 +1,11 @@
+{
+  "translation": "kjv",
+  "code": "act",
+  "book": "Acts",
+  "bookNumber": 44,
+  "verses": [
+    {"chapter":1,"verse":8,"text":"But ye shall receive power, after that the Holy Ghost is come upon you: and ye shall be witnesses unto me both in Jerusalem, and in all Judæa, and in Samaria, and unto the uttermost part of the earth."},
+    {"chapter":2,"verse":21,"text":"And it shall come to pass, that whosoever shall call on the name of the Lord shall be saved."},
+    {"chapter":16,"verse":31,"text":"And they said, Believe on the Lord Jesus Christ, and thou shalt be saved, and thy house."}
+  ]
+}

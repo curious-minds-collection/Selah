@@ -4,8 +4,10 @@
   "book": "1 Thessalonians",
   "bookNumber": 52,
   "verses": [
+    {"chapter":5,"verse":11,"text":"Wherefore comfort yourselves together, and edify one another, even as also ye do."},
     {"chapter":5,"verse":16,"text":"Rejoice evermore."},
     {"chapter":5,"verse":17,"text":"Pray without ceasing."},
-    {"chapter":5,"verse":18,"text":"In every thing give thanks: for this is the will of God in Christ Jesus concerning you."}
+    {"chapter":5,"verse":18,"text":"In every thing give thanks: for this is the will of God in Christ Jesus concerning you."},
+    {"chapter":5,"verse":24,"text":"Faithful is he that calleth you, who also will do it."}
   ]
 }

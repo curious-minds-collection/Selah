@@ -3,74 +3,1874 @@
   "id": "daily-curated",
   "note": "Order matters: the daily verse is days-since-0001-01-01 modulo this list. Append new entries at the END to avoid changing today's verse for existing users.",
   "verses": [
-    { "id": "psa-46-10", "tags": ["stillness", "peace"] },
-    { "id": "psa-23-1", "tags": ["trust", "comfort"] },
-    { "id": "jhn-14-27", "tags": ["peace", "comfort"] },
-    { "id": "mat-6-34", "tags": ["anxiety", "trust"] },
-    { "id": "mat-11-28", "tags": ["rest"] },
-    { "id": "php-4-6", "tags": ["peace", "prayer"] },
-    { "id": "isa-41-10", "tags": ["courage", "comfort"] },
-    { "id": "psa-27-1", "tags": ["trust", "courage"] },
-    { "id": "psa-46-1", "tags": ["courage", "comfort"] },
-    { "id": "psa-37-7", "tags": ["rest", "stillness"] },
-    { "id": "psa-55-22", "tags": ["anxiety", "trust"] },
-    { "id": "psa-90-12", "tags": ["wisdom"] },
-    { "id": "psa-118-24", "tags": ["gratitude", "joy"] },
-    { "id": "psa-119-105", "tags": ["wisdom", "faith"] },
-    { "id": "psa-121-2", "tags": ["trust", "hope"] },
-    { "id": "psa-147-3", "tags": ["comfort", "hope"] },
-    { "id": "pro-3-5", "tags": ["trust", "wisdom"] },
-    { "id": "pro-15-1", "tags": ["peace", "wisdom"] },
-    { "id": "psa-62-1", "tags": ["rest", "stillness"] },
-    { "id": "isa-26-3", "tags": ["peace", "trust"] },
-    { "id": "psa-28-7", "tags": ["strength", "trust"] },
-    { "id": "jer-29-13", "tags": ["prayer", "faith"] },
-    { "id": "lam-3-23", "tags": ["gratitude", "hope"] },
-    { "id": "mic-6-8", "tags": ["wisdom", "love"] },
-    { "id": "jos-1-9", "tags": ["courage", "strength"] },
-    { "id": "deu-31-6", "tags": ["courage", "strength"] },
-    { "id": "exo-14-14", "tags": ["stillness", "trust"] },
-    { "id": "mat-6-33", "tags": ["trust", "faith"] },
-    { "id": "jas-4-8", "tags": ["prayer", "faith"] },
-    { "id": "jhn-3-16", "tags": ["love", "hope"] },
-    { "id": "jhn-1-5", "tags": ["hope", "faith"] },
-    { "id": "jhn-16-33", "tags": ["peace", "courage"] },
-    { "id": "rom-8-28", "tags": ["trust", "hope"] },
-    { "id": "gal-6-9", "tags": ["strength", "hope"] },
-    { "id": "rom-15-13", "tags": ["hope", "joy"] },
-    { "id": "1co-13-13", "tags": ["love", "hope"] },
-    { "id": "2co-12-9", "tags": ["strength", "faith"] },
-    { "id": "eph-4-32", "tags": ["forgiveness", "love"] },
-    { "id": "col-3-15", "tags": ["peace", "gratitude"] },
-    { "id": "1th-5-17", "tags": ["prayer"] },
-    { "id": "1th-5-18", "tags": ["gratitude", "joy"] },
-    { "id": "heb-11-1", "tags": ["faith", "hope"] },
-    { "id": "jas-1-5", "tags": ["wisdom", "prayer"] },
-    { "id": "psa-94-19", "tags": ["anxiety", "comfort"] },
-    { "id": "1jn-1-9", "tags": ["forgiveness", "hope"] },
-    { "id": "1jn-4-19", "tags": ["love", "gratitude"] },
-    { "id": "psa-121-1", "tags": ["trust", "hope"] },
-    { "id": "psa-91-1", "tags": ["rest", "peace"] },
-    { "id": "psa-34-18", "tags": ["comfort", "hope"] },
-    { "id": "psa-37-4", "tags": ["joy", "trust"] },
-    { "id": "psa-139-14", "tags": ["gratitude", "joy"] },
-    { "id": "psa-4-8", "tags": ["peace", "rest"] },
-    { "id": "psa-86-5", "tags": ["forgiveness", "love"] },
-    { "id": "psa-103-12", "tags": ["forgiveness", "peace"] },
-    { "id": "pro-16-3", "tags": ["trust", "faith"] },
-    { "id": "pro-17-22", "tags": ["joy", "comfort"] },
-    { "id": "isa-40-31", "tags": ["hope", "strength"] },
-    { "id": "isa-43-2", "tags": ["comfort", "courage"] },
-    { "id": "jer-29-11", "tags": ["hope", "faith"] },
-    { "id": "mat-5-9", "tags": ["peace"] },
-    { "id": "mat-7-7", "tags": ["prayer", "faith"] },
-    { "id": "jhn-15-12", "tags": ["love"] },
-    { "id": "rom-12-12", "tags": ["hope", "prayer"] },
-    { "id": "1co-13-4", "tags": ["love"] },
-    { "id": "gal-5-22", "tags": ["joy", "love"] },
-    { "id": "php-4-13", "tags": ["strength", "courage"] },
-    { "id": "1th-5-16", "tags": ["joy", "gratitude"] },
-    { "id": "1pe-5-7", "tags": ["anxiety", "comfort"] },
-    { "id": "1jn-4-18", "tags": ["love", "courage"] }
+    {
+      "id": "psa-46-10",
+      "tags": [
+        "stillness",
+        "peace"
+      ]
+    },
+    {
+      "id": "psa-23-1",
+      "tags": [
+        "trust",
+        "comfort"
+      ]
+    },
+    {
+      "id": "jhn-14-27",
+      "tags": [
+        "peace",
+        "comfort"
+      ]
+    },
+    {
+      "id": "mat-6-34",
+      "tags": [
+        "anxiety",
+        "trust"
+      ]
+    },
+    {
+      "id": "mat-11-28",
+      "tags": [
+        "rest"
+      ]
+    },
+    {
+      "id": "php-4-6",
+      "tags": [
+        "peace",
+        "prayer"
+      ]
+    },
+    {
+      "id": "isa-41-10",
+      "tags": [
+        "courage",
+        "comfort"
+      ]
+    },
+    {
+      "id": "psa-27-1",
+      "tags": [
+        "trust",
+        "courage"
+      ]
+    },
+    {
+      "id": "psa-46-1",
+      "tags": [
+        "courage",
+        "comfort"
+      ]
+    },
+    {
+      "id": "psa-37-7",
+      "tags": [
+        "rest",
+        "stillness"
+      ]
+    },
+    {
+      "id": "psa-55-22",
+      "tags": [
+        "anxiety",
+        "trust"
+      ]
+    },
+    {
+      "id": "psa-90-12",
+      "tags": [
+        "wisdom"
+      ]
+    },
+    {
+      "id": "psa-118-24",
+      "tags": [
+        "gratitude",
+        "joy"
+      ]
+    },
+    {
+      "id": "psa-119-105",
+      "tags": [
+        "wisdom",
+        "faith"
+      ]
+    },
+    {
+      "id": "psa-121-2",
+      "tags": [
+        "trust",
+        "hope"
+      ]
+    },
+    {
+      "id": "psa-147-3",
+      "tags": [
+        "comfort",
+        "hope"
+      ]
+    },
+    {
+      "id": "pro-3-5",
+      "tags": [
+        "trust",
+        "wisdom"
+      ]
+    },
+    {
+      "id": "pro-15-1",
+      "tags": [
+        "peace",
+        "wisdom"
+      ]
+    },
+    {
+      "id": "psa-62-1",
+      "tags": [
+        "rest",
+        "stillness"
+      ]
+    },
+    {
+      "id": "isa-26-3",
+      "tags": [
+        "peace",
+        "trust"
+      ]
+    },
+    {
+      "id": "psa-28-7",
+      "tags": [
+        "strength",
+        "trust"
+      ]
+    },
+    {
+      "id": "jer-29-13",
+      "tags": [
+        "prayer",
+        "faith"
+      ]
+    },
+    {
+      "id": "lam-3-23",
+      "tags": [
+        "gratitude",
+        "hope"
+      ]
+    },
+    {
+      "id": "mic-6-8",
+      "tags": [
+        "wisdom",
+        "love"
+      ]
+    },
+    {
+      "id": "jos-1-9",
+      "tags": [
+        "courage",
+        "strength"
+      ]
+    },
+    {
+      "id": "deu-31-6",
+      "tags": [
+        "courage",
+        "strength"
+      ]
+    },
+    {
+      "id": "exo-14-14",
+      "tags": [
+        "stillness",
+        "trust"
+      ]
+    },
+    {
+      "id": "mat-6-33",
+      "tags": [
+        "trust",
+        "faith"
+      ]
+    },
+    {
+      "id": "jas-4-8",
+      "tags": [
+        "prayer",
+        "faith"
+      ]
+    },
+    {
+      "id": "jhn-3-16",
+      "tags": [
+        "love",
+        "hope"
+      ]
+    },
+    {
+      "id": "jhn-1-5",
+      "tags": [
+        "hope",
+        "faith"
+      ]
+    },
+    {
+      "id": "jhn-16-33",
+      "tags": [
+        "peace",
+        "courage"
+      ]
+    },
+    {
+      "id": "rom-8-28",
+      "tags": [
+        "trust",
+        "hope"
+      ]
+    },
+    {
+      "id": "gal-6-9",
+      "tags": [
+        "strength",
+        "hope"
+      ]
+    },
+    {
+      "id": "rom-15-13",
+      "tags": [
+        "hope",
+        "joy"
+      ]
+    },
+    {
+      "id": "1co-13-13",
+      "tags": [
+        "love",
+        "hope"
+      ]
+    },
+    {
+      "id": "2co-12-9",
+      "tags": [
+        "strength",
+        "faith"
+      ]
+    },
+    {
+      "id": "eph-4-32",
+      "tags": [
+        "forgiveness",
+        "love"
+      ]
+    },
+    {
+      "id": "col-3-15",
+      "tags": [
+        "peace",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "1th-5-17",
+      "tags": [
+        "prayer"
+      ]
+    },
+    {
+      "id": "1th-5-18",
+      "tags": [
+        "gratitude",
+        "joy"
+      ]
+    },
+    {
+      "id": "heb-11-1",
+      "tags": [
+        "faith",
+        "hope"
+      ]
+    },
+    {
+      "id": "jas-1-5",
+      "tags": [
+        "wisdom",
+        "prayer"
+      ]
+    },
+    {
+      "id": "psa-94-19",
+      "tags": [
+        "anxiety",
+        "comfort"
+      ]
+    },
+    {
+      "id": "1jn-1-9",
+      "tags": [
+        "forgiveness",
+        "hope"
+      ]
+    },
+    {
+      "id": "1jn-4-19",
+      "tags": [
+        "love",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "psa-121-1",
+      "tags": [
+        "trust",
+        "hope"
+      ]
+    },
+    {
+      "id": "psa-91-1",
+      "tags": [
+        "rest",
+        "peace"
+      ]
+    },
+    {
+      "id": "psa-34-18",
+      "tags": [
+        "comfort",
+        "hope"
+      ]
+    },
+    {
+      "id": "psa-37-4",
+      "tags": [
+        "joy",
+        "trust"
+      ]
+    },
+    {
+      "id": "psa-139-14",
+      "tags": [
+        "gratitude",
+        "joy"
+      ]
+    },
+    {
+      "id": "psa-4-8",
+      "tags": [
+        "peace",
+        "rest"
+      ]
+    },
+    {
+      "id": "psa-86-5",
+      "tags": [
+        "forgiveness",
+        "love"
+      ]
+    },
+    {
+      "id": "psa-103-12",
+      "tags": [
+        "forgiveness",
+        "peace"
+      ]
+    },
+    {
+      "id": "pro-16-3",
+      "tags": [
+        "trust",
+        "faith"
+      ]
+    },
+    {
+      "id": "pro-17-22",
+      "tags": [
+        "joy",
+        "comfort"
+      ]
+    },
+    {
+      "id": "isa-40-31",
+      "tags": [
+        "hope",
+        "strength"
+      ]
+    },
+    {
+      "id": "isa-43-2",
+      "tags": [
+        "comfort",
+        "courage"
+      ]
+    },
+    {
+      "id": "jer-29-11",
+      "tags": [
+        "hope",
+        "faith"
+      ]
+    },
+    {
+      "id": "mat-5-9",
+      "tags": [
+        "peace"
+      ]
+    },
+    {
+      "id": "mat-7-7",
+      "tags": [
+        "prayer",
+        "faith"
+      ]
+    },
+    {
+      "id": "jhn-15-12",
+      "tags": [
+        "love"
+      ]
+    },
+    {
+      "id": "rom-12-12",
+      "tags": [
+        "hope",
+        "prayer"
+      ]
+    },
+    {
+      "id": "1co-13-4",
+      "tags": [
+        "love"
+      ]
+    },
+    {
+      "id": "gal-5-22",
+      "tags": [
+        "joy",
+        "love"
+      ]
+    },
+    {
+      "id": "php-4-13",
+      "tags": [
+        "strength",
+        "courage"
+      ]
+    },
+    {
+      "id": "1th-5-16",
+      "tags": [
+        "joy",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "1pe-5-7",
+      "tags": [
+        "anxiety",
+        "comfort"
+      ]
+    },
+    {
+      "id": "1jn-4-18",
+      "tags": [
+        "love",
+        "courage"
+      ]
+    },
+    {
+      "id": "gen-1-1",
+      "tags": [
+        "faith",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "gen-1-27",
+      "tags": [
+        "gratitude",
+        "joy"
+      ]
+    },
+    {
+      "id": "gen-1-31",
+      "tags": [
+        "joy",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "gen-2-3",
+      "tags": [
+        "rest",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "gen-28-15",
+      "tags": [
+        "trust",
+        "courage",
+        "comfort"
+      ]
+    },
+    {
+      "id": "gen-50-20",
+      "tags": [
+        "trust",
+        "forgiveness",
+        "hope"
+      ]
+    },
+    {
+      "id": "gen-8-22",
+      "tags": [
+        "gratitude",
+        "hope"
+      ]
+    },
+    {
+      "id": "exo-15-2",
+      "tags": [
+        "strength",
+        "joy",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "exo-33-14",
+      "tags": [
+        "rest",
+        "peace",
+        "comfort"
+      ]
+    },
+    {
+      "id": "num-6-24",
+      "tags": [
+        "peace",
+        "comfort"
+      ]
+    },
+    {
+      "id": "num-6-26",
+      "tags": [
+        "peace"
+      ]
+    },
+    {
+      "id": "deu-31-8",
+      "tags": [
+        "courage",
+        "anxiety",
+        "trust"
+      ]
+    },
+    {
+      "id": "deu-33-27",
+      "tags": [
+        "comfort",
+        "strength",
+        "rest"
+      ]
+    },
+    {
+      "id": "deu-6-5",
+      "tags": [
+        "love",
+        "faith"
+      ]
+    },
+    {
+      "id": "rut-1-16",
+      "tags": [
+        "love",
+        "faith"
+      ]
+    },
+    {
+      "id": "1sa-16-7",
+      "tags": [
+        "wisdom",
+        "trust"
+      ]
+    },
+    {
+      "id": "1ch-16-34",
+      "tags": [
+        "gratitude",
+        "love"
+      ]
+    },
+    {
+      "id": "1ch-16-11",
+      "tags": [
+        "faith",
+        "strength"
+      ]
+    },
+    {
+      "id": "neh-8-10",
+      "tags": [
+        "joy",
+        "strength"
+      ]
+    },
+    {
+      "id": "job-19-25",
+      "tags": [
+        "faith",
+        "hope"
+      ]
+    },
+    {
+      "id": "job-8-21",
+      "tags": [
+        "joy"
+      ]
+    },
+    {
+      "id": "psa-9-1",
+      "tags": [
+        "gratitude",
+        "joy"
+      ]
+    },
+    {
+      "id": "psa-16-8",
+      "tags": [
+        "trust",
+        "courage"
+      ]
+    },
+    {
+      "id": "psa-16-11",
+      "tags": [
+        "joy"
+      ]
+    },
+    {
+      "id": "psa-18-2",
+      "tags": [
+        "trust",
+        "strength"
+      ]
+    },
+    {
+      "id": "psa-19-1",
+      "tags": [
+        "gratitude",
+        "joy"
+      ]
+    },
+    {
+      "id": "psa-19-14",
+      "tags": [
+        "prayer"
+      ]
+    },
+    {
+      "id": "psa-23-4",
+      "tags": [
+        "courage",
+        "comfort"
+      ]
+    },
+    {
+      "id": "psa-23-6",
+      "tags": [
+        "hope",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "psa-25-5",
+      "tags": [
+        "hope",
+        "trust"
+      ]
+    },
+    {
+      "id": "psa-27-14",
+      "tags": [
+        "hope",
+        "courage"
+      ]
+    },
+    {
+      "id": "psa-29-11",
+      "tags": [
+        "strength",
+        "peace"
+      ]
+    },
+    {
+      "id": "psa-30-5",
+      "tags": [
+        "hope",
+        "joy"
+      ]
+    },
+    {
+      "id": "psa-31-24",
+      "tags": [
+        "courage",
+        "hope"
+      ]
+    },
+    {
+      "id": "psa-32-8",
+      "tags": [
+        "wisdom",
+        "trust"
+      ]
+    },
+    {
+      "id": "psa-34-1",
+      "tags": [
+        "gratitude",
+        "joy"
+      ]
+    },
+    {
+      "id": "psa-34-4",
+      "tags": [
+        "anxiety",
+        "courage"
+      ]
+    },
+    {
+      "id": "psa-34-8",
+      "tags": [
+        "joy",
+        "trust"
+      ]
+    },
+    {
+      "id": "psa-40-1",
+      "tags": [
+        "hope",
+        "trust"
+      ]
+    },
+    {
+      "id": "psa-42-11",
+      "tags": [
+        "hope"
+      ]
+    },
+    {
+      "id": "psa-51-10",
+      "tags": [
+        "forgiveness",
+        "prayer"
+      ]
+    },
+    {
+      "id": "psa-56-3",
+      "tags": [
+        "courage",
+        "anxiety"
+      ]
+    },
+    {
+      "id": "psa-62-5",
+      "tags": [
+        "hope",
+        "stillness"
+      ]
+    },
+    {
+      "id": "psa-73-26",
+      "tags": [
+        "strength",
+        "hope"
+      ]
+    },
+    {
+      "id": "psa-89-1",
+      "tags": [
+        "love",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "psa-91-2",
+      "tags": [
+        "trust"
+      ]
+    },
+    {
+      "id": "psa-100-1",
+      "tags": [
+        "joy",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "psa-100-4",
+      "tags": [
+        "gratitude",
+        "joy"
+      ]
+    },
+    {
+      "id": "psa-100-5",
+      "tags": [
+        "gratitude",
+        "love"
+      ]
+    },
+    {
+      "id": "psa-103-1",
+      "tags": [
+        "gratitude"
+      ]
+    },
+    {
+      "id": "psa-103-8",
+      "tags": [
+        "forgiveness",
+        "love"
+      ]
+    },
+    {
+      "id": "psa-107-1",
+      "tags": [
+        "gratitude",
+        "love"
+      ]
+    },
+    {
+      "id": "psa-112-7",
+      "tags": [
+        "courage",
+        "anxiety"
+      ]
+    },
+    {
+      "id": "psa-116-7",
+      "tags": [
+        "rest",
+        "peace"
+      ]
+    },
+    {
+      "id": "psa-121-8",
+      "tags": [
+        "trust",
+        "comfort"
+      ]
+    },
+    {
+      "id": "psa-122-1",
+      "tags": [
+        "joy"
+      ]
+    },
+    {
+      "id": "psa-126-3",
+      "tags": [
+        "joy",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "psa-127-2",
+      "tags": [
+        "rest"
+      ]
+    },
+    {
+      "id": "psa-130-5",
+      "tags": [
+        "hope"
+      ]
+    },
+    {
+      "id": "psa-133-1",
+      "tags": [
+        "love",
+        "peace"
+      ]
+    },
+    {
+      "id": "psa-136-1",
+      "tags": [
+        "gratitude",
+        "love"
+      ]
+    },
+    {
+      "id": "psa-143-8",
+      "tags": [
+        "trust",
+        "prayer"
+      ]
+    },
+    {
+      "id": "psa-145-8",
+      "tags": [
+        "love",
+        "forgiveness"
+      ]
+    },
+    {
+      "id": "psa-145-18",
+      "tags": [
+        "prayer",
+        "comfort"
+      ]
+    },
+    {
+      "id": "psa-150-6",
+      "tags": [
+        "joy",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "pro-3-6",
+      "tags": [
+        "trust",
+        "wisdom"
+      ]
+    },
+    {
+      "id": "pro-4-23",
+      "tags": [
+        "wisdom"
+      ]
+    },
+    {
+      "id": "pro-12-25",
+      "tags": [
+        "anxiety",
+        "comfort"
+      ]
+    },
+    {
+      "id": "pro-15-13",
+      "tags": [
+        "joy"
+      ]
+    },
+    {
+      "id": "pro-16-24",
+      "tags": [
+        "comfort",
+        "love"
+      ]
+    },
+    {
+      "id": "pro-17-17",
+      "tags": [
+        "love"
+      ]
+    },
+    {
+      "id": "pro-18-10",
+      "tags": [
+        "strength",
+        "trust"
+      ]
+    },
+    {
+      "id": "pro-31-25",
+      "tags": [
+        "courage",
+        "joy"
+      ]
+    },
+    {
+      "id": "pro-2-6",
+      "tags": [
+        "wisdom"
+      ]
+    },
+    {
+      "id": "pro-9-10",
+      "tags": [
+        "wisdom"
+      ]
+    },
+    {
+      "id": "pro-10-12",
+      "tags": [
+        "love",
+        "forgiveness"
+      ]
+    },
+    {
+      "id": "pro-14-30",
+      "tags": [
+        "peace"
+      ]
+    },
+    {
+      "id": "ecc-3-11",
+      "tags": [
+        "hope",
+        "wisdom"
+      ]
+    },
+    {
+      "id": "ecc-11-7",
+      "tags": [
+        "joy",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "isa-12-2",
+      "tags": [
+        "trust",
+        "courage"
+      ]
+    },
+    {
+      "id": "isa-40-11",
+      "tags": [
+        "comfort"
+      ]
+    },
+    {
+      "id": "isa-40-29",
+      "tags": [
+        "strength"
+      ]
+    },
+    {
+      "id": "isa-41-13",
+      "tags": [
+        "courage",
+        "comfort"
+      ]
+    },
+    {
+      "id": "isa-43-1",
+      "tags": [
+        "comfort",
+        "love"
+      ]
+    },
+    {
+      "id": "isa-43-19",
+      "tags": [
+        "hope"
+      ]
+    },
+    {
+      "id": "isa-46-4",
+      "tags": [
+        "comfort"
+      ]
+    },
+    {
+      "id": "isa-54-10",
+      "tags": [
+        "love",
+        "peace"
+      ]
+    },
+    {
+      "id": "isa-55-12",
+      "tags": [
+        "joy",
+        "peace"
+      ]
+    },
+    {
+      "id": "isa-61-10",
+      "tags": [
+        "joy"
+      ]
+    },
+    {
+      "id": "isa-66-13",
+      "tags": [
+        "comfort"
+      ]
+    },
+    {
+      "id": "jer-17-7",
+      "tags": [
+        "trust"
+      ]
+    },
+    {
+      "id": "jer-31-3",
+      "tags": [
+        "love"
+      ]
+    },
+    {
+      "id": "jer-31-25",
+      "tags": [
+        "rest",
+        "comfort"
+      ]
+    },
+    {
+      "id": "jer-33-3",
+      "tags": [
+        "prayer",
+        "faith"
+      ]
+    },
+    {
+      "id": "lam-3-22",
+      "tags": [
+        "love",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "lam-3-25",
+      "tags": [
+        "hope"
+      ]
+    },
+    {
+      "id": "ezk-36-26",
+      "tags": [
+        "hope",
+        "forgiveness"
+      ]
+    },
+    {
+      "id": "jol-2-13",
+      "tags": [
+        "forgiveness",
+        "love"
+      ]
+    },
+    {
+      "id": "mic-7-7",
+      "tags": [
+        "hope"
+      ]
+    },
+    {
+      "id": "mic-7-19",
+      "tags": [
+        "forgiveness"
+      ]
+    },
+    {
+      "id": "nam-1-7",
+      "tags": [
+        "trust",
+        "comfort"
+      ]
+    },
+    {
+      "id": "zep-3-17",
+      "tags": [
+        "joy",
+        "love"
+      ]
+    },
+    {
+      "id": "mat-5-4",
+      "tags": [
+        "comfort"
+      ]
+    },
+    {
+      "id": "mat-5-7",
+      "tags": [
+        "forgiveness",
+        "love"
+      ]
+    },
+    {
+      "id": "mat-5-14",
+      "tags": [
+        "courage",
+        "joy"
+      ]
+    },
+    {
+      "id": "mat-6-26",
+      "tags": [
+        "anxiety",
+        "trust"
+      ]
+    },
+    {
+      "id": "mat-7-12",
+      "tags": [
+        "love"
+      ]
+    },
+    {
+      "id": "mat-11-29",
+      "tags": [
+        "rest",
+        "peace"
+      ]
+    },
+    {
+      "id": "mat-11-30",
+      "tags": [
+        "rest"
+      ]
+    },
+    {
+      "id": "mat-18-20",
+      "tags": [
+        "love",
+        "prayer"
+      ]
+    },
+    {
+      "id": "mat-19-26",
+      "tags": [
+        "faith",
+        "hope"
+      ]
+    },
+    {
+      "id": "mat-22-37",
+      "tags": [
+        "love"
+      ]
+    },
+    {
+      "id": "mat-22-39",
+      "tags": [
+        "love"
+      ]
+    },
+    {
+      "id": "mat-19-14",
+      "tags": [
+        "joy",
+        "love"
+      ]
+    },
+    {
+      "id": "mat-21-22",
+      "tags": [
+        "prayer",
+        "faith"
+      ]
+    },
+    {
+      "id": "mrk-9-23",
+      "tags": [
+        "faith"
+      ]
+    },
+    {
+      "id": "mrk-10-27",
+      "tags": [
+        "faith",
+        "hope"
+      ]
+    },
+    {
+      "id": "mrk-11-24",
+      "tags": [
+        "prayer",
+        "faith"
+      ]
+    },
+    {
+      "id": "mrk-12-30",
+      "tags": [
+        "love"
+      ]
+    },
+    {
+      "id": "mrk-5-36",
+      "tags": [
+        "courage",
+        "faith"
+      ]
+    },
+    {
+      "id": "luk-1-37",
+      "tags": [
+        "faith",
+        "hope"
+      ]
+    },
+    {
+      "id": "luk-2-10",
+      "tags": [
+        "joy"
+      ]
+    },
+    {
+      "id": "luk-2-14",
+      "tags": [
+        "peace",
+        "joy"
+      ]
+    },
+    {
+      "id": "luk-6-31",
+      "tags": [
+        "love"
+      ]
+    },
+    {
+      "id": "luk-6-36",
+      "tags": [
+        "forgiveness",
+        "love"
+      ]
+    },
+    {
+      "id": "luk-6-37",
+      "tags": [
+        "forgiveness"
+      ]
+    },
+    {
+      "id": "luk-6-38",
+      "tags": [
+        "gratitude",
+        "love"
+      ]
+    },
+    {
+      "id": "luk-11-9",
+      "tags": [
+        "prayer"
+      ]
+    },
+    {
+      "id": "luk-12-7",
+      "tags": [
+        "anxiety",
+        "trust"
+      ]
+    },
+    {
+      "id": "luk-12-32",
+      "tags": [
+        "courage",
+        "comfort"
+      ]
+    },
+    {
+      "id": "jhn-1-4",
+      "tags": [
+        "hope",
+        "joy"
+      ]
+    },
+    {
+      "id": "jhn-1-14",
+      "tags": [
+        "gratitude",
+        "love"
+      ]
+    },
+    {
+      "id": "jhn-1-16",
+      "tags": [
+        "gratitude",
+        "love"
+      ]
+    },
+    {
+      "id": "jhn-3-17",
+      "tags": [
+        "hope",
+        "love"
+      ]
+    },
+    {
+      "id": "jhn-6-35",
+      "tags": [
+        "faith"
+      ]
+    },
+    {
+      "id": "jhn-8-12",
+      "tags": [
+        "hope"
+      ]
+    },
+    {
+      "id": "jhn-8-32",
+      "tags": [
+        "hope"
+      ]
+    },
+    {
+      "id": "jhn-10-10",
+      "tags": [
+        "joy",
+        "hope"
+      ]
+    },
+    {
+      "id": "jhn-11-25",
+      "tags": [
+        "hope",
+        "faith"
+      ]
+    },
+    {
+      "id": "jhn-13-34",
+      "tags": [
+        "love"
+      ]
+    },
+    {
+      "id": "jhn-14-6",
+      "tags": [
+        "faith"
+      ]
+    },
+    {
+      "id": "jhn-15-5",
+      "tags": [
+        "faith",
+        "strength"
+      ]
+    },
+    {
+      "id": "jhn-15-9",
+      "tags": [
+        "love"
+      ]
+    },
+    {
+      "id": "jhn-15-11",
+      "tags": [
+        "joy"
+      ]
+    },
+    {
+      "id": "jhn-15-13",
+      "tags": [
+        "love"
+      ]
+    },
+    {
+      "id": "jhn-16-24",
+      "tags": [
+        "joy",
+        "prayer"
+      ]
+    },
+    {
+      "id": "act-1-8",
+      "tags": [
+        "courage"
+      ]
+    },
+    {
+      "id": "act-2-21",
+      "tags": [
+        "faith",
+        "hope"
+      ]
+    },
+    {
+      "id": "act-16-31",
+      "tags": [
+        "faith"
+      ]
+    },
+    {
+      "id": "rom-5-8",
+      "tags": [
+        "love"
+      ]
+    },
+    {
+      "id": "rom-8-1",
+      "tags": [
+        "forgiveness",
+        "peace"
+      ]
+    },
+    {
+      "id": "rom-8-18",
+      "tags": [
+        "hope"
+      ]
+    },
+    {
+      "id": "rom-8-31",
+      "tags": [
+        "courage"
+      ]
+    },
+    {
+      "id": "rom-8-37",
+      "tags": [
+        "courage",
+        "strength"
+      ]
+    },
+    {
+      "id": "rom-10-13",
+      "tags": [
+        "faith",
+        "hope"
+      ]
+    },
+    {
+      "id": "rom-12-2",
+      "tags": [
+        "wisdom"
+      ]
+    },
+    {
+      "id": "rom-12-18",
+      "tags": [
+        "peace"
+      ]
+    },
+    {
+      "id": "rom-13-10",
+      "tags": [
+        "love"
+      ]
+    },
+    {
+      "id": "rom-15-4",
+      "tags": [
+        "hope"
+      ]
+    },
+    {
+      "id": "1co-1-9",
+      "tags": [
+        "faith",
+        "trust"
+      ]
+    },
+    {
+      "id": "1co-10-13",
+      "tags": [
+        "courage",
+        "trust"
+      ]
+    },
+    {
+      "id": "1co-15-57",
+      "tags": [
+        "gratitude",
+        "joy"
+      ]
+    },
+    {
+      "id": "1co-15-58",
+      "tags": [
+        "strength",
+        "courage"
+      ]
+    },
+    {
+      "id": "1co-16-13",
+      "tags": [
+        "courage",
+        "faith",
+        "strength"
+      ]
+    },
+    {
+      "id": "1co-16-14",
+      "tags": [
+        "love"
+      ]
+    },
+    {
+      "id": "2co-3-17",
+      "tags": [
+        "hope"
+      ]
+    },
+    {
+      "id": "2co-4-16",
+      "tags": [
+        "hope",
+        "courage"
+      ]
+    },
+    {
+      "id": "2co-5-17",
+      "tags": [
+        "hope",
+        "forgiveness"
+      ]
+    },
+    {
+      "id": "2co-9-7",
+      "tags": [
+        "joy",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "2co-9-15",
+      "tags": [
+        "gratitude"
+      ]
+    },
+    {
+      "id": "2co-13-11",
+      "tags": [
+        "joy",
+        "peace"
+      ]
+    },
+    {
+      "id": "gal-5-1",
+      "tags": [
+        "hope"
+      ]
+    },
+    {
+      "id": "gal-6-2",
+      "tags": [
+        "love"
+      ]
+    },
+    {
+      "id": "eph-5-2",
+      "tags": [
+        "love"
+      ]
+    },
+    {
+      "id": "eph-6-10",
+      "tags": [
+        "strength",
+        "courage"
+      ]
+    },
+    {
+      "id": "php-4-4",
+      "tags": [
+        "joy"
+      ]
+    },
+    {
+      "id": "php-4-7",
+      "tags": [
+        "peace"
+      ]
+    },
+    {
+      "id": "php-4-8",
+      "tags": [
+        "wisdom"
+      ]
+    },
+    {
+      "id": "php-4-19",
+      "tags": [
+        "trust",
+        "comfort"
+      ]
+    },
+    {
+      "id": "col-3-14",
+      "tags": [
+        "love",
+        "peace"
+      ]
+    },
+    {
+      "id": "col-3-17",
+      "tags": [
+        "gratitude"
+      ]
+    },
+    {
+      "id": "1th-5-11",
+      "tags": [
+        "hope",
+        "love"
+      ]
+    },
+    {
+      "id": "1th-5-24",
+      "tags": [
+        "faith",
+        "trust"
+      ]
+    },
+    {
+      "id": "2th-3-3",
+      "tags": [
+        "trust",
+        "strength"
+      ]
+    },
+    {
+      "id": "2th-3-16",
+      "tags": [
+        "peace"
+      ]
+    },
+    {
+      "id": "1ti-6-6",
+      "tags": [
+        "gratitude"
+      ]
+    },
+    {
+      "id": "1ti-6-12",
+      "tags": [
+        "faith",
+        "courage"
+      ]
+    },
+    {
+      "id": "2ti-1-7",
+      "tags": [
+        "courage"
+      ]
+    },
+    {
+      "id": "2ti-2-1",
+      "tags": [
+        "strength"
+      ]
+    },
+    {
+      "id": "2ti-4-7",
+      "tags": [
+        "faith",
+        "courage"
+      ]
+    },
+    {
+      "id": "heb-4-16",
+      "tags": [
+        "prayer",
+        "comfort"
+      ]
+    },
+    {
+      "id": "heb-13-5",
+      "tags": [
+        "trust",
+        "comfort"
+      ]
+    },
+    {
+      "id": "heb-13-6",
+      "tags": [
+        "courage"
+      ]
+    },
+    {
+      "id": "heb-13-8",
+      "tags": [
+        "faith",
+        "trust"
+      ]
+    },
+    {
+      "id": "jas-1-17",
+      "tags": [
+        "gratitude"
+      ]
+    },
+    {
+      "id": "jas-5-16",
+      "tags": [
+        "prayer"
+      ]
+    },
+    {
+      "id": "1pe-4-8",
+      "tags": [
+        "love",
+        "forgiveness"
+      ]
+    },
+    {
+      "id": "2pe-3-18",
+      "tags": [
+        "faith",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "1jn-3-1",
+      "tags": [
+        "love"
+      ]
+    },
+    {
+      "id": "1jn-3-18",
+      "tags": [
+        "love"
+      ]
+    },
+    {
+      "id": "1jn-4-7",
+      "tags": [
+        "love"
+      ]
+    },
+    {
+      "id": "1jn-4-8",
+      "tags": [
+        "love"
+      ]
+    },
+    {
+      "id": "1jn-4-11",
+      "tags": [
+        "love"
+      ]
+    },
+    {
+      "id": "1jn-4-16",
+      "tags": [
+        "love",
+        "faith"
+      ]
+    },
+    {
+      "id": "1jn-5-14",
+      "tags": [
+        "prayer",
+        "faith"
+      ]
+    },
+    {
+      "id": "jud-1-2",
+      "tags": [
+        "peace",
+        "love"
+      ]
+    },
+    {
+      "id": "rev-3-20",
+      "tags": [
+        "faith",
+        "comfort"
+      ]
+    },
+    {
+      "id": "rev-21-4",
+      "tags": [
+        "comfort",
+        "hope"
+      ]
+    },
+    {
+      "id": "rev-21-5",
+      "tags": [
+        "hope"
+      ]
+    }
   ]
 }

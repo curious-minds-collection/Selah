@@ -1,0 +1,10 @@
+{
+  "translation": "web",
+  "code": "ecc",
+  "book": "Ecclesiastes",
+  "bookNumber": 21,
+  "verses": [
+    {"chapter":3,"verse":11,"text":"He has made everything beautiful in its time. He has also set eternity in their hearts, yet so that man can’t find out the work that God has done from the beginning even to the end."},
+    {"chapter":11,"verse":7,"text":"Truly the light is sweet, and it is a pleasant thing for the eyes to see the sun."}
+  ]
+}

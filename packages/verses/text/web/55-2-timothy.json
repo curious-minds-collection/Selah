@@ -1,0 +1,11 @@
+{
+  "translation": "web",
+  "code": "2ti",
+  "book": "2 Timothy",
+  "bookNumber": 55,
+  "verses": [
+    {"chapter":1,"verse":7,"text":"For God didn’t give us a spirit of fear, but of power, love, and self-control."},
+    {"chapter":2,"verse":1,"text":"You therefore, my child, be strengthened in the grace that is in Christ Jesus."},
+    {"chapter":4,"verse":7,"text":"I have fought the good fight. I have finished the course. I have kept the faith."}
+  ]
+}

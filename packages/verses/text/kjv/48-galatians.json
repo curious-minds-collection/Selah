@@ -4,7 +4,9 @@
   "book": "Galatians",
   "bookNumber": 48,
   "verses": [
+    {"chapter":5,"verse":1,"text":"Stand fast therefore in the liberty wherewith Christ hath made us free, and be not entangled again with the yoke of bondage."},
     {"chapter":5,"verse":22,"text":"But the fruit of the Spirit is love, joy, peace, longsuffering, gentleness, goodness, faith,"},
+    {"chapter":6,"verse":2,"text":"Bear ye one another’s burdens, and so fulfil the law of Christ."},
     {"chapter":6,"verse":9,"text":"And let us not be weary in well doing: for in due season we shall reap, if we faint not."}
   ]
 }

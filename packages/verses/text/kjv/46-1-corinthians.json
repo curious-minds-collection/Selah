@@ -4,7 +4,13 @@
   "book": "1 Corinthians",
   "bookNumber": 46,
   "verses": [
+    {"chapter":1,"verse":9,"text":"God is faithful, by whom ye were called unto the fellowship of his Son Jesus Christ our Lord."},
+    {"chapter":10,"verse":13,"text":"There hath no temptation taken you but such as is common to man: but God is faithful, who will not suffer you to be tempted above that ye are able; but will with the temptation also make a way to escape, that ye may be able to bear it."},
     {"chapter":13,"verse":4,"text":"Charity suffereth long, and is kind; charity envieth not; charity vaunteth not itself, is not puffed up,"},
-    {"chapter":13,"verse":13,"text":"And now abideth faith, hope, charity, these three; but the greatest of these is charity."}
+    {"chapter":13,"verse":13,"text":"And now abideth faith, hope, charity, these three; but the greatest of these is charity."},
+    {"chapter":15,"verse":57,"text":"But thanks be to God, which giveth us the victory through our Lord Jesus Christ."},
+    {"chapter":15,"verse":58,"text":"Therefore, my beloved brethren, be ye stedfast, unmoveable, always abounding in the work of the Lord, forasmuch as ye know that your labour is not in vain in the Lord."},
+    {"chapter":16,"verse":13,"text":"Watch ye, stand fast in the faith, quit you like men, be strong."},
+    {"chapter":16,"verse":14,"text":"Let all your things be done with charity."}
   ]
 }

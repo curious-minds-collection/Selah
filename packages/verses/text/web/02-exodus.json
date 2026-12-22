@@ -4,6 +4,8 @@
   "book": "Exodus",
   "bookNumber": 2,
   "verses": [
-    {"chapter":14,"verse":14,"text":"Yahweh will fight for you, and you shall be still."}
+    {"chapter":14,"verse":14,"text":"Yahweh will fight for you, and you shall be still."},
+    {"chapter":15,"verse":2,"text":"Yah is my strength and song. He has become my salvation. This is my God, and I will praise him; my father’s God, and I will exalt him."},
+    {"chapter":33,"verse":14,"text":"He said, “My presence will go with you, and I will give you rest.”"}
   ]
 }

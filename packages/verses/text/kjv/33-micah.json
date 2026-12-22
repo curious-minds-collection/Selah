@@ -4,6 +4,8 @@
   "book": "Micah",
   "bookNumber": 33,
   "verses": [
-    {"chapter":6,"verse":8,"text":"He hath shewed thee, O man, what is good; and what doth the LORD require of thee, but to do justly, and to love mercy, and to walk humbly with thy God?"}
+    {"chapter":6,"verse":8,"text":"He hath shewed thee, O man, what is good; and what doth the LORD require of thee, but to do justly, and to love mercy, and to walk humbly with thy God?"},
+    {"chapter":7,"verse":7,"text":"Therefore I will look unto the LORD; I will wait for the God of my salvation: my God will hear me."},
+    {"chapter":7,"verse":19,"text":"He will turn again, he will have compassion upon us; he will subdue our iniquities; and thou wilt cast all their sins into the depths of the sea."}
   ]
 }

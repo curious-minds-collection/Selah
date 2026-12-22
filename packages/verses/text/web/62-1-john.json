@@ -5,7 +5,14 @@
   "bookNumber": 62,
   "verses": [
     {"chapter":1,"verse":9,"text":"If we confess our sins, he is faithful and righteous to forgive us the sins and to cleanse us from all unrighteousness."},
+    {"chapter":3,"verse":1,"text":"See how great a love the Father has given to us, that we should be called children of God! For this cause the world doesn’t know us, because it didn’t know him."},
+    {"chapter":3,"verse":18,"text":"My little children, let’s not love in word only, or with the tongue only, but in deed and truth."},
+    {"chapter":4,"verse":7,"text":"Beloved, let’s love one another, for love is of God; and everyone who loves has been born of God and knows God."},
+    {"chapter":4,"verse":8,"text":"He who doesn’t love doesn’t know God, for God is love."},
+    {"chapter":4,"verse":11,"text":"Beloved, if God loved us in this way, we also ought to love one another."},
+    {"chapter":4,"verse":16,"text":"We know and have believed the love which God has for us. God is love, and he who remains in love remains in God, and God remains in him."},
     {"chapter":4,"verse":18,"text":"There is no fear in love; but perfect love casts out fear, because fear has punishment. He who fears is not made perfect in love."},
-    {"chapter":4,"verse":19,"text":"We love him, because he first loved us."}
+    {"chapter":4,"verse":19,"text":"We love him, because he first loved us."},
+    {"chapter":5,"verse":14,"text":"This is the boldness which we have toward him, that if we ask anything according to his will, he listens to us."}
   ]
 }

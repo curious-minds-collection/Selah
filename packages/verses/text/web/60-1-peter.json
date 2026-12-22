@@ -4,6 +4,7 @@
   "book": "1 Peter",
   "bookNumber": 60,
   "verses": [
+    {"chapter":4,"verse":8,"text":"And above all things be earnest in your love among yourselves, for love covers a multitude of sins."},
     {"chapter":5,"verse":7,"text":"casting all your worries on him, because he cares for you."}
   ]
 }

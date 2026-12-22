@@ -4,9 +4,20 @@
   "book": "Isaiah",
   "bookNumber": 23,
   "verses": [
+    {"chapter":12,"verse":2,"text":"Behold, God is my salvation. I will trust, and will not be afraid; for Yah, Yahweh, is my strength and song; and he has become my salvation."},
     {"chapter":26,"verse":3,"text":"You will keep whoever’s mind is steadfast in perfect peace, because he trusts in you."},
+    {"chapter":40,"verse":11,"text":"He will feed his flock like a shepherd. He will gather the lambs in his arm, and carry them in his bosom. He will gently lead those who have their young."},
+    {"chapter":40,"verse":29,"text":"He gives power to the weak. He increases the strength of him who has no might."},
     {"chapter":40,"verse":31,"text":"but those who wait for Yahweh will renew their strength. They will mount up with wings like eagles. They will run, and not be weary. They will walk, and not faint."},
     {"chapter":41,"verse":10,"text":"Don’t you be afraid, for I am with you. Don’t be dismayed, for I am your God. I will strengthen you. Yes, I will help you. Yes, I will uphold you with the right hand of my righteousness."},
-    {"chapter":43,"verse":2,"text":"When you pass through the waters, I will be with you, and through the rivers, they will not overflow you. When you walk through the fire, you will not be burned, and flame will not scorch you."}
+    {"chapter":41,"verse":13,"text":"For I, Yahweh your God, will hold your right hand, saying to you, ‘Don’t be afraid. I will help you.’"},
+    {"chapter":43,"verse":1,"text":"But now Yahweh who created you, Jacob, and he who formed you, Israel, says: “Don’t be afraid, for I have redeemed you. I have called you by your name. You are mine."},
+    {"chapter":43,"verse":2,"text":"When you pass through the waters, I will be with you, and through the rivers, they will not overflow you. When you walk through the fire, you will not be burned, and flame will not scorch you."},
+    {"chapter":43,"verse":19,"text":"Behold, I will do a new thing. It springs out now. Don’t you know it? I will even make a way in the wilderness, and rivers in the desert."},
+    {"chapter":46,"verse":4,"text":"Even to old age I am he, and even to gray hairs I will carry you. I have made, and I will bear. Yes, I will carry, and will deliver."},
+    {"chapter":54,"verse":10,"text":"For the mountains may depart, and the hills be removed, but my loving kindness will not depart from you, and my covenant of peace will not be removed,” says Yahweh who has mercy on you."},
+    {"chapter":55,"verse":12,"text":"For you shall go out with joy, and be led out with peace. The mountains and the hills will break out before you into singing; and all the trees of the fields will clap their hands."},
+    {"chapter":61,"verse":10,"text":"I will greatly rejoice in Yahweh! My soul will be joyful in my God, for he has clothed me with the garments of salvation. He has covered me with the robe of righteousness, as a bridegroom decks himself with a garland and as a bride adorns herself with her jewels."},
+    {"chapter":66,"verse":13,"text":"As one whom his mother comforts, so I will comfort you. You will be comforted in Jerusalem."}
   ]
 }

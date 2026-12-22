@@ -4,7 +4,9 @@
   "book": "Galatians",
   "bookNumber": 48,
   "verses": [
+    {"chapter":5,"verse":1,"text":"Stand firm therefore in the liberty by which Christ has made us free, and don’t be entangled again with a yoke of bondage."},
     {"chapter":5,"verse":22,"text":"But the fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faith,"},
+    {"chapter":6,"verse":2,"text":"Bear one another’s burdens, and so fulfill the law of Christ."},
     {"chapter":6,"verse":9,"text":"Let’s not be weary in doing good, for we will reap in due season if we don’t give up."}
   ]
 }

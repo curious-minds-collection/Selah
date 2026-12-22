@@ -1,0 +1,18 @@
+{
+  "translation": "web",
+  "code": "luk",
+  "book": "Luke",
+  "bookNumber": 42,
+  "verses": [
+    {"chapter":1,"verse":37,"text":"For nothing spoken by God is impossible."},
+    {"chapter":2,"verse":10,"text":"The angel said to them, “Don’t be afraid, for behold, I bring you good news of great joy which will be to all the people."},
+    {"chapter":2,"verse":14,"text":"“Glory to God in the highest, on earth peace, good will toward men.”"},
+    {"chapter":6,"verse":31,"text":"As you would like people to do to you, do exactly so to them."},
+    {"chapter":6,"verse":36,"text":"Therefore be merciful, even as your Father is also merciful."},
+    {"chapter":6,"verse":37,"text":"Don’t judge, and you won’t be judged. Don’t condemn, and you won’t be condemned. Set free, and you will be set free."},
+    {"chapter":6,"verse":38,"text":"“Give, and it will be given to you: good measure, pressed down, shaken together, and running over, will be given to you. For with the same measure you measure it will be measured back to you.”"},
+    {"chapter":11,"verse":9,"text":"I tell you, keep asking, and it will be given you. Keep seeking, and you will find. Keep knocking, and it will be opened to you."},
+    {"chapter":12,"verse":7,"text":"But the very hairs of your head are all counted. Therefore don’t be afraid. You are of more value than many sparrows."},
+    {"chapter":12,"verse":32,"text":"Don’t be afraid, little flock, for it is your Father’s good pleasure to give you the Kingdom."}
+  ]
+}

@@ -12,7 +12,7 @@ Legend: ✅ built and verified, 🟡 built, partly verified, ⬜ not started, �
 |---|---|---|---|
 | Deterministic daily verse (ordinal mod plan length) | ✅ | ✅ | Shared golden fixture; DST/timezone tests on both |
 | Curated + Sequential reading modes | ✅ | ✅ | Sequential day 0 = Exodus 14:14 (canonical[0]) |
-| WEB (primary) / KJV (optional) | ✅ | ✅ | eBible.org text, 69 verses; human proofread pending |
+| WEB (primary) / KJV (optional) | ✅ | ✅ | eBible.org text, 278 verses; human proofread pending |
 | Today view | ✅ | ✅ | Simulator and emulator checked |
 | Saved / favorites + history (local, offline) | ✅ | ✅ | Corrupt files fall back to empty |
 | Archive (last 30 days) | ✅ | ✅ | Unlocked while payments are off |
@@ -53,9 +53,9 @@ Legend: ✅ built and verified, 🟡 built, partly verified, ⬜ not started, �
 - Xcode GUI may show "Missing package product 'SelahCore'" after `xcodegen generate` while open; quit/reopen Xcode and reset package caches. Xcode 27.3 has no standalone Simulator.app (use DeviceHub).
 
 ## Content and infra
-- 69 curated verses, 23 books, 16 plan tags; plan is append-only after launch. `DataIntegrityTests` gates `packages/**` changes in Android CI.
+- 278 curated verses, 44 books, 16 plan tags; plan is append-only after launch. `DataIntegrityTests` gates `packages/**` changes in Android CI.
 - Backgrounds: 2 placeholder images cover all tags; replace with licensed/original art.
-- 69 draft explainers in `infra/content/explainers.json`; editorial review pending.
+- 278 draft explainers in `infra/content/explainers.json`; editorial review pending.
 - Open: human proofread of WEB/KJV; confirm eBible.org naming guidance for "World English Bible".
 
 ## Remaining manual (owner) tasks

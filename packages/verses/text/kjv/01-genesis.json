@@ -1,0 +1,15 @@
+{
+  "translation": "kjv",
+  "code": "gen",
+  "book": "Genesis",
+  "bookNumber": 1,
+  "verses": [
+    {"chapter":1,"verse":1,"text":"In the beginning God created the heaven and the earth."},
+    {"chapter":1,"verse":27,"text":"So God created man in his own image, in the image of God created he him; male and female created he them."},
+    {"chapter":1,"verse":31,"text":"And God saw every thing that he had made, and, behold, it was very good. And the evening and the morning were the sixth day."},
+    {"chapter":2,"verse":3,"text":"And God blessed the seventh day, and sanctified it: because that in it he had rested from all his work which God created and made."},
+    {"chapter":8,"verse":22,"text":"While the earth remaineth, seedtime and harvest, and cold and heat, and summer and winter, and day and night shall not cease."},
+    {"chapter":28,"verse":15,"text":"And, behold, I am with thee, and will keep thee in all places whither thou goest, and will bring thee again into this land; for I will not leave thee, until I have done that which I have spoken to thee of."},
+    {"chapter":50,"verse":20,"text":"But as for you, ye thought evil against me; but God meant it unto good, to bring to pass, as it is this day, to save much people alive."}
+  ]
+}

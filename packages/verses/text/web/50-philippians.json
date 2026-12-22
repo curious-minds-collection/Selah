@@ -4,7 +4,11 @@
   "book": "Philippians",
   "bookNumber": 50,
   "verses": [
+    {"chapter":4,"verse":4,"text":"Rejoice in the Lord always! Again I will say, “Rejoice!”"},
     {"chapter":4,"verse":6,"text":"In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God."},
-    {"chapter":4,"verse":13,"text":"I can do all things through Christ who strengthens me."}
+    {"chapter":4,"verse":7,"text":"And the peace of God, which surpasses all understanding, will guard your hearts and your thoughts in Christ Jesus."},
+    {"chapter":4,"verse":8,"text":"Finally, brothers, whatever things are true, whatever things are honorable, whatever things are just, whatever things are pure, whatever things are lovely, whatever things are of good report: if there is any virtue and if there is anything worthy of praise, think about these things."},
+    {"chapter":4,"verse":13,"text":"I can do all things through Christ who strengthens me."},
+    {"chapter":4,"verse":19,"text":"My God will supply every need of yours according to his riches in glory in Christ Jesus."}
   ]
 }

@@ -4,6 +4,12 @@
   "book": "2 Corinthians",
   "bookNumber": 47,
   "verses": [
-    {"chapter":12,"verse":9,"text":"And he said unto me, My grace is sufficient for thee: for my strength is made perfect in weakness. Most gladly therefore will I rather glory in my infirmities, that the power of Christ may rest upon me."}
+    {"chapter":3,"verse":17,"text":"Now the Lord is that Spirit: and where the Spirit of the Lord is, there is liberty."},
+    {"chapter":4,"verse":16,"text":"For which cause we faint not; but though our outward man perish, yet the inward man is renewed day by day."},
+    {"chapter":5,"verse":17,"text":"Therefore if any man be in Christ, he is a new creature: old things are passed away; behold, all things are become new."},
+    {"chapter":9,"verse":7,"text":"Every man according as he purposeth in his heart, so let him give; not grudgingly, or of necessity: for God loveth a cheerful giver."},
+    {"chapter":9,"verse":15,"text":"Thanks be unto God for his unspeakable gift."},
+    {"chapter":12,"verse":9,"text":"And he said unto me, My grace is sufficient for thee: for my strength is made perfect in weakness. Most gladly therefore will I rather glory in my infirmities, that the power of Christ may rest upon me."},
+    {"chapter":13,"verse":11,"text":"Finally, brethren, farewell. Be perfect, be of good comfort, be of one mind, live in peace; and the God of love and peace shall be with you."}
   ]
 }

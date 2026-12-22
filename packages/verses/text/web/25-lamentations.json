@@ -4,6 +4,8 @@
   "book": "Lamentations",
   "bookNumber": 25,
   "verses": [
-    {"chapter":3,"verse":23,"text":"They are new every morning. Great is your faithfulness."}
+    {"chapter":3,"verse":22,"text":"It is because of Yahweh’s loving kindnesses that we are not consumed, because his mercies don’t fail."},
+    {"chapter":3,"verse":23,"text":"They are new every morning. Great is your faithfulness."},
+    {"chapter":3,"verse":25,"text":"Yahweh is good to those who wait for him, to the soul who seeks him."}
   ]
 }

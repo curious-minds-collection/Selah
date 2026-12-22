@@ -1,0 +1,11 @@
+{
+  "translation": "web",
+  "code": "rev",
+  "book": "Revelation",
+  "bookNumber": 66,
+  "verses": [
+    {"chapter":3,"verse":20,"text":"Behold, I stand at the door and knock. If anyone hears my voice and opens the door, then I will come in to him and will dine with him, and he with me."},
+    {"chapter":21,"verse":4,"text":"He will wipe away every tear from their eyes. Death will be no more; neither will there be mourning, nor crying, nor pain any more. The first things have passed away."},
+    {"chapter":21,"verse":5,"text":"He who sits on the throne said, “Behold, I am making all things new.” He said, “Write, for these words of God are faithful and true.”"}
+  ]
+}

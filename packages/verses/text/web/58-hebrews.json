@@ -4,6 +4,10 @@
   "book": "Hebrews",
   "bookNumber": 58,
   "verses": [
-    {"chapter":11,"verse":1,"text":"Now faith is assurance of things hoped for, proof of things not seen."}
+    {"chapter":4,"verse":16,"text":"Let’s therefore draw near with boldness to the throne of grace, that we may receive mercy and may find grace for help in time of need."},
+    {"chapter":11,"verse":1,"text":"Now faith is assurance of things hoped for, proof of things not seen."},
+    {"chapter":13,"verse":5,"text":"Be free from the love of money, content with such things as you have, for he has said, “I will in no way leave you, neither will I in any way forsake you.”"},
+    {"chapter":13,"verse":6,"text":"So that with good courage we say, “The Lord is my helper. I will not fear. What can man do to me?”"},
+    {"chapter":13,"verse":8,"text":"Jesus Christ is the same yesterday, today, and forever."}
   ]
 }

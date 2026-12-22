@@ -4,6 +4,8 @@
   "book": "Ephesians",
   "bookNumber": 49,
   "verses": [
-    {"chapter":4,"verse":32,"text":"And be ye kind one to another, tenderhearted, forgiving one another, even as God for Christ’s sake hath forgiven you."}
+    {"chapter":4,"verse":32,"text":"And be ye kind one to another, tenderhearted, forgiving one another, even as God for Christ’s sake hath forgiven you."},
+    {"chapter":5,"verse":2,"text":"And walk in love, as Christ also hath loved us, and hath given himself for us an offering and a sacrifice to God for a sweetsmelling savour."},
+    {"chapter":6,"verse":10,"text":"Finally, my brethren, be strong in the Lord, and in the power of his might."}
   ]
 }

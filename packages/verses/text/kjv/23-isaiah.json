@@ -4,9 +4,20 @@
   "book": "Isaiah",
   "bookNumber": 23,
   "verses": [
+    {"chapter":12,"verse":2,"text":"Behold, God is my salvation; I will trust, and not be afraid: for the LORD JEHOVAH is my strength and my song; he also is become my salvation."},
     {"chapter":26,"verse":3,"text":"Thou wilt keep him in perfect peace, whose mind is stayed on thee: because he trusteth in thee."},
+    {"chapter":40,"verse":11,"text":"He shall feed his flock like a shepherd: he shall gather the lambs with his arm, and carry them in his bosom, and shall gently lead those that are with young."},
+    {"chapter":40,"verse":29,"text":"He giveth power to the faint; and to them that have no might he increaseth strength."},
     {"chapter":40,"verse":31,"text":"But they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint."},
     {"chapter":41,"verse":10,"text":"Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee; yea, I will uphold thee with the right hand of my righteousness."},
-    {"chapter":43,"verse":2,"text":"When thou passest through the waters, I will be with thee; and through the rivers, they shall not overflow thee: when thou walkest through the fire, thou shalt not be burned; neither shall the flame kindle upon thee."}
+    {"chapter":41,"verse":13,"text":"For I the LORD thy God will hold thy right hand, saying unto thee, Fear not; I will help thee."},
+    {"chapter":43,"verse":1,"text":"But now thus saith the LORD that created thee, O Jacob, and he that formed thee, O Israel, Fear not: for I have redeemed thee, I have called thee by thy name; thou art mine."},
+    {"chapter":43,"verse":2,"text":"When thou passest through the waters, I will be with thee; and through the rivers, they shall not overflow thee: when thou walkest through the fire, thou shalt not be burned; neither shall the flame kindle upon thee."},
+    {"chapter":43,"verse":19,"text":"Behold, I will do a new thing; now it shall spring forth; shall ye not know it? I will even make a way in the wilderness, and rivers in the desert."},
+    {"chapter":46,"verse":4,"text":"And even to your old age I am he; and even to hoar hairs will I carry you: I have made, and I will bear; even I will carry, and will deliver you."},
+    {"chapter":54,"verse":10,"text":"For the mountains shall depart, and the hills be removed; but my kindness shall not depart from thee, neither shall the covenant of my peace be removed, saith the LORD that hath mercy on thee."},
+    {"chapter":55,"verse":12,"text":"For ye shall go out with joy, and be led forth with peace: the mountains and the hills shall break forth before you into singing, and all the trees of the field shall clap their hands."},
+    {"chapter":61,"verse":10,"text":"I will greatly rejoice in the LORD, my soul shall be joyful in my God; for he hath clothed me with the garments of salvation, he hath covered me with the robe of righteousness, as a bridegroom decketh himself with ornaments, and as a bride adorneth herself with her jewels."},
+    {"chapter":66,"verse":13,"text":"As one whom his mother comforteth, so will I comfort you; and ye shall be comforted in Jerusalem."}
   ]
 }

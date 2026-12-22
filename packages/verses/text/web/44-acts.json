@@ -1,0 +1,11 @@
+{
+  "translation": "web",
+  "code": "act",
+  "book": "Acts",
+  "bookNumber": 44,
+  "verses": [
+    {"chapter":1,"verse":8,"text":"But you will receive power when the Holy Spirit has come upon you. You will be witnesses to me in Jerusalem, in all Judea and Samaria, and to the uttermost parts of the earth."},
+    {"chapter":2,"verse":21,"text":"It will be that whoever will call on the name of the Lord will be saved.’"},
+    {"chapter":16,"verse":31,"text":"They said, “Believe in the Lord Jesus Christ, and you will be saved, you and your household.”"}
+  ]
+}

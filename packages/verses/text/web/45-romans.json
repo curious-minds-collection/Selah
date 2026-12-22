@@ -4,8 +4,18 @@
   "book": "Romans",
   "bookNumber": 45,
   "verses": [
+    {"chapter":5,"verse":8,"text":"But God commends his own love toward us, in that while we were yet sinners, Christ died for us."},
+    {"chapter":8,"verse":1,"text":"There is therefore now no condemnation to those who are in Christ Jesus, who don’t walk according to the flesh, but according to the Spirit."},
+    {"chapter":8,"verse":18,"text":"For I consider that the sufferings of this present time are not worthy to be compared with the glory which will be revealed toward us."},
     {"chapter":8,"verse":28,"text":"We know that all things work together for good for those who love God, for those who are called according to his purpose."},
+    {"chapter":8,"verse":31,"text":"What then shall we say about these things? If God is for us, who can be against us?"},
+    {"chapter":8,"verse":37,"text":"No, in all these things we are more than conquerors through him who loved us."},
+    {"chapter":10,"verse":13,"text":"For, “Whoever will call on the name of the Lord will be saved.”"},
+    {"chapter":12,"verse":2,"text":"Don’t be conformed to this world, but be transformed by the renewing of your mind, so that you may prove what is the good, well-pleasing, and perfect will of God."},
     {"chapter":12,"verse":12,"text":"rejoicing in hope, enduring in troubles, continuing steadfastly in prayer,"},
+    {"chapter":12,"verse":18,"text":"If it is possible, as much as it is up to you, be at peace with all men."},
+    {"chapter":13,"verse":10,"text":"Love doesn’t harm a neighbor. Love therefore is the fulfillment of the law."},
+    {"chapter":15,"verse":4,"text":"For whatever things were written before were written for our learning, that through perseverance and through encouragement of the Scriptures we might have hope."},
     {"chapter":15,"verse":13,"text":"Now may the God of hope fill you with all joy and peace in believing, that you may abound in hope in the power of the Holy Spirit."}
   ]
 }

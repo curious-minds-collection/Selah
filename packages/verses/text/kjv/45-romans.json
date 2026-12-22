@@ -4,8 +4,18 @@
   "book": "Romans",
   "bookNumber": 45,
   "verses": [
+    {"chapter":5,"verse":8,"text":"But God commendeth his love toward us, in that, while we were yet sinners, Christ died for us."},
+    {"chapter":8,"verse":1,"text":"There is therefore now no condemnation to them which are in Christ Jesus, who walk not after the flesh, but after the Spirit."},
+    {"chapter":8,"verse":18,"text":"For I reckon that the sufferings of this present time are not worthy to be compared with the glory which shall be revealed in us."},
     {"chapter":8,"verse":28,"text":"And we know that all things work together for good to them that love God, to them who are the called according to his purpose."},
+    {"chapter":8,"verse":31,"text":"What shall we then say to these things? If God be for us, who can be against us?"},
+    {"chapter":8,"verse":37,"text":"Nay, in all these things we are more than conquerors through him that loved us."},
+    {"chapter":10,"verse":13,"text":"For whosoever shall call upon the name of the Lord shall be saved."},
+    {"chapter":12,"verse":2,"text":"And be not conformed to this world: but be ye transformed by the renewing of your mind, that ye may prove what is that good, and acceptable, and perfect, will of God."},
     {"chapter":12,"verse":12,"text":"Rejoicing in hope; patient in tribulation; continuing instant in prayer;"},
+    {"chapter":12,"verse":18,"text":"If it be possible, as much as lieth in you, live peaceably with all men."},
+    {"chapter":13,"verse":10,"text":"Love worketh no ill to his neighbour: therefore love is the fulfilling of the law."},
+    {"chapter":15,"verse":4,"text":"For whatsoever things were written aforetime were written for our learning, that we through patience and comfort of the scriptures might have hope."},
     {"chapter":15,"verse":13,"text":"Now the God of hope fill you with all joy and peace in believing, that ye may abound in hope, through the power of the Holy Ghost."}
   ]
 }

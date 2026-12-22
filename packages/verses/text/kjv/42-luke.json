@@ -1,0 +1,18 @@
+{
+  "translation": "kjv",
+  "code": "luk",
+  "book": "Luke",
+  "bookNumber": 42,
+  "verses": [
+    {"chapter":1,"verse":37,"text":"For with God nothing shall be impossible."},
+    {"chapter":2,"verse":10,"text":"And the angel said unto them, Fear not: for, behold, I bring you good tidings of great joy, which shall be to all people."},
+    {"chapter":2,"verse":14,"text":"Glory to God in the highest, and on earth peace, good will toward men."},
+    {"chapter":6,"verse":31,"text":"And as ye would that men should do to you, do ye also to them likewise."},
+    {"chapter":6,"verse":36,"text":"Be ye therefore merciful, as your Father also is merciful."},
+    {"chapter":6,"verse":37,"text":"Judge not, and ye shall not be judged: condemn not, and ye shall not be condemned: forgive, and ye shall be forgiven:"},
+    {"chapter":6,"verse":38,"text":"Give, and it shall be given unto you; good measure, pressed down, and shaken together, and running over, shall men give into your bosom. For with the same measure that ye mete withal it shall be measured to you again."},
+    {"chapter":11,"verse":9,"text":"And I say unto you, Ask, and it shall be given you; seek, and ye shall find; knock, and it shall be opened unto you."},
+    {"chapter":12,"verse":7,"text":"But even the very hairs of your head are all numbered. Fear not therefore: ye are of more value than many sparrows."},
+    {"chapter":12,"verse":32,"text":"Fear not, little flock; for it is your Father’s good pleasure to give you the kingdom."}
+  ]
+}

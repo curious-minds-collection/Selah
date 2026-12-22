@@ -4,6 +4,8 @@
   "book": "Micah",
   "bookNumber": 33,
   "verses": [
-    {"chapter":6,"verse":8,"text":"He has shown you, O man, what is good. What does Yahweh require of you, but to act justly, to love mercy, and to walk humbly with your God?"}
+    {"chapter":6,"verse":8,"text":"He has shown you, O man, what is good. What does Yahweh require of you, but to act justly, to love mercy, and to walk humbly with your God?"},
+    {"chapter":7,"verse":7,"text":"But as for me, I will look to Yahweh. I will wait for the God of my salvation. My God will hear me."},
+    {"chapter":7,"verse":19,"text":"He will again have compassion on us. He will tread our iniquities under foot. You will cast all their sins into the depths of the sea."}
   ]
 }

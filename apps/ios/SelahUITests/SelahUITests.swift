@@ -44,6 +44,14 @@ final class SelahUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["SELAH"].waitForExistence(timeout: 5))
     }
 
+    func testShareOpensSystemShareSheet() {
+        app.buttons["Share verse"].tap()
+        XCTAssertTrue(app.otherElements["ActivityListView"].waitForExistence(timeout: 5)
+                      || app.navigationBars["UIActivityContentView"].waitForExistence(timeout: 5)
+                      || app.buttons["Copy"].waitForExistence(timeout: 5))
+        sleep(6)
+    }
+
     func testNextVerseMovesProgressButNotTheDate() {
         let date = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'TODAY'")).firstMatch.label
         let before = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'free verses this month'")).firstMatch.label

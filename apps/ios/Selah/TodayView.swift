@@ -5,6 +5,7 @@ struct TodayView: View {
     @Environment(AppModel.self) private var model
     let openArchive: () -> Void
     @State private var dragY: CGFloat = 0
+    @State private var sharing: SharePayload?
     @State private var pageHeight: CGFloat = 800
 
     var body: some View {
@@ -61,6 +62,7 @@ struct TodayView: View {
                 }
                 page(delta)
             })
+        .sheet(item: $sharing) { ShareSheet(items: $0.items).presentationDetents([.medium, .large]) }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             VStack(spacing: 0) { progress(p); actionBar(p, verse) }.background(p.background)
         }
@@ -133,6 +135,12 @@ struct TodayView: View {
         return "TODAY • " + (cal.date(from: model.today).map { f.string(from: $0) } ?? "").uppercased()
     }
 
+    private func share(_ verse: Verse, _ p: Palette) {
+        let caption = ShareInfo.caption(text: model.verseText, reference: verse.reference)
+        let card = ShareCard.render(text: model.verseText, reference: verse.reference, palette: p, artwork: model.artwork)
+        sharing = SharePayload(items: [card as Any, caption].compactMap { $0 })
+    }
+
     private func actionBar(_ p: Palette, _ verse: Verse) -> some View {
         HStack {
             Button { model.toggleFavorite() } label: {
@@ -141,7 +149,7 @@ struct TodayView: View {
             Spacer()
             Button(action: openArchive) { Image(systemName: "calendar") }.accessibilityLabel("History")
             Spacer()
-            ShareLink(item: "“\(model.verseText)” — \(verse.reference)") { Image(systemName: "square.and.arrow.up") }
+            Button { share(verse, p) } label: { Image(systemName: "square.and.arrow.up") }
                 .accessibilityLabel("Share verse")
             Spacer()
             Menu {

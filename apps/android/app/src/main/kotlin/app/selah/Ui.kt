@@ -175,11 +175,7 @@ fun TodayScreen(state: AppState, p: Palette, openArchive: () -> Unit) {
                     if (state.isFavorite) "Remove from saved" else "Save verse", tint = if (state.isFavorite) p.accent else p.secondary)
             }
             IconButton(openArchive) { Icon(Icons.Filled.CalendarMonth, "History", tint = p.secondary) }
-            IconButton({
-                val send = Intent(Intent.ACTION_SEND).setType("text/plain")
-                    .putExtra(Intent.EXTRA_TEXT, "“${state.verseText}” — ${verse.reference}")
-                context.startActivity(Intent.createChooser(send, null))
-            }) { Icon(Icons.Filled.Share, "Share verse", tint = p.secondary) }
+            IconButton({ shareVerse(context, state.verseText, verse.reference, p, state.artwork()) }) { Icon(Icons.Filled.Share, "Share verse", tint = p.secondary) }
             Box {
                 IconButton({ themeMenu = true }) { Icon(Icons.Filled.Palette, "Theme", tint = p.secondary) }
                 DropdownMenu(themeMenu, { themeMenu = false }) {

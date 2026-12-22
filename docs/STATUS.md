@@ -87,3 +87,6 @@ Manual verification steps: `docs/MANUAL_CHECKS.md`. Extras details: `infra/READM
 - Today shows a progress bar and "N of 30 free verses this month" (N = today's day of the month, 31st counts as 30). Swipe up/down (or tap the small chevrons beside the counter) moves the bar and the verse within 1..30; the header date never changes. Resets to today on a new day. The explainer and online art show only on today's verse.
 - iOS: 6 XCUITests pass. Android: verified on emulator (21 -> 22). Screenshots in `docs/screenshots/*-progress-bar.png`.
 - Open product question: swiping back to day 1 of the month shows past verses free, which overlaps the Supporter "archive" promise. Decide before enabling payments.
+
+## Sharing
+Share opens the system share sheet with a 1080x1350 verse card (current theme, chosen translation, today's art when present) plus a text caption: the verse, its reference and "Shared from Selah: One Daily Bible Verse". Cards are rendered on-device, so sharing works offline and uses no accounts. `ShareInfo.appLink` (iOS `ShareCard.swift`, Android `ShareCard.kt`) is empty on purpose; set it to the store URL once the app is live and it is appended to the caption.

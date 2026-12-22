@@ -37,7 +37,7 @@ final class AppModel {
     let favorites: FavoritesStore
     let history: HistoryStore
     let extrasService: ExtrasService
-    private let defaults = UserDefaults(suiteName: "group.app.selah.shared") ?? .standard
+    private let defaults = UserDefaults(suiteName: "group.com.sankar.selah.shared") ?? .standard
 
     var theme: ThemeID { didSet { defaults.set(theme.rawValue, forKey: "theme") } }
     var translation: String { didSet { defaults.set(translation, forKey: "translation"); syncNotifications() } }

@@ -23,8 +23,8 @@ Build/run: `cd apps/ios && xcodegen generate`, open `Selah.xcodeproj`, run schem
 7. **Offline:** enable Airplane mode (device) and relaunch: Today, Saved, Archive, widget and reminder all work with no spinner or alert.
 
 ### iOS device build (App Group)
-1. developer.apple.com > Identifiers > App Groups: register `group.app.selah.shared`.
-2. Identifiers: register `app.selah.ios` and `app.selah.ios.widget`; enable App Groups on both and select the group.
+1. developer.apple.com > Identifiers > App Groups: register `group.com.sankar.selah.shared`.
+2. Identifiers: register `com.sankar.selah` and `com.sankar.selah.widget`; enable App Groups on both and select the group.
 3. In `apps/ios/project.yml` set `DEVELOPMENT_TEAM`, regenerate, run on a physical iPhone. Confirm that changing the mode in the app changes the widget (that is the App Group in use).
 
 ### iOS purchase (sandbox)

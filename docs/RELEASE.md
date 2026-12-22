@@ -9,7 +9,7 @@ Tags trigger releases: `ios-v1.0.0` -> TestFlight, `android-v1.0.0` -> Play inte
 | `ASC_KEY_ID`, `ASC_ISSUER_ID` | App Store Connect API key IDs |
 | `ASC_KEY_CONTENT` | base64 of the `.p8` key |
 
-Also create the App ID `app.selah.ios` (+ widget `app.selah.ios.widget`) with the App Group `group.app.selah.shared` and Sign in with Apple. Local run: `cd apps/ios && bundle install && bundle exec fastlane beta` with the same values as env vars.
+Also create the App ID `com.sankar.selah` (+ widget `com.sankar.selah.widget`) with the App Group `group.com.sankar.selah.shared` and Sign in with Apple. Local run: `cd apps/ios && bundle install && bundle exec fastlane beta` with the same values as env vars.
 
 ## Android secrets
 | Secret | Value |

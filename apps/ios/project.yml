@@ -1,9 +1,13 @@
 name: Selah
 options:
-  bundleIdPrefix: app.selah
+  bundleIdPrefix: com.sankar
   deploymentTarget:
     iOS: "17.0"
   createIntermediateGroups: true
+settings:
+  base:
+    DEVELOPMENT_TEAM: 3C24A3JH23
+    CODE_SIGN_STYLE: Automatic
 packages:
   SelahCore:
     path: SelahCore
@@ -26,7 +30,7 @@ targets:
     entitlements:
       path: Selah/Selah.entitlements
       properties:
-        com.apple.security.application-groups: [group.app.selah.shared]
+        com.apple.security.application-groups: [group.com.sankar.selah.shared]
         com.apple.developer.applesignin: [Default]
     info:
       path: Selah/Info.plist
@@ -40,7 +44,7 @@ targets:
         Release:
           SELAH_EXTRAS_BASE_URL: ""
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.selah.ios
+        PRODUCT_BUNDLE_IDENTIFIER: com.sankar.selah
         MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: "1"
         SWIFT_VERSION: "5.0"
@@ -68,7 +72,7 @@ targets:
     entitlements:
       path: SelahWidget/SelahWidget.entitlements
       properties:
-        com.apple.security.application-groups: [group.app.selah.shared]
+        com.apple.security.application-groups: [group.com.sankar.selah.shared]
     info:
       path: SelahWidget/Info.plist
       properties:
@@ -79,7 +83,7 @@ targets:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.selah.ios.widget
+        PRODUCT_BUNDLE_IDENTIFIER: com.sankar.selah.widget
         MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: "1"
         SWIFT_VERSION: "5.0"
@@ -94,7 +98,7 @@ targets:
       - target: Selah
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.selah.ios.uitests
+        PRODUCT_BUNDLE_IDENTIFIER: com.sankar.selah.uitests
         GENERATE_INFOPLIST_FILE: YES
         SWIFT_VERSION: "5.0"
 schemes:

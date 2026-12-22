@@ -8,7 +8,7 @@
 	</array>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>group.app.selah.shared</string>
+		<string>group.com.sankar.selah.shared</string>
 	</array>
 </dict>
 </plist>

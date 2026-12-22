@@ -3,7 +3,7 @@ import SwiftUI
 import SelahCore
 
 enum Shared {
-    static let group = "group.app.selah.shared"
+    static let group = "group.com.sankar.selah.shared"
     static var defaults: UserDefaults { UserDefaults(suiteName: group) ?? .standard }
 }
 

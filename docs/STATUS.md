@@ -46,7 +46,7 @@ Legend: ✅ built and verified, 🟡 built, partly verified, ⬜ not started, �
 
 ### iOS simulator (iPhone 18 Pro, iOS 27.3)
 - Today, Saved, Archive and theme switching render correctly. `swift test` and `xcodebuild` pass.
-- Audit: App Group (`group.app.selah.shared`) keys `mode`, `translation`, `theme`, `notifOn`, `notifMinutes` are consistent between app and widget; timelines reload on every change; widget has one entry per local midnight for 7 days.
+- Audit: App Group (`group.com.sankar.selah.shared`) keys `mode`, `translation`, `theme`, `notifOn`, `notifMinutes` are consistent between app and widget; timelines reload on every change; widget has one entry per local midnight for 7 days.
 - Fixed: `NotificationScheduler.reschedule` cancelled asynchronously and added immediately, so the cancel could delete the new schedule. Adds now run after removal completes.
 - Not verified: widget add, Lock Screen widget, permission prompt, 14-day rebuild (`simctl privacy grant` blocked; automation cannot long-press or scroll). Do by hand per `docs/MANUAL_CHECKS.md`.
 - Known gaps: widget ignores the selected theme (always Light Paper); Sequential label says "starting today" though day 0 is Exodus 14:14.
@@ -59,8 +59,8 @@ Legend: ✅ built and verified, 🟡 built, partly verified, ⬜ not started, �
 - Open: human proofread of WEB/KJV; confirm eBible.org naming guidance for "World English Bible".
 
 ## Remaining manual (owner) tasks
-- Sign-in: enable the Sign in with Apple capability on App ID `app.selah.ios`. For Google, create an OAuth web client ID plus an Android client (package `app.selah.android`, SHA-1) in Google Cloud and set `selahGoogleClientId` in `~/.gradle/gradle.properties`. Update App Privacy / Data Safety (name and email/ID are read but kept on device) and add Google Play services to the dependency audit. Note: Apple requires Sign in with Apple whenever another third-party login is offered, which holds here.
-- Signed iOS device: register App Group and IDs `app.selah.ios` / `app.selah.ios.widget`, set `DEVELOPMENT_TEAM`; check delivery, reboot, DST/timezone, Lock Screen widget.
+- Sign-in: enable the Sign in with Apple capability on App ID `com.sankar.selah`. For Google, create an OAuth web client ID plus an Android client (package `app.selah.android`, SHA-1) in Google Cloud and set `selahGoogleClientId` in `~/.gradle/gradle.properties`. Update App Privacy / Data Safety (name and email/ID are read but kept on device) and add Google Play services to the dependency audit. Note: Apple requires Sign in with Apple whenever another third-party login is offered, which holds here.
+- Signed iOS device: register App Group and IDs `com.sankar.selah` / `com.sankar.selah.widget`, set `DEVELOPMENT_TEAM`; check delivery, reboot, DST/timezone, Lock Screen widget.
 - App Store Connect / Play Console: apps, Supporter IAP `app.selah.supporter`.
 - Hosted privacy policy URL and contact email in `docs/AppReviewNotes.md`; audit dependencies before filling App Privacy / Data Safety (Android INTERNET permission already noted).
 - Pick domain, create bucket/CDN, fill `infra/config.json` and the two base-URL settings; run extras end to end.
